@@ -200,8 +200,6 @@ targets:
     type: framework
     sources:
       - path: "SharedCode/CoreDataService"
-    resources:
-      - path: "SharedCode/CoreDataService/Resources"
     dependencies:
       - target: WOLSharedProtocolsAndModels
       - package: shared-frameworks
