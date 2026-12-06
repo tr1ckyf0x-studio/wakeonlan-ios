@@ -276,6 +276,26 @@ Xcode in the image, so when the image moves the jobs queue until the label is ch
 Required repository secrets (release workflow only): `GPG_PRIVATE_KEY`, `MATCH_PASSWORD`,
 `KEYCHAIN_PASSWORD`, `CI_SSH_PRIVATE_KEY` (clones `match-certificates`; the machine has no key of its own).
 
+### Dependency updates
+
+`.github/dependabot.yml` covers **gems and GitHub Actions only**, each as one grouped pull
+request: weekly for `bundler`, monthly for `github-actions`. The grouping is not about noise — it
+mirrors the one-logical-change-per-commit rule below. `bundle update` lands as a single commit, so
+it should arrive as a single pull request rather than one per transitive gem.
+
+**Dependabot cannot see the SPM pins, and no configuration fixes that.** It needs a committed
+manifest or lock file per ecosystem, and this project commits neither: there is no `Package.swift`,
+and `.gitignore` excludes `*.xcodeproj` — which is where `Package.resolved` lives — as well as
+`Package.resolved` by name. The versions in `project.yml` are XcodeGen `exactVersion:` keys, which
+is XcodeGen's schema and not an SPM manifest. **Bumping an SPM package is a manual job**: edit
+`project.yml`, regenerate, build, then update the dependency table above. That table is the part
+that rots — five of its rows were stale at once, firebase by a whole major version, because
+nothing watches them.
+
+Dependabot's own commit subjects (`Bump x from 1.0 to 1.1`) are present tense and do not match the
+convention below, so reword when merging. The grouped pull request makes that one reword rather
+than a dozen.
+
 ### Release flow
 
 1. Branch `release/<version>` off `development`.
