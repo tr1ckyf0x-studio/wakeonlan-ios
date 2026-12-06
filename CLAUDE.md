@@ -102,7 +102,7 @@ make bootstrap    # Mint tools -> .bin, bundle install, XcodeGen project
 
 | Tool | Version | Purpose |
 |------|---------|---------|
-| XcodeGen | 2.46.0 | Generates `.xcodeproj` from `project.yml` |
+| XcodeGen | 2.49.0 | Generates `.xcodeproj` from `project.yml` |
 | SwiftLint | 0.65.1 | Linting; runs as a pre-build script phase |
 | xcbeautify | 3.2.1 | `xcodebuild` output formatter used by fastlane |
 
@@ -138,12 +138,12 @@ verified by diffing `-showBuildSettings` for all six targets in both configurati
 **XcodeGen omits every preset the attached xcconfig already declares.** It parses the file, follows
 its `#include` chain, and then writes only the presets the file left undefined. This holds at target
 level and at project level alike, so a setting kept in `Configs/` wins because the file declares it,
-not because of where the file is attached. Measured against the pinned XcodeGen 2.46.0: declaring
-`TARGETED_DEVICE_FAMILY` in an xcconfig leaves the key out of `project.pbxproj` entirely and resolves
-to the declared value; deleting the line makes XcodeGen write `"1,2"` back. The same holds for
-`SWIFT_VERSION` and `IPHONEOS_DEPLOYMENT_TARGET` from a *project*-level file, and the deployment
-target does not fall through to the SDK when `options.deploymentTarget` is absent, as long as an
-xcconfig supplies it.
+not because of where the file is attached. Measured against XcodeGen 2.46.0, the pin at the time:
+declaring `TARGETED_DEVICE_FAMILY` in an xcconfig leaves the key out of `project.pbxproj` entirely
+and resolves to the declared value; deleting the line makes XcodeGen write `"1,2"` back. The same
+holds for `SWIFT_VERSION` and `IPHONEOS_DEPLOYMENT_TARGET` from a *project*-level file, and the
+deployment target does not fall through to the SDK when `options.deploymentTarget` is absent, as
+long as an xcconfig supplies it.
 
 The four-file `#include` chain is therefore convention rather than necessity: attaching
 `Base.xcconfig` once through a project-level `configFiles:` key would behave identically. Only
@@ -189,12 +189,12 @@ xcodebuild -project "Wake On LAN.xcodeproj" -scheme "Wake On LAN" \
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| CocoaLumberjack | 3.9.1 | Logging (`DDLogInfo` / `DDLogError` / `DDLogWarn`) |
-| firebase-ios-sdk | 12.18.0 | `FirebaseCore` + `FirebaseCrashlytics` |
-| RouteComposer | 2.22.2 | Navigation engine behind `WOLRouter` |
+| CocoaLumberjack | 3.10.0 | Logging (`DDLogInfo` / `DDLogError` / `DDLogWarn`) |
+| firebase-ios-sdk | 13.2.0 | `FirebaseCore` + `FirebaseCrashlytics` |
+| RouteComposer | 2.22.3 | Navigation engine behind `WOLRouter` |
 | SFSafeSymbols | 7.0.0 | Compile-time-checked SF Symbols |
 | SnapKit | 6.0.0 | Auto Layout DSL |
-| shared-frameworks | 1.0.0 | `PersistenceCore`, `SharedProtocolsAndModels` |
+| shared-frameworks | 1.2.0 | `PersistenceCore`, `SharedProtocolsAndModels` |
 
 ## Code generation
 
