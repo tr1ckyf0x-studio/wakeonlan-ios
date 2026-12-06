@@ -322,6 +322,19 @@ artifact buys close to nothing on its own. It only starts to matter alongside th
 question of committing the project file and dropping XcodeGen altogether. Revisit when the
 `xcodeproj` gem ships support, or when `projectFileFormat` stops being experimental.
 
+**A cost of the gitignored project file, found on 2026-12-06.** Dependabot cannot update the SPM
+pins, and no configuration fixes that: it needs a committed manifest or lock file per ecosystem, and
+this repository commits neither — there is no `Package.swift`, and `.gitignore` excludes
+`*.xcodeproj`, which is where `Package.resolved` lives, as well as `Package.resolved` by name. The
+`exactVersion:` keys in `project.yml` are XcodeGen's schema, not an SPM manifest, and nothing
+documents Dependabot reading it. So `.github/dependabot.yml`, added in `627b297`, covers gems and
+GitHub Actions only, and all six packages are watched by nobody. Not hypothetical: five rows of the
+dependency table in `CLAUDE.md` were stale at once, firebase by a whole major version, and it took a
+manual audit to notice. None of this unblocks the format conversion — gym still cannot read the
+file. It is a second and independent argument for the larger question in the paragraph above:
+committing the project file would buy automatic SPM updates on top of everything else. Weigh it
+there.
+
 ### shared-frameworks 2.0.0 does not compile here · blocked upstream, found 2026-12-06
 
 **(verified here)** Moving the pin from 1.2.0 to 2.0.0 fails to build, and inside the package
