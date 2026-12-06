@@ -264,6 +264,64 @@ What is worth keeping in view: the lane survives on the explicit `build_number:`
 day someone drops it the failure surfaces only when a tag is pushed. A comment above the call says
 so.
 
+**Superseded by `6e5609f`.** The lane no longer calls `increment_build_number`. The number goes to
+`build_app` as an `xcargs` override and both `Info.plist` files expand `$(CURRENT_PROJECT_VERSION)`
+at build time, so nothing rewrites a tracked file during a release and there is no load-bearing
+argument left to drop. The analysis above is kept because it explains why the old call looked like
+decoration and was not.
+
+### Xcode 27.2's JSON project format is blocked by fastlane · tried on 2026-12-06, reverted
+
+**(verified here)** XcodeGen 2.49.0 can write Apple's `project.xcproj` in place of
+`project.pbxproj` — `options.projectFileFormat: xcproj`, shipped in 2.48.0 via
+[#1669](https://github.com/yonaskolb/XcodeGen/pull/1669), still marked experimental and warning on
+every generation. The generated project is sound: `xcodebuild` builds Release, `SharedCodeTests`
+passes, `xcodebuild -list -json` reports all six schemes, two generations are byte-identical, and
+`-showBuildSettings` for all six targets in both configurations matches the property list's line for
+line — 7118 lines each way. The file is far better than what it replaces: 47 KB over 1059 lines
+against 146 KB over 2429, 12 opaque 24-hex object ids against 550, named `target-membership` instead
+of UUID references, multi-line script phases stored as arrays of lines, and the Core Data version
+group naming `HostsDataModel v4.xcdatamodel` outright instead of pointing at a UUID.
+`ORGANIZATIONNAME` survives as the format's own `organization` key, so the changelog's warning about
+dropped `attributes` does not bite this spec.
+
+**What blocks it is fastlane, not Xcode.** `build_app` dies before it ever invokes `xcodebuild`:
+
+```
+Xcodeproj::Plist.read_from_path: [!] The plist file at path
+`.../Wake On LAN.xcodeproj/project.pbxproj` doesn't exist. (Xcodeproj::Informative)
+```
+
+That is gym reading the project through the `xcodeproj` gem, whose newest release — 1.28.1, the one
+pinned here — has no JSON support. [CocoaPods/Xcodeproj#1052](https://github.com/CocoaPods/Xcodeproj/issues/1052)
+asks for it and is open; fastlane has no issue filed at all. `build_app` carries both
+`verify_release` (every pull request) and `beta` (every release), so the format breaks CI outright.
+`fastlane ios test` passes, because `run_tests` goes straight to `xcodebuild`.
+
+`agvtool` is a second, independent casualty and a nastier one: its script hardcodes
+`PROJECT=${PROJECT}/project.pbxproj`, `sed`s over that path, and sets neither `-e` nor `-u`, so
+against a JSON bundle it **exits 0**, never reaches the block that rewrites `CFBundleVersion` in the
+`Info.plist` files, and leaves a zero-byte `project.pbxproj` behind — a bundle holding both formats,
+which is invalid. `increment_build_number` wraps exactly that, so the `beta` lane would have
+reported success while shipping `$(CURRENT_PROJECT_VERSION)` unexpanded, and only at tag-push time.
+The replacement landed anyway, on its own merits, in `6e5609f`: `CURRENT_PROJECT_VERSION` goes to
+`build_app` as an `xcargs` override, which both `Info.plist` files expand. The mechanism was
+verified one level down, with `xcodebuild` given the setting on the command line exactly as `xcargs`
+passes it — a Release build with `CURRENT_PROJECT_VERSION=999` put `999` into the `.app` and the
+`.appex` alike. The `build_app` path itself could not be exercised on a JSON project, because there
+it does not start. It does nothing about the gym blocker. See "How the release build number actually
+gets set" above.
+
+One more thing to know if this is retried: the file is **not** strict JSON. It carries trailing
+commas, so `jq` and Python's `json` both reject it and anything parsing it needs a JSON5 reader.
+
+**And be clear about the payoff.** `*.xcodeproj` is in `.gitignore`: the project file is never
+committed and never merged, so the format's stated benefits — readable diffs, fewer conflicts, a
+file an agent can edit — are already supplied by `project.yml`, and better. Converting the generated
+artifact buys close to nothing on its own. It only starts to matter alongside the much larger
+question of committing the project file and dropping XcodeGen altogether. Revisit when the
+`xcodeproj` gem ships support, or when `projectFileFormat` stops being experimental.
+
 ### ~~CI builds Debug only, and asserts nothing about the bundle~~ — DONE
 
 `build_only` was replaced by `verify_release`: a **Release** build without signing, followed by
