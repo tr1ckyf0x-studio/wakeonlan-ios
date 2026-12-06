@@ -322,6 +322,37 @@ artifact buys close to nothing on its own. It only starts to matter alongside th
 question of committing the project file and dropping XcodeGen altogether. Revisit when the
 `xcodeproj` gem ships support, or when `projectFileFormat` stops being experimental.
 
+### shared-frameworks 2.0.0 does not compile here · blocked upstream, found 2026-12-06
+
+**(verified here)** Moving the pin from 1.2.0 to 2.0.0 fails to build, and inside the package
+itself, not in this app:
+
+```
+shared-frameworks/Sources/SharedProtocolsAndModels/OpensURL/OpensURL.swift:18:26: error:
+conformance of 'UIApplication' to protocol 'OpensURL' crosses into main actor-isolated code
+and can cause data races [#ConformanceIsolation]
+```
+
+`OpensURL.swift` is **byte-identical** between the two tags. What changed is the language mode:
+1.2.0 declares `swift-tools-version: 5.9`, 2.0.0 declares `6.3`, so its targets now default to
+Swift 6. `PersistenceCore` was given `swiftSettings: [.swiftLanguageMode(.v5)]` to escape that;
+`SharedProtocolsAndModels` was not, and under Swift 6 the pre-existing
+`extension UIApplication: OpensURL` is an error — `UIApplication.open` is main-actor isolated while
+the protocol requirement is nonisolated.
+
+It is not this project's build settings. The package target is compiled with
+`-suppress-warnings -swift-version 6` and without `InferIsolatedConformances`, so neither
+`SWIFT_TREAT_WARNINGS_AS_ERRORS` nor `SWIFT_APPROACHABLE_CONCURRENCY` from `Configs/Base.xcconfig`
+reaches it; the diagnostic is an error in its own right. Nor is it academic: `AboutScreenPresenter`
+takes `urlOpener: OpensURL = UIApplication.shared`.
+
+The fix belongs in `tr1ckyf0x-studio/shared-frameworks`, and the compiler names it: isolate the
+conformance with `@MainActor extension UIApplication: OpensURL`, or mark the protocol requirement
+`@MainActor`, which is the honest signature for opening a URL. Either suits this app, whose
+presenters are `@MainActor` already. Handing `SharedProtocolsAndModels` the same `.v5` escape hatch
+as `PersistenceCore` would also build, but gives up what the release was for. The pin stays at
+1.2.0 until that lands. `firebase-ios-sdk` 13.2.0, bumped in the same pass, was fine.
+
 ### ~~CI builds Debug only, and asserts nothing about the bundle~~ — DONE
 
 `build_only` was replaced by `verify_release`: a **Release** build without signing, followed by
