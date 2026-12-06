@@ -284,8 +284,12 @@ Required repository secrets (release workflow only): `GPG_PRIVATE_KEY`, `MATCH_P
 4. Push the tag — this is what triggers the TestFlight build.
 5. Merge the tag back into `development` (`git merge --cleanup=strip <x.y.z>`), delete the release branch.
 
-`CURRENT_PROJECT_VERSION` is not maintained by hand — fastlane's `increment_build_number` sets the
-build number from the latest TestFlight build.
+`CURRENT_PROJECT_VERSION` is not maintained by hand. The `beta` lane reads the latest TestFlight
+build number, adds one, and hands it to `build_app` as an `xcargs` setting override; both
+`Info.plist` files carry `$(CURRENT_PROJECT_VERSION)` and expand it at build time, so the app and
+the extension cannot disagree. It used to go through fastlane's `increment_build_number`, which
+wraps `agvtool` — a tool that rewrote both *tracked* `Info.plist` files mid-run, cannot read Xcode
+27.2's JSON project format at all, and fails silently when it cannot. See `BACKLOG.md`.
 
 ## Testing
 
