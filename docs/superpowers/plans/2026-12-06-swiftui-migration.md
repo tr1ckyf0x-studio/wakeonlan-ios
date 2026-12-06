@@ -7,6 +7,27 @@ Read that first; this file is only the order of work.
 for a single sitting and carries criteria that can be checked without judgement. Nothing here is
 done "while we're in there".
 
+## Where the tickets are
+
+YouTrack project **`AW`** (Awake), board **Awake Project Development**, at
+`youtrack.tr1ckyf0x.dev`. This file stays authoritative: it carries each task *and* its acceptance
+criteria, so the plan survives the tracker being unreachable. A ticket restates the task and holds
+the one thing the file cannot — state.
+
+- **One epic per phase**, `AW-1` … `AW-7`, plus `AW-8` for what v2 deliberately leaves out. An epic
+  is a swimlane, so phases read down the board.
+- The board links sprints to the `Sprints` field, which means **a swimlane only appears when the
+  epic itself carries the sprint**. An epic in flight is therefore put in the current sprint; it is
+  *moved* to the next one rather than accumulating, because "allow cards in multiple sprints" is off.
+- The backlog is the saved search **Awake · Бэклог**: unresolved issues that are on no sprint, *plus
+  their parents*, so an epic with unfinished children outside the current sprint stays visible and
+  its tasks can be pulled into the next one.
+  `project: AW sort by: {issue id} asc AND ((#Unresolved has: -{Board Awake Project Development}) OR Parent for: (#Unresolved has: -{Board Awake Project Development}))`
+- `State` runs Open → In Progress → **To Verify** → Done. "To Verify" is the handover: the user moves
+  a task there, Claude checks it against the criteria below and closes it. The saved search
+  **Awake · ждёт проверки** is that queue.
+- No estimates, no story points, no time tracking — those fields were removed from the project.
+
 ## How a task is verified
 
 | Check | How |
