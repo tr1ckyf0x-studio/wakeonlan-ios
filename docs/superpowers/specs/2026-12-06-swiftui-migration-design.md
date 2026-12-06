@@ -1,0 +1,261 @@
+# Awake v2: redesign and the UIKit → SwiftUI migration — design
+
+- **Date:** 2026-12-06
+- **Branch:** `feature/v2`
+- **Status:** proposed, awaiting approval
+
+## Intent
+
+Awake is a UIKit/VIPER app. The v2 design replaces every screen, and the implementation
+replaces UIKit with SwiftUI. This document fixes *how* that happens, not what the screens
+look like — the design itself is settled and lives elsewhere (see Design source).
+
+One constraint outranks every other and explains most of the decisions below: **the work is
+done in short sessions by one person, and a stretch with nothing visible to show is how the
+previous attempt stopped.** `feature/v2` already holds a token layer, two components and a
+working feature-flag seam; its last commit is 2026-11-01, five weeks before this document.
+Nothing about that work was wrong. What failed was the shape of the remaining path: a
+component library with no screen behind it gives no feedback, and without feedback the work
+gets put down.
+
+The plan is therefore optimised for **resumability and visible progress**, not for the
+shortest total path. Where the two conflict, resumability wins, and that is a deliberate
+trade, not an oversight.
+
+## Goals
+
+1. Every screen of design variant `3a` rebuilt in SwiftUI: Hosts, New host, Icon, About,
+   Donate.
+2. The app builds, passes tests and is shippable **at every commit** — never "broken until
+   the branch lands".
+3. Each unit of work is small enough to finish in one sitting and carries acceptance
+   criteria that can be checked mechanically, so progress is a fact rather than a feeling.
+4. The UIKit screens and their neumorphic `SoftUI` layer are deleted when, and only when,
+   the last SwiftUI screen replaces them.
+5. `feature/v2` stays mergeable into `development` throughout.
+
+## Non-goals
+
+- **Host groups.** The design's "Новая группа" screen is out of v2 — see Decisions.
+- Restyling the existing UIKit screens. They are replaced, not updated; `CLAUDE.md` already
+  forbids giving a UIKit view a `DesignSystem/*` colour.
+- Changing the data layer, the VIPER interactors, `CoreDataService`, `WakeOnLanService`, or
+  the Siri intent. The migration is a presentation-layer change.
+- iPad, landscape, or any widening of `TARGETED_DEVICE_FAMILY`.
+- Replacing RouteComposer as the navigation engine while both flows coexist.
+
+## Anti-goals
+
+Things that would make this a failure even if the code worked:
+
+- A branch that cannot be merged because it is half-finished.
+- A stretch of more than roughly one session in which nothing changes visibly in the app.
+- A step that cannot be undone without data loss — the reason groups are deferred.
+- A component library that grows ahead of the screens that need it.
+- Two palettes mixed in one view, which destroys the signal of which half of the migration
+  a view belongs to.
+
+## Constraints
+
+Inherited from the project, not chosen here:
+
+| Constraint | Source |
+|---|---|
+| Swift 6 language mode, warnings-as-errors, no default actor isolation | `Configs/Base.xcconfig` |
+| New SwiftUI components take **every** value from the token layer — no raw numbers, no colour literals | `CLAUDE.md`, "Take every value from the token layer" |
+| `DesignSystem/*` colours only in SwiftUI; `Legacy*` only in UIKit | `CLAUDE.md` |
+| SF Symbols through SFSafeSymbols; raw symbol strings fail a SwiftLint rule | `.swiftlint.yml` |
+| Strings through `Localizable.xcstrings` symbols; a missing key is a compile error | `Configs/App.xcconfig` |
+| The project file is generated; edit `project.yml`, never the `.xcodeproj` | `CLAUDE.md` |
+| Release always runs the UIKit flow — `DefaultAppFlowFlags` has no FoxDebug dependency | `FeatureFlags/ProvidesAppFlowFlags.swift` |
+| Interface language of the mockups is Russian; the app ships en + ru | design `CLAUDE.md` |
+
+## Design source
+
+The design moved out of standalone Claude Design and now lives as a Claude artifact,
+`cd93b353-c66c-4ad4-97b1-80bcdf9a4e78`. Its own `project/CLAUDE.md` is the index.
+
+- **`Awake Green Combo.dc.html` — the accepted assembly.** Twelve screens tagged
+  `data-screen-label`. Tour **`3a` is the chosen variant**: it is the only tour covering
+  every screen, and the accepted note style from tour 5 (`5a`, accent outline over a 10 %
+  fill, at most one per screen) was carried into it.
+- `Awake Design System.dc.html` — eight sections including the contrast audit.
+- `Awake Components.dc.html` — components lifted out of the assembly.
+- `Awake iOS 26 Redesign.dc.html` — tours 1 and 2, **frozen, never edited**.
+
+The palette that survived the contrast audit is already in the repository under the same
+names (`accent`, `onAccent`, `accentText`, `accEdge`, `statusOn`, `statusQuiet`, `warning`,
+`warningText`, the three text tiers). The design and the code have not drifted.
+
+Each `.dc.html` opens with an inline `<svg width="0" height="0">` sprite of icon definitions;
+strip it before reading or the markup is buried under path data. Copying the four `.dc.html`
+files into `docs/design/` is a task in the plan, not something already done — until it lands,
+the artifact is a single point of failure. Note that `CLAUDE.md` on this branch still names
+the retired standalone project `c668bd3e-…` and the `DesignSync` tool; rewriting that section
+is part of the same task.
+
+## Approaches considered
+
+**A. Screen by screen, in ascending order of risk.** Each screen is built in SwiftUI beside
+its UIKit original, behind the flag, and finished before the next one starts. Components are
+extracted as a screen needs them.
+*Trades:* a component used by two screens is sometimes revised when the second arrives.
+*Gains:* every task ends with something that can be looked at; work abandoned at any point
+leaves a working app with some new screens.
+
+**B. The component library first, screens afterwards.** Build the full component set from the
+design cards with a preview catalogue, then assemble screens quickly and uniformly.
+*Trades:* weeks with nothing visible in the app.
+*Gains:* each component designed once, in full knowledge of every use.
+
+**C. One screen end to end, then the library, then the rest.** A compromise that front-loads
+one visible win and then reverts to B's shape — and so inherits B's silent stretch, only
+later, when the novelty has worn off.
+
+**Chosen: A.** Not for purity. B is the approach that already ran on this branch and stopped:
+two components exist and no screen does. B's benefit is recovered almost entirely for free,
+because `CLAUDE.md` already requires every SwiftUI component to live in `SwiftUI/Components/`
+and to take its values from tokens — so the library accumulates as a by-product of shipping
+screens, instead of as a prerequisite for them.
+
+Rejected outright: restyling the UIKit screens in place, which the project's own palette rule
+forbids.
+
+## Decisions
+
+### Groups are deferred out of v2
+
+The design's "Новая группа" screen needs a new Core Data entity, a relationship on `Host`, a
+`v4 → v5` migration stage and a test. `CLAUDE.md` devotes four gotchas and a dedicated section
+to this area, including "a failed migration is not a safe no-op". It is also a new feature
+rather than a redesign, and it makes `HostList` — already the hardest screen — harder.
+
+Deferring it preserves the property the whole plan rests on: every step leaves a working app.
+A data-model step does not have that property. The design for the screen keeps, and groups get
+their own branch later.
+
+### Screen order
+
+`AboutScreen` → `ChooseIcon` → `DonateScreen` → `AddHostForm` → `HostList`.
+
+Each position earns its place by the seam it proves, cheapest first:
+
+| Order | Screen | What it proves | Why not earlier or later |
+|---|---|---|---|
+| 1 | About | the hosting seam, navigation out, the first screens of the design | static menu, no data layer — the cheapest possible first visible win |
+| 2 | Choose icon | a module-output delegate driving SwiftUI state | pure presentation over `HostIcon.allCases`, but introduces the callback seam |
+| 3 | Donate | async state, loading and failure | StoreKit is awkward but the layout is simple |
+| 4 | New host | forms, validation, the write path through `HostFormValues` | needs the icon picker from step 2 |
+| 5 | Hosts | Core Data, reordering, swipe actions, the wake action, empty state | the root screen and the only one touching every subsystem |
+
+### Components are built on first use, not ahead of it
+
+When a screen needs a component, it is built as a real component under
+`Wake On Lan/SwiftUI/Components/`, taking every value from the token layer — never inline in
+the screen, and never ahead of a screen that needs it. A value the design draws for exactly
+one component and gives no token for goes in `DesignSystem/Components/Awake<Component>Metrics`,
+which is the existing escape hatch.
+
+### The shape of a task
+
+Every task in the plan satisfies all of:
+
+1. One commit, finishable in a single sitting.
+2. The app builds and `SharedCodeTests` passes afterwards.
+3. It names acceptance criteria that can be checked without judgement — a build, a test, a
+   preview that renders, a screenshot that matches a card, a measured animation period.
+4. It changes one thing. "Build the component" and "use it on the screen" are two tasks when
+   either is big enough to stand alone.
+
+### Where things live
+
+| What | Where | Why |
+|---|---|---|
+| This document | `docs/superpowers/specs/` | it describes code, so it should drift visibly in a diff |
+| The ordered plan and its phases | `docs/superpowers/plans/` | the project's existing format, versioned with the branch |
+| Individual tasks and their state | YouTrack | the working queue, reachable from anywhere over the home VPN |
+
+The plan file is authoritative and complete: it carries each task **and** its acceptance
+criteria, so the plan survives the tracker being unreachable — which it was for most of the
+day this document was written. A ticket restates the task so it can be worked from the queue
+and holds the one thing the file cannot: state. Where they disagree, the file wins.
+
+### Verification
+
+The author of a task is the user; verification is Claude's and runs per task:
+
+- `xcodebuild` build of the app and `xcodebuild test` of `SharedCodeTests`
+- SwiftUI previews rendered through the Xcode MCP's `RenderPreview`
+- Screenshots from the iOS Simulator with the `swiftUIFlow` flag on, compared against the
+  `3a` card
+- Animations measured from video, never from stills — stills cannot distinguish a running
+  animation from a frozen one (procedure in the user's global `CLAUDE.md`)
+- SwiftLint runs as a pre-build phase, so violations surface in the build
+
+### Merging back
+
+`feature/v2` is 8 commits behind `development` and is brought up to date before any new work.
+It is kept merged with `development` as that branch moves, so the branch never becomes a
+rewrite that cannot land.
+
+### Resolved on 2026-12-06, after the builder check
+
+**No host polling, and no response times.** The design's §04 and card `4a` describe an active poll
+("опрос 5/20", response times, "не ответил за 60 с"). Nothing in the app performs one — the already
+committed indicator spec says so outright — and adding it means a network service, a timer whose
+lifetime crosses backgrounding, a local-network permission and its own tests. That is the single
+riskiest body of code in v2 and it does not fit "one task, one sitting". So a row reports **what the
+app did** ("Пакет отправлен · 09:41"), never what the host answered. The wake window is a plain
+countdown with no network behind it. Polling becomes its own feature after v2, next to groups.
+
+**The seven conflicts in `Awake Conflicts.dc.html`, settled.** That file asks for one choice per
+pair and is otherwise unresolved; leaving it open means building components that are later thrown
+away, which is exactly what "the library accumulates as a by-product" cannot survive.
+
+| | Chosen | Why |
+|---|---|---|
+| K1 | **A** — state on a second line | "Включается… ещё 47 с" does not fit a right-aligned pill |
+| K2 | **A** — 104 pt icon, centred | tour `3a` is the chosen assembly; B belongs to `3c` |
+| K3 | **A** — separate field cards | same |
+| K5 | **A** — three journal entries, no action | B links to a screen the design does not contain |
+| K6 | **under the field** as the rule | the outlined note is already accepted as the exception, one per screen |
+| K7 | **C** — text only | without polling we cannot claim a host "не ответил", only that the packet did not go |
+
+K4 is moot: it is about creating a group.
+
+A consequence worth stating: the committed `HostStatus` carries six cases taken from card `4b`,
+which assumes polling. Under these decisions it collapses to what `3a` shows. Trimming it is a task
+in the plan, not a silent edit.
+
+**The list and the form, with groups deferred.** `3a` groups the list into sections with counts
+("ДОМ · 3") and gives the form a "ГРУППА" row of chips. Both are group features. The target for
+steps 4 and 5 is therefore **"`3a` minus groups"**: a flat list with no section headers, and a form
+with no group row. Saying "matches card `3a`" for those two screens would be unmeetable, so the
+acceptance criteria name the subtraction explicitly.
+
+**Donate uses the products that already exist.** `ProductIdentifier` has eight tiers; the card shows
+three. Three of the eight are chosen and nothing new is created in App Store Connect — creating
+products is work outside the repository and would stall step 3, which sits early enough to stop the
+whole run. StoreKit 1 stays: replacing it is a service change, and the non-goals rule those out.
+
+**No app-target test bundle in v2.** The project has one test target and no host application, so a
+SwiftUI screen's mechanical checks are the build, SwiftLint, a rendered preview and a screenshot
+compared against the card. That is honest rather than ideal, and it is accepted because adding a
+test target is tooling work with nothing visible behind it — the shape of work this plan exists to
+avoid. Logic worth unit-testing goes to `SharedCode/`, where a test target already exists.
+
+**Every finished screen is reachable from the real flow, not only from the catalogue.** `3a`'s
+Hosts screen is built last, so screens 1–4 would otherwise live only inside `SwiftUIFlowRootView`'s
+component catalogue and never be used. Instead each screen, once done, replaces its UIKit
+counterpart in the running app behind its own flag — the route's factory returns a
+`UIHostingController`. This is the point of the strangler-fig seam: a finished screen that nobody
+can reach is not visible progress, and visible progress is what this plan is for. The catalogue
+stays as a development tool.
+
+## Left to the builder
+
+- The decomposition of each screen into individual tasks, which belongs in the plan.
+- The internal structure of each SwiftUI screen: whether a presenter becomes an `@Observable`
+  model or the view talks to the interactor directly, decided per screen on its own merits.
+- Whether a given value earns a shared token or an `Awake<Component>Metrics` entry.
+- The disposition of the `SoftUI` layer and `WOLUIComponents` once the last UIKit screen goes.
