@@ -197,7 +197,7 @@ make bootstrap    # Mint tools -> .bin, bundle install, XcodeGen project
 
 | Tool | Version | Purpose |
 |------|---------|---------|
-| XcodeGen | 2.46.0 | Generates `.xcodeproj` from `project.yml` |
+| XcodeGen | 2.49.0 | Generates `.xcodeproj` from `project.yml` |
 | SwiftLint | 0.65.1 | Linting; runs as a pre-build script phase |
 | xcbeautify | 3.2.1 | `xcodebuild` output formatter used by fastlane |
 
@@ -233,12 +233,12 @@ verified by diffing `-showBuildSettings` for all six targets in both configurati
 **XcodeGen omits every preset the attached xcconfig already declares.** It parses the file, follows
 its `#include` chain, and then writes only the presets the file left undefined. This holds at target
 level and at project level alike, so a setting kept in `Configs/` wins because the file declares it,
-not because of where the file is attached. Measured against the pinned XcodeGen 2.46.0: declaring
-`TARGETED_DEVICE_FAMILY` in an xcconfig leaves the key out of `project.pbxproj` entirely and resolves
-to the declared value; deleting the line makes XcodeGen write `"1,2"` back. The same holds for
-`SWIFT_VERSION` and `IPHONEOS_DEPLOYMENT_TARGET` from a *project*-level file, and the deployment
-target does not fall through to the SDK when `options.deploymentTarget` is absent, as long as an
-xcconfig supplies it.
+not because of where the file is attached. Measured against XcodeGen 2.46.0, the pin at the time:
+declaring `TARGETED_DEVICE_FAMILY` in an xcconfig leaves the key out of `project.pbxproj` entirely
+and resolves to the declared value; deleting the line makes XcodeGen write `"1,2"` back. The same
+holds for `SWIFT_VERSION` and `IPHONEOS_DEPLOYMENT_TARGET` from a *project*-level file, and the
+deployment target does not fall through to the SDK when `options.deploymentTarget` is absent, as
+long as an xcconfig supplies it.
 
 The four-file `#include` chain is therefore convention rather than necessity: attaching
 `Base.xcconfig` once through a project-level `configFiles:` key would behave identically. Only
@@ -313,12 +313,12 @@ xcodebuild -project "Wake On LAN.xcodeproj" -scheme "Wake On LAN" \
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| CocoaLumberjack | 3.9.1 | Logging (`DDLogInfo` / `DDLogError` / `DDLogWarn`) |
-| firebase-ios-sdk | 12.18.0 | `FirebaseCore` + `FirebaseCrashlytics` |
-| RouteComposer | 2.22.2 | Navigation engine behind `WOLRouter` |
+| CocoaLumberjack | 3.10.0 | Logging (`DDLogInfo` / `DDLogError` / `DDLogWarn`) |
+| firebase-ios-sdk | 13.2.0 | `FirebaseCore` + `FirebaseCrashlytics` |
+| RouteComposer | 2.22.3 | Navigation engine behind `WOLRouter` |
 | SFSafeSymbols | 7.0.0 | Compile-time-checked SF Symbols |
 | SnapKit | 6.0.0 | Auto Layout DSL |
-| shared-frameworks | 1.0.0 | `PersistenceCore`, `SharedProtocolsAndModels` |
+| shared-frameworks | 1.2.0 | `PersistenceCore`, `SharedProtocolsAndModels` |
 
 ## Code generation
 
@@ -408,6 +408,26 @@ Xcode in the image, so when the image moves the jobs queue until the label is ch
 Required repository secrets (release workflow only): `GPG_PRIVATE_KEY`, `MATCH_PASSWORD`,
 `KEYCHAIN_PASSWORD`, `CI_SSH_PRIVATE_KEY` (clones `match-certificates`; the machine has no key of its own).
 
+### Dependency updates
+
+`.github/dependabot.yml` covers **gems and GitHub Actions only**, each as one grouped pull
+request: weekly for `bundler`, monthly for `github-actions`. The grouping is not about noise — it
+mirrors the one-logical-change-per-commit rule below. `bundle update` lands as a single commit, so
+it should arrive as a single pull request rather than one per transitive gem.
+
+**Dependabot cannot see the SPM pins, and no configuration fixes that.** It needs a committed
+manifest or lock file per ecosystem, and this project commits neither: there is no `Package.swift`,
+and `.gitignore` excludes `*.xcodeproj` — which is where `Package.resolved` lives — as well as
+`Package.resolved` by name. The versions in `project.yml` are XcodeGen `exactVersion:` keys, which
+is XcodeGen's schema and not an SPM manifest. **Bumping an SPM package is a manual job**: edit
+`project.yml`, regenerate, build, then update the dependency table above. That table is the part
+that rots — five of its rows were stale at once, firebase by a whole major version, because
+nothing watches them.
+
+Dependabot's own commit subjects (`Bump x from 1.0 to 1.1`) are present tense and do not match the
+convention below, so reword when merging. The grouped pull request makes that one reword rather
+than a dozen.
+
 ### Release flow
 
 1. Branch `release/<version>` off `development`.
@@ -416,8 +436,12 @@ Required repository secrets (release workflow only): `GPG_PRIVATE_KEY`, `MATCH_P
 4. Push the tag — this is what triggers the TestFlight build.
 5. Merge the tag back into `development` (`git merge --cleanup=strip <x.y.z>`), delete the release branch.
 
-`CURRENT_PROJECT_VERSION` is not maintained by hand — fastlane's `increment_build_number` sets the
-build number from the latest TestFlight build.
+`CURRENT_PROJECT_VERSION` is not maintained by hand. The `beta` lane reads the latest TestFlight
+build number, adds one, and hands it to `build_app` as an `xcargs` setting override; both
+`Info.plist` files carry `$(CURRENT_PROJECT_VERSION)` and expand it at build time, so the app and
+the extension cannot disagree. It used to go through fastlane's `increment_build_number`, which
+wraps `agvtool` — a tool that rewrote both *tracked* `Info.plist` files mid-run, cannot read Xcode
+27.2's JSON project format at all, and fails silently when it cannot. See `BACKLOG.md`.
 
 ## Testing
 

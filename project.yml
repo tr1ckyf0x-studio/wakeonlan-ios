@@ -17,7 +17,7 @@ packages:
     exactVersion: 3.10.0
   firebase-ios-sdk:
     url: https://github.com/firebase/firebase-ios-sdk.git
-    exactVersion: 13.1.1
+    exactVersion: 13.2.0
   RouteComposer:
     url: https://github.com/ekazaev/route-composer.git
     exactVersion: 2.22.3
@@ -211,8 +211,6 @@ targets:
     type: framework
     sources:
       - path: "SharedCode/CoreDataService"
-    resources:
-      - path: "SharedCode/CoreDataService/Resources"
     dependencies:
       - target: WOLSharedProtocolsAndModels
       - package: shared-frameworks

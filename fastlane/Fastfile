@@ -167,24 +167,27 @@ platform :ios do
       end
     end
 
-    # The explicit `build_number:` is load-bearing, not decoration. `CURRENT_PROJECT_VERSION` lives in
-    # Configs/Base.xcconfig, and agvtool reads project.pbxproj without resolving xcconfigs, so
-    # `agvtool what-version` exits 6 here. fastlane only tolerates that because a number was passed:
-    # `raise "Apple Generic Versioning is not enabled." if agv_disabled && params[:build_number].nil?`.
-    # Drop the argument and the release stops working, and only at tag-push time.
+    # The build number reaches the build as a setting override, not by being written into any file.
+    # `CURRENT_PROJECT_VERSION` lives in Configs/Base.xcconfig and both Info.plist files carry
+    # `$(CURRENT_PROJECT_VERSION)`, so one command-line override expands in the app and in the
+    # extension with the same value -- which is the agreement `Scripts/verify_release_bundle.sh`
+    # asserts. Verified by building Release with `CURRENT_PROJECT_VERSION=999` and reading
+    # `CFBundleVersion` back out of the `.app` and the `.appex`: 999 in both.
     #
-    # What actually carries the number into the build is agvtool rewriting CFBundleVersion in both
-    # Info.plist files, replacing `$(CURRENT_PROJECT_VERSION)` with a literal for the duration of the
-    # run. The value in the xcconfig never participates in a release.
-    increment_build_number(
-      build_number: latest_testflight_build_number(api_key_path: api_key_path) + 1,
-      xcodeproj: "Wake On LAN.xcodeproj"
-    )
+    # This replaced fastlane's `increment_build_number`, which wraps `agvtool`. That worked, but only
+    # just: `agvtool` cannot resolve xcconfigs, so `agvtool what-version` exits 6 here and the lane
+    # survived solely on the explicit `build_number:` argument; what actually carried the number was
+    # `agvtool` rewriting CFBundleVersion inside both *tracked* Info.plist files for the duration of
+    # the run. It also cannot read Xcode 27.2's JSON project format at all, and fails silently when
+    # it cannot -- see BACKLOG.md. Nothing downstream reads
+    # `lane_context[SharedValues::BUILD_NUMBER]`, so dropping the action costs nothing.
+    build_number = latest_testflight_build_number(api_key_path: api_key_path) + 1
 
     build_app(
       scheme: "Wake On LAN",
       include_bitcode: false,
       xcodebuild_formatter: "mint run xcbeautify",
+      xcargs: "CURRENT_PROJECT_VERSION=#{build_number}",
       export_options: {
         provisioningProfiles: profile_names("AppStore")
       }
