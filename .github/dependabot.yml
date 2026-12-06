@@ -1,0 +1,48 @@
+# Dependabot was enabled through the repository settings, with no file here. That gave it its
+# defaults -- bundler only, one pull request per gem -- and three consecutive failed runs on
+# `addressable`. This file replaces that invisible configuration with a declared one.
+#
+# What is deliberately NOT here: `package-ecosystem: swift`. Dependabot needs "a dependency
+# manifest or lock file for each package manager" in the repository, and this project commits
+# neither. There is no `Package.swift`, and `.gitignore` excludes both `*.xcodeproj` (so the
+# `Package.resolved` inside it never lands in git) and `Package.resolved` by name. The SPM pins
+# live in `project.yml` as XcodeGen `exactVersion:` keys, which is XcodeGen's schema and not an
+# SPM manifest -- nothing documents Dependabot reading it. SPM versions therefore stay a manual
+# job until the project either commits a `Package.resolved` or stops generating the project file.
+version: 2
+
+updates:
+  # The Gemfile asks for exactly one gem, `fastlane`, which drags in about a hundred transitive
+  # ones -- and it is a transitive gem, `addressable`, that Dependabot kept failing on. Ungrouped,
+  # that is a pull request per gem for a lockfile nobody reads line by line.
+  #
+  # One group matches how this repository actually records such a change: `bundle update` as a
+  # single commit ("Updated fastlane to 2.242.0", 24 gems in one diff). One grouped pull request
+  # per week is one commit to review, which is the convention in CLAUDE.md rather than a
+  # preference about noise.
+  - package-ecosystem: bundler
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Belgrade
+    groups:
+      bundler:
+        patterns:
+          - "*"
+    open-pull-requests-limit: 1
+
+  # `directory` is "/" by GitHub's instruction, not a guess: Dependabot searches
+  # `/.github/workflows` and the root `action.yml` itself, so pointing it at the workflows
+  # directory is wrong. Both workflows pin one action, `actions/checkout`, hence monthly --
+  # weekly checks on a single pinned action buy nothing.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns:
+          - "*"
+    open-pull-requests-limit: 1

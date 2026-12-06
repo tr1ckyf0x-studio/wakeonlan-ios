@@ -264,6 +264,108 @@ What is worth keeping in view: the lane survives on the explicit `build_number:`
 day someone drops it the failure surfaces only when a tag is pushed. A comment above the call says
 so.
 
+**Superseded by `6e5609f`.** The lane no longer calls `increment_build_number`. The number goes to
+`build_app` as an `xcargs` override and both `Info.plist` files expand `$(CURRENT_PROJECT_VERSION)`
+at build time, so nothing rewrites a tracked file during a release and there is no load-bearing
+argument left to drop. The analysis above is kept because it explains why the old call looked like
+decoration and was not.
+
+### Xcode 27.2's JSON project format is blocked by fastlane · tried on 2026-12-06, reverted
+
+**(verified here)** XcodeGen 2.49.0 can write Apple's `project.xcproj` in place of
+`project.pbxproj` — `options.projectFileFormat: xcproj`, shipped in 2.48.0 via
+[#1669](https://github.com/yonaskolb/XcodeGen/pull/1669), still marked experimental and warning on
+every generation. The generated project is sound: `xcodebuild` builds Release, `SharedCodeTests`
+passes, `xcodebuild -list -json` reports all six schemes, two generations are byte-identical, and
+`-showBuildSettings` for all six targets in both configurations matches the property list's line for
+line — 7118 lines each way. The file is far better than what it replaces: 47 KB over 1059 lines
+against 146 KB over 2429, 12 opaque 24-hex object ids against 550, named `target-membership` instead
+of UUID references, multi-line script phases stored as arrays of lines, and the Core Data version
+group naming `HostsDataModel v4.xcdatamodel` outright instead of pointing at a UUID.
+`ORGANIZATIONNAME` survives as the format's own `organization` key, so the changelog's warning about
+dropped `attributes` does not bite this spec.
+
+**What blocks it is fastlane, not Xcode.** `build_app` dies before it ever invokes `xcodebuild`:
+
+```
+Xcodeproj::Plist.read_from_path: [!] The plist file at path
+`.../Wake On LAN.xcodeproj/project.pbxproj` doesn't exist. (Xcodeproj::Informative)
+```
+
+That is gym reading the project through the `xcodeproj` gem, whose newest release — 1.28.1, the one
+pinned here — has no JSON support. [CocoaPods/Xcodeproj#1052](https://github.com/CocoaPods/Xcodeproj/issues/1052)
+asks for it and is open; fastlane has no issue filed at all. `build_app` carries both
+`verify_release` (every pull request) and `beta` (every release), so the format breaks CI outright.
+`fastlane ios test` passes, because `run_tests` goes straight to `xcodebuild`.
+
+`agvtool` is a second, independent casualty and a nastier one: its script hardcodes
+`PROJECT=${PROJECT}/project.pbxproj`, `sed`s over that path, and sets neither `-e` nor `-u`, so
+against a JSON bundle it **exits 0**, never reaches the block that rewrites `CFBundleVersion` in the
+`Info.plist` files, and leaves a zero-byte `project.pbxproj` behind — a bundle holding both formats,
+which is invalid. `increment_build_number` wraps exactly that, so the `beta` lane would have
+reported success while shipping `$(CURRENT_PROJECT_VERSION)` unexpanded, and only at tag-push time.
+The replacement landed anyway, on its own merits, in `6e5609f`: `CURRENT_PROJECT_VERSION` goes to
+`build_app` as an `xcargs` override, which both `Info.plist` files expand. The mechanism was
+verified one level down, with `xcodebuild` given the setting on the command line exactly as `xcargs`
+passes it — a Release build with `CURRENT_PROJECT_VERSION=999` put `999` into the `.app` and the
+`.appex` alike. The `build_app` path itself could not be exercised on a JSON project, because there
+it does not start. It does nothing about the gym blocker. See "How the release build number actually
+gets set" above.
+
+One more thing to know if this is retried: the file is **not** strict JSON. It carries trailing
+commas, so `jq` and Python's `json` both reject it and anything parsing it needs a JSON5 reader.
+
+**And be clear about the payoff.** `*.xcodeproj` is in `.gitignore`: the project file is never
+committed and never merged, so the format's stated benefits — readable diffs, fewer conflicts, a
+file an agent can edit — are already supplied by `project.yml`, and better. Converting the generated
+artifact buys close to nothing on its own. It only starts to matter alongside the much larger
+question of committing the project file and dropping XcodeGen altogether. Revisit when the
+`xcodeproj` gem ships support, or when `projectFileFormat` stops being experimental.
+
+**A cost of the gitignored project file, found on 2026-12-06.** Dependabot cannot update the SPM
+pins, and no configuration fixes that: it needs a committed manifest or lock file per ecosystem, and
+this repository commits neither — there is no `Package.swift`, and `.gitignore` excludes
+`*.xcodeproj`, which is where `Package.resolved` lives, as well as `Package.resolved` by name. The
+`exactVersion:` keys in `project.yml` are XcodeGen's schema, not an SPM manifest, and nothing
+documents Dependabot reading it. So `.github/dependabot.yml`, added in `627b297`, covers gems and
+GitHub Actions only, and all six packages are watched by nobody. Not hypothetical: five rows of the
+dependency table in `CLAUDE.md` were stale at once, firebase by a whole major version, and it took a
+manual audit to notice. None of this unblocks the format conversion — gym still cannot read the
+file. It is a second and independent argument for the larger question in the paragraph above:
+committing the project file would buy automatic SPM updates on top of everything else. Weigh it
+there.
+
+### shared-frameworks 2.0.0 does not compile here · blocked upstream, found 2026-12-06
+
+**(verified here)** Moving the pin from 1.2.0 to 2.0.0 fails to build, and inside the package
+itself, not in this app:
+
+```
+shared-frameworks/Sources/SharedProtocolsAndModels/OpensURL/OpensURL.swift:18:26: error:
+conformance of 'UIApplication' to protocol 'OpensURL' crosses into main actor-isolated code
+and can cause data races [#ConformanceIsolation]
+```
+
+`OpensURL.swift` is **byte-identical** between the two tags. What changed is the language mode:
+1.2.0 declares `swift-tools-version: 5.9`, 2.0.0 declares `6.3`, so its targets now default to
+Swift 6. `PersistenceCore` was given `swiftSettings: [.swiftLanguageMode(.v5)]` to escape that;
+`SharedProtocolsAndModels` was not, and under Swift 6 the pre-existing
+`extension UIApplication: OpensURL` is an error — `UIApplication.open` is main-actor isolated while
+the protocol requirement is nonisolated.
+
+It is not this project's build settings. The package target is compiled with
+`-suppress-warnings -swift-version 6` and without `InferIsolatedConformances`, so neither
+`SWIFT_TREAT_WARNINGS_AS_ERRORS` nor `SWIFT_APPROACHABLE_CONCURRENCY` from `Configs/Base.xcconfig`
+reaches it; the diagnostic is an error in its own right. Nor is it academic: `AboutScreenPresenter`
+takes `urlOpener: OpensURL = UIApplication.shared`.
+
+The fix belongs in `tr1ckyf0x-studio/shared-frameworks`, and the compiler names it: isolate the
+conformance with `@MainActor extension UIApplication: OpensURL`, or mark the protocol requirement
+`@MainActor`, which is the honest signature for opening a URL. Either suits this app, whose
+presenters are `@MainActor` already. Handing `SharedProtocolsAndModels` the same `.v5` escape hatch
+as `PersistenceCore` would also build, but gives up what the release was for. The pin stays at
+1.2.0 until that lands. `firebase-ios-sdk` 13.2.0, bumped in the same pass, was fine.
+
 ### ~~CI builds Debug only, and asserts nothing about the bundle~~ — DONE
 
 `build_only` was replaced by `verify_release`: a **Release** build without signing, followed by
