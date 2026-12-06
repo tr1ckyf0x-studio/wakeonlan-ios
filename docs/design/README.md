@@ -13,7 +13,7 @@ failure, which is why phase 0 of
 | File | Holds |
 |---|---|
 | `Awake Green Combo.dc.html` | **The accepted assembly.** Twelve screens, each tagged `data-screen-label`, across tours 3, 4 and 5. Tour `3a` is the chosen variant — the only one covering every screen |
-| `Awake Design System.dc.html` | The system itself: eight sections numbered `01`–`08` — colour, type, radii and rhythm, host status, components, icons, rules, contrast audit. Russian, with numbered headings, so search by number |
+| `Awake Design System.dc.html` | The system itself: eight sections numbered `01`–`08` — colour, type, radii and rhythm, host status, components, icons, rules, contrast audit. In Russian. A section's number is a `<span>` on the line *above* its `<h2>`, so find a section by its `<!-- ═══ ТИТУЛ ═══ -->` banner; `08 «Контраст»`, the audit, is the one with no banner |
 | `Awake Components.dc.html` | The components lifted out of the assembly, seven sections |
 | `Awake Conflicts.dc.html` | The seven questions the assembly left open. **All seven are settled** — the answers live in the design document under "Resolved on 2026-12-06", not in this file, which still reads as open |
 | `Awake iOS 26 Redesign.dc.html` | Tours 1 and 2 (`1a`–`1c`, `2a`–`2e`), frozen. Kept for the record and never edited |
