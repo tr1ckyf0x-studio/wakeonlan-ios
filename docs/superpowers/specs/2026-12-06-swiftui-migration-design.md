@@ -88,11 +88,13 @@ names (`accent`, `onAccent`, `accentText`, `accEdge`, `statusOn`, `statusQuiet`,
 `warningText`, the three text tiers). The design and the code have not drifted.
 
 Each `.dc.html` opens with an inline `<svg width="0" height="0">` sprite of icon definitions;
-strip it before reading or the markup is buried under path data. Copying the four `.dc.html`
-files into `docs/design/` is a task in the plan, not something already done — until it lands,
-the artifact is a single point of failure. Note that `CLAUDE.md` on this branch still names
-the retired standalone project `c668bd3e-…` and the `DesignSync` tool; rewriting that section
-is part of the same task.
+strip it before reading or the markup is buried under path data.
+
+**Done on 2026-12-06, the same day this was written.** Phase 0 landed: all five `.dc.html` files
+and the icons are in `docs/design/`, hashed in `MANIFEST.sha256`, and `CLAUDE.md` points there
+instead of at the retired standalone project `c668bd3e-…` and its `DesignSync` tool. The artifact
+is no longer a single point of failure; it is where the design is edited, and the copy is what the
+repository builds against.
 
 ## Approaches considered
 

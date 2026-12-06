@@ -12,31 +12,46 @@ UIKit, Swift, targeting iOS 17.0+. Ships on the App Store as **Awake**.
 
 ## Design source (v2)
 
-The v2 redesign is **not in this repository**. It lives in a Claude Design project and is read with
-the `DesignSync` tool:
+The v2 redesign is **vendored into this repository**, under `docs/design/`;
+[`docs/design/README.md`](docs/design/README.md) lists what each file holds.
 
-```
-projectId: c668bd3e-c8f8-4c1b-b73c-4cc78c8c4ea9
-```
+It is a copy. The design is still *edited* in Claude artifact
+`cd93b353-c66c-4ad4-97b1-80bcdf9a4e78`, and copied here so it survives that artifact — it has
+already outlived one home, the retired standalone Claude Design project `c668bd3e-…` that the
+`DesignSync` tool read. Neither that project nor that tool exists any more; nothing should reach
+for them.
 
-| File | Holds |
+| What | Where |
 |------|-------|
-| `Awake Design System.dc.html` | The system itself, in seven numbered sections: colour, type, radii and rhythm, host status, components, icons, rules. The document is written in Russian and its headings are numbered `01`–`07`, so search by number |
-| `Awake Green Combo.dc.html` | Screen assemblies as numbered cards — `4a` host list, `4b` status alphabet, `3a`/`3b`/`3c` composition studies |
-| `icons/*.svg` | The device icons the mockups use |
+| The accepted assembly — tour `3a` is the chosen variant | `docs/design/Awake Green Combo.dc.html` |
+| The design system, eight sections | `docs/design/Awake Design System.dc.html` |
+| The components, lifted out of the assembly | `docs/design/Awake Components.dc.html` |
+| Device and UI icons, plus the owl | `docs/design/icons/*.svg` |
+| Frozen tours 1 and 2, and the seven conflicts | `docs/design/Awake iOS 26 Redesign.dc.html`, `docs/design/Awake Conflicts.dc.html` |
 
-Components are referred to by those card numbers: card `4b` is the host status alphabet, card `4a`
-the host list.
+Screens are named by the tour-and-card label the markup carries, so grep for it:
+`grep -o 'data-screen-label="[^"]*"'` lists all twelve, `3a · О приложении` among them. Cards
+`4a` (the list mid-load) and `4b` (the status alphabet) assume a host poll the app does not
+perform, so where they disagree with `3a`, `3a` wins.
 
-**The design changes, and a local copy goes stale silently.** Re-fetch with `get_file` and diff
-against whatever you already have before trusting it; the palette and the status states have already
-been revised once mid-implementation. Each file is 100–160 KB and opens with an inline
-`<svg width="0" height="0">` block of icon definitions — strip that block before reading or the
-useful markup is buried under path data.
+Reading one of these files takes two tricks. Each opens with an inline
+`<svg width="0" height="0">` sprite of `<symbol id="ic-…">` definitions, all on one line and a
+quarter of the file — strip it with `grep -v 'svg width="0"'` or the markup is buried under path
+data. And a section's number is a `<span>` on the line *above* its `<h2>`, so find a section by
+its `<!-- ═══ ТИТУЛ ═══ -->` banner instead; section `08` «Контраст», the audit, is the one with
+no banner.
 
-Decisions distilled from the design are written up under `docs/superpowers/specs/`, and the colours
-land in `Wake On Lan/Resources/Assets/Colors.xcassets/DesignSystem/` — read those first, they are
-shorter than the source.
+**Read the write-ups before the source.** Every decision taken from the design is in
+`docs/superpowers/specs/2026-12-06-swiftui-migration-design.md`, the order of work is in the plan
+beside it, and the colours are already in
+`Wake On Lan/Resources/Assets/Colors.xcassets/DesignSystem/`. All three together are a fraction
+of 900 KB of mockup markup, and the design document is the only place that records what `3a` is
+built *minus* — host groups, and host polling with its response times — and that the seven
+questions `Awake Conflicts.dc.html` still asks out loud are settled.
+
+**A vendored copy goes stale silently.** `docs/design/MANIFEST.sha256` is what makes it loud:
+the artifact's `list_files` reports a `sha256` per file, so compare and re-vendor what differs.
+The palette and the host-status states have each been revised once mid-implementation.
 
 ### Where the v2 design system applies
 
