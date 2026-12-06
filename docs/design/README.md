@@ -39,6 +39,28 @@ That takes `Awake Green Combo.dc.html` from 188 KB to 147 KB and leaves every ot
 untouched. Icons render as `<svg><use href="#ic-…">` rather than through a CSS `mask`, because
 masks do not survive the design tool's screenshot and export pipeline.
 
+## Rendering a screen to PNG
+
+`Scripts/render_design_card.py` renders a screen, or any element inside it, out of
+these files with headless Chrome. The screenshots attached to the migration tickets
+come from it, so they can be regenerated rather than re-cropped when the design moves.
+
+```bash
+Scripts/render_design_card.py "3a · О приложении" -o about.png          # the whole screen
+Scripts/render_design_card.py "3a · О приложении" --list              # its children
+Scripts/render_design_card.py "3a · О приложении" -p 3.0 -w 361 -o header.png
+```
+
+`--path` walks child indices from the screen element down; `--list` prints the
+children of whatever it selects, which is how you find the next index. An element
+lifted out of a flex or grid parent loses the width that parent gave it, so pass
+`--width`.
+
+The render uses each `var(--name, #fallback)` fallback, because `support.js`, which
+supplies the theme variables, is not part of the export. That is the dark theme, and
+it is the right picture — but a few fallbacks are stale, so take colours from the
+asset catalogue, never from the pixels.
+
 ## Checking the copy against the artifact
 
 `shasum -c MANIFEST.sha256` only proves this copy is intact. To find out whether the artifact
