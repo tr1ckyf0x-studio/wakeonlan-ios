@@ -1,8 +1,10 @@
 # Host status indicator (component 4b) — design
 
 Date: 2026-08-25
-Source: Claude Design project `c668bd3e-c8f8-4c1b-b73c-4cc78c8c4ea9`
-— `Awake Design System.dc.html` section 04 (host status), `Awake Green Combo.dc.html` cards 4a and 4b.
+Source: `docs/design/Awake Design System.dc.html` section 04 (host status) and
+`docs/design/Awake Green Combo.dc.html` cards 4a and 4b. When this was written those files lived in
+the Claude Design project `c668bd3e-…`, which has since been retired; they were vendored into the
+repository on 2026-12-06.
 The design document is written in Russian; it is referenced here by section and card number, which is
 what those numbers are for.
 

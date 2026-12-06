@@ -45,10 +45,12 @@ English translation beside it; a missing key is a compile error, which is the po
 
 ## Phase 0 — make the design safe to lose
 
-- **0.1 Vendor the design source.** Copy the four `.dc.html` files and `icons/*.svg` out of artifact
+- **0.1 Vendor the design source.** Copy the `.dc.html` files and `icons/*.svg` out of artifact
   `cd93b353-c66c-4ad4-97b1-80bcdf9a4e78` into `docs/design/`, and rewrite the "Design source (v2)"
-  section of `CLAUDE.md`, which still names the retired standalone project and `DesignSync`.
+  section of `CLAUDE.md`, which named the retired standalone project and `DesignSync`.
   *Done when:* `docs/design/` holds the files, and `CLAUDE.md` names the artifact instead.
+  **Done** — `AW-9` and `AW-10`. Five files rather than four: `Awake Conflicts.dc.html` came too,
+  because the design document settles its seven questions and the file itself still reads as open.
 
 ## Phase 1 — About (card `3a · О приложении`)
 
