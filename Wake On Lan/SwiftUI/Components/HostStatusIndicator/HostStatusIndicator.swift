@@ -20,10 +20,10 @@ import SwiftUI
 ///
 /// ```swift
 /// HostStatusIndicator(status: host.status)
-///     .frame(width: AwakeSize.statusDot, height: AwakeSize.statusDot)
+///     .frame(width: Size.statusDot, height: Size.statusDot)
 /// ```
 ///
-/// ``AwakeSize/statusDot`` is the diameter the design uses in every list row. Ring widths (2 and
+/// ``Size/statusDot`` is the diameter the design uses in every list row. Ring widths (2 and
 /// 1) and the glow radius do **not** scale with the frame — the design keeps them absolute, and card 4b makes that
 /// deliberate by drawing an 11 pt dot with the same 2 pt ring. Sizes far from 9 will look
 /// off-proportion until the design supplies numbers for them.
@@ -49,13 +49,13 @@ struct HostStatusIndicator: View {
         Circle()
             .strokeBorder(appearance.stroke, lineWidth: appearance.lineWidth)
             .background(appearance.fill, in: .circle)
-            .shadow(color: appearance.glow, radius: AwakeShadow.statusGlow.radius)
+            .shadow(color: appearance.glow, radius: Shadow.statusGlow.radius)
             .phaseAnimator(pulsePhases) { dot, isCollapsed in
                 dot
-                    .scaleEffect(isCollapsed ? AwakeMotion.pulseScale : 1)
-                    .opacity(isCollapsed ? AwakeMotion.pulseOpacity : 1)
+                    .scaleEffect(isCollapsed ? Motion.pulseScale : 1)
+                    .opacity(isCollapsed ? Motion.pulseOpacity : 1)
             } animation: { _ in
-                .easeInOut(duration: AwakeMotion.pulseDuration)
+                .easeInOut(duration: Motion.pulseDuration)
             }
             .accessibilityHidden(true)
     }
@@ -100,16 +100,16 @@ extension HostStatusIndicator.Appearance {
             self.init(fill: Color(.DesignSystem.statusQuiet))
 
         case .probing:
-            self.init(stroke: Color(.DesignSystem.statusQuiet), lineWidth: AwakeSize.statusRingPolling, isPulsing: true)
+            self.init(stroke: Color(.DesignSystem.statusQuiet), lineWidth: Stroke.statusRingPolling, isPulsing: true)
 
         case .waking:
-            self.init(stroke: Color(.DesignSystem.statusOn), lineWidth: AwakeSize.statusRingPolling, isPulsing: true)
+            self.init(stroke: Color(.DesignSystem.statusOn), lineWidth: Stroke.statusRingPolling, isPulsing: true)
 
         case .unreachable:
             self.init(fill: Color(.DesignSystem.warning))
 
         case .unknown:
-            self.init(stroke: Color(.DesignSystem.statusQuiet), lineWidth: AwakeSize.statusRingIdle)
+            self.init(stroke: Color(.DesignSystem.statusQuiet), lineWidth: Stroke.statusRingIdle)
         }
     }
 }

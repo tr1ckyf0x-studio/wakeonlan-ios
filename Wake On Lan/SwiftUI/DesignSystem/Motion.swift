@@ -1,12 +1,12 @@
 //
-//  AwakeMotion.swift
+//  Motion.swift
 //  Wake on LAN
 //
 
 import SwiftUI
 
 /// The motion the design specifies, from section 04.
-enum AwakeMotion {
+enum Motion {
     /// Half of the 1.1 s pulse the design writes as a CSS cycle. A CSS duration covers the whole
     /// there-and-back run, while this is one leg of it — two legs make the round trip. Reading it
     /// as 1.1 here would halve the speed.
