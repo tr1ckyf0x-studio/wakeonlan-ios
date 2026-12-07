@@ -15,13 +15,13 @@ struct SwiftUIFlowRootView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: Spacing.l) {
+                VStack(alignment: .leading, spacing: DesignSystem.Spacing.l) {
                     section("Host status") {
-                        VStack(alignment: .leading, spacing: Spacing.s) {
+                        VStack(alignment: .leading, spacing: DesignSystem.Spacing.s) {
                             ForEach(HostStatus.allCases, id: \.self) { status in
-                                HStack(spacing: Spacing.s) {
+                                HStack(spacing: DesignSystem.Spacing.s) {
                                     HostStatusIndicator(status: status)
-                                        .frame(width: Size.xs, height: Size.xs)
+                                        .frame(width: DesignSystem.Size.xs, height: DesignSystem.Size.xs)
                                     Text(status.name)
                                         .textStyle(.rowTitle)
                                         .foregroundStyle(Color(.DesignSystem.textPrimary))
@@ -31,14 +31,14 @@ struct SwiftUIFlowRootView: View {
                     }
 
                     section("Buttons") {
-                        VStack(spacing: Spacing.s) {
+                        VStack(spacing: DesignSystem.Spacing.s) {
                             Button {
                             } label: {
                                 Label("Add host", systemSymbol: .plus)
                             }
                             .buttonStyle(.primary)
 
-                            HStack(spacing: Spacing.s) {
+                            HStack(spacing: DesignSystem.Spacing.s) {
                                 Button("Buy") {}
                                     .buttonStyle(.compact(.accent))
                                 Button("Buy") {}
@@ -50,7 +50,7 @@ struct SwiftUIFlowRootView: View {
                         }
                     }
                 }
-                .padding(Spacing.m)
+                .padding(DesignSystem.Spacing.m)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .background(Color(.DesignSystem.background))
@@ -62,7 +62,7 @@ struct SwiftUIFlowRootView: View {
         _ title: String,
         @ViewBuilder content: () -> some View
     ) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.xs) {
+        VStack(alignment: .leading, spacing: DesignSystem.Spacing.xs) {
             Text(title)
                 .textStyle(.overline)
                 .foregroundStyle(Color(.DesignSystem.textTertiary))

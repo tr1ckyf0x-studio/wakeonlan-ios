@@ -20,7 +20,7 @@ import SwiftUI
 private struct DesignSystemCatalogue: View {
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.l) {
+            VStack(alignment: .leading, spacing: DesignSystem.Spacing.l) {
                 section("Palette") { palette }
                 section("Type") { type }
                 section("Radius") { radii }
@@ -30,7 +30,7 @@ private struct DesignSystemCatalogue: View {
                 section("Stroke") { strokes }
                 section("Shadow") { shadows }
             }
-            .padding(Spacing.m)
+            .padding(DesignSystem.Spacing.m)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .background(Color(.DesignSystem.background))
@@ -39,15 +39,15 @@ private struct DesignSystemCatalogue: View {
     // MARK: - Palette
 
     private var palette: some View {
-        VStack(alignment: .leading, spacing: Spacing.xxs) {
+        VStack(alignment: .leading, spacing: DesignSystem.Spacing.xxs) {
             ForEach(Self.colours, id: \.name) { swatch in
-                HStack(spacing: Spacing.s) {
-                    RoundedRectangle(cornerRadius: Radius.s)
+                HStack(spacing: DesignSystem.Spacing.s) {
+                    RoundedRectangle(cornerRadius: DesignSystem.Radius.s)
                         .fill(swatch.colour)
-                        .frame(width: Size.s, height: Size.l / 2)
+                        .frame(width: DesignSystem.Size.s, height: DesignSystem.Size.l / 2)
                         .overlay {
-                            RoundedRectangle(cornerRadius: Radius.s)
-                                .strokeBorder(Color(.DesignSystem.hairline), lineWidth: Stroke.thin)
+                            RoundedRectangle(cornerRadius: DesignSystem.Radius.s)
+                                .strokeBorder(Color(.DesignSystem.hairline), lineWidth: DesignSystem.Stroke.thin)
                         }
                     Text(swatch.name)
                         .textStyle(.monoS)
@@ -60,9 +60,9 @@ private struct DesignSystemCatalogue: View {
     // MARK: - Type
 
     private var type: some View {
-        VStack(alignment: .leading, spacing: Spacing.xs) {
-            ForEach(TextStyle.allCases, id: \.self) { style in
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
+        VStack(alignment: .leading, spacing: DesignSystem.Spacing.xs) {
+            ForEach(DesignSystem.TextStyle.allCases, id: \.self) { style in
+                VStack(alignment: .leading, spacing: DesignSystem.Spacing.xxs) {
                     Text(String(describing: style))
                         .textStyle(.monoS)
                         .foregroundStyle(Color(.DesignSystem.textTertiary))
@@ -77,23 +77,23 @@ private struct DesignSystemCatalogue: View {
     // MARK: - Geometry
 
     private var radii: some View {
-        HStack(alignment: .bottom, spacing: Spacing.s) {
-            specimen("s", Radius.s)
-            specimen("m", Radius.m)
-            specimen("l", Radius.l)
-            specimen("xl", Radius.xl)
-            specimen("xxl", Radius.xxl)
+        HStack(alignment: .bottom, spacing: DesignSystem.Spacing.s) {
+            specimen("s", DesignSystem.Radius.s)
+            specimen("m", DesignSystem.Radius.m)
+            specimen("l", DesignSystem.Radius.l)
+            specimen("xl", DesignSystem.Radius.xl)
+            specimen("xxl", DesignSystem.Radius.xxl)
         }
     }
 
     private func specimen(_ name: String, _ radius: CGFloat) -> some View {
-        VStack(spacing: Spacing.xxs) {
+        VStack(spacing: DesignSystem.Spacing.xxs) {
             RoundedRectangle(cornerRadius: radius)
                 .fill(Color(.DesignSystem.surface))
-                .frame(width: Size.l, height: Size.l)
+                .frame(width: DesignSystem.Size.l, height: DesignSystem.Size.l)
                 .overlay {
                     RoundedRectangle(cornerRadius: radius)
-                        .strokeBorder(Color(.DesignSystem.accent), lineWidth: Stroke.thin)
+                        .strokeBorder(Color(.DesignSystem.accent), lineWidth: DesignSystem.Stroke.thin)
                 }
             Text(verbatim: "\(name) · \(Int(radius))")
                 .textStyle(.monoS)
@@ -102,12 +102,12 @@ private struct DesignSystemCatalogue: View {
     }
 
     private var spacing: some View {
-        VStack(alignment: .leading, spacing: Spacing.xxs) {
+        VStack(alignment: .leading, spacing: DesignSystem.Spacing.xxs) {
             ForEach(Self.spacingSteps, id: \.name) { step in
-                HStack(spacing: Spacing.s) {
+                HStack(spacing: DesignSystem.Spacing.s) {
                     Rectangle()
                         .fill(Color(.DesignSystem.accent))
-                        .frame(width: step.value, height: Spacing.s)
+                        .frame(width: step.value, height: DesignSystem.Spacing.s)
                     Text(verbatim: "\(step.name) · \(Int(step.value))")
                         .textStyle(.monoS)
                         .foregroundStyle(Color(.DesignSystem.textSecondary))
@@ -117,19 +117,19 @@ private struct DesignSystemCatalogue: View {
     }
 
     private var glyphs: some View {
-        HStack(alignment: .bottom, spacing: Spacing.xl) {
-            glyph("s", IconSize.s)
-            glyph("m", IconSize.m)
-            glyph("l", IconSize.l)
+        HStack(alignment: .bottom, spacing: DesignSystem.Spacing.xl) {
+            glyph("s", DesignSystem.IconSize.s)
+            glyph("m", DesignSystem.IconSize.m)
+            glyph("l", DesignSystem.IconSize.l)
         }
     }
 
     private func glyph(_ name: String, _ size: CGFloat) -> some View {
-        VStack(spacing: Spacing.xxs) {
+        VStack(spacing: DesignSystem.Spacing.xxs) {
             Image(systemSymbol: .starFill)
                 .font(.system(size: size, weight: .semibold))
                 .foregroundStyle(Color(.DesignSystem.accent))
-                .frame(height: IconSize.l)
+                .frame(height: DesignSystem.IconSize.l)
             Text(verbatim: "\(name) · \(Int(size))")
                 .textStyle(.monoS)
                 .foregroundStyle(Color(.DesignSystem.textTertiary))
@@ -137,17 +137,17 @@ private struct DesignSystemCatalogue: View {
     }
 
     private var boxes: some View {
-        HStack(alignment: .bottom, spacing: Spacing.s) {
-            box("xs", Size.xs)
-            box("s", Size.s)
-            box("m", Size.m)
-            box("l", Size.l)
+        HStack(alignment: .bottom, spacing: DesignSystem.Spacing.s) {
+            box("xs", DesignSystem.Size.xs)
+            box("s", DesignSystem.Size.s)
+            box("m", DesignSystem.Size.m)
+            box("l", DesignSystem.Size.l)
         }
     }
 
     private func box(_ name: String, _ side: CGFloat) -> some View {
-        VStack(spacing: Spacing.xxs) {
-            RoundedRectangle(cornerRadius: Radius.m)
+        VStack(spacing: DesignSystem.Spacing.xxs) {
+            RoundedRectangle(cornerRadius: DesignSystem.Radius.m)
                 .fill(Color(.DesignSystem.chip))
                 .frame(width: side, height: side)
             Text(verbatim: "\(name) · \(Int(side))")
@@ -157,17 +157,17 @@ private struct DesignSystemCatalogue: View {
     }
 
     private var strokes: some View {
-        VStack(alignment: .leading, spacing: Spacing.s) {
-            weight("thin · 1", Stroke.thin)
-            weight("thick · 2", Stroke.thick)
+        VStack(alignment: .leading, spacing: DesignSystem.Spacing.s) {
+            weight("thin · 1", DesignSystem.Stroke.thin)
+            weight("thick · 2", DesignSystem.Stroke.thick)
         }
     }
 
     private func weight(_ name: String, _ width: CGFloat) -> some View {
-        HStack(spacing: Spacing.s) {
+        HStack(spacing: DesignSystem.Spacing.s) {
             Circle()
                 .strokeBorder(Color(.DesignSystem.textPrimary), lineWidth: width)
-                .frame(width: IconSize.l, height: IconSize.l)
+                .frame(width: DesignSystem.IconSize.l, height: DesignSystem.IconSize.l)
             Text(name)
                 .textStyle(.monoS)
                 .foregroundStyle(Color(.DesignSystem.textSecondary))
@@ -175,17 +175,17 @@ private struct DesignSystemCatalogue: View {
     }
 
     private var shadows: some View {
-        HStack(spacing: Spacing.l) {
+        HStack(spacing: DesignSystem.Spacing.l) {
             drop("accent", .accent)
             drop("sheet", .sheet)
         }
     }
 
-    private func drop(_ name: String, _ shadow: Shadow) -> some View {
-        VStack(spacing: Spacing.xs) {
-            RoundedRectangle(cornerRadius: Radius.l)
+    private func drop(_ name: String, _ shadow: DesignSystem.Shadow) -> some View {
+        VStack(spacing: DesignSystem.Spacing.xs) {
+            RoundedRectangle(cornerRadius: DesignSystem.Radius.l)
                 .fill(Color(.DesignSystem.accent))
-                .frame(width: Size.l, height: Size.l)
+                .frame(width: DesignSystem.Size.l, height: DesignSystem.Size.l)
                 .shadow(shadow)
             Text(name)
                 .textStyle(.monoS)
@@ -199,7 +199,7 @@ private struct DesignSystemCatalogue: View {
         _ title: String,
         @ViewBuilder content: () -> some View
     ) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.xs) {
+        VStack(alignment: .leading, spacing: DesignSystem.Spacing.xs) {
             Text(title)
                 .textStyle(.overline)
                 .foregroundStyle(Color(.DesignSystem.textTertiary))
@@ -222,14 +222,14 @@ extension DesignSystemCatalogue {
     }
 
     fileprivate static let spacingSteps: [Step] = [
-        Step(name: "xxs", value: Spacing.xxs),
-        Step(name: "xs", value: Spacing.xs),
-        Step(name: "s", value: Spacing.s),
-        Step(name: "m", value: Spacing.m),
-        Step(name: "l", value: Spacing.l),
-        Step(name: "xl", value: Spacing.xl),
-        Step(name: "xxl", value: Spacing.xxl),
-        Step(name: "xxxl", value: Spacing.xxxl)
+        Step(name: "xxs", value: DesignSystem.Spacing.xxs),
+        Step(name: "xs", value: DesignSystem.Spacing.xs),
+        Step(name: "s", value: DesignSystem.Spacing.s),
+        Step(name: "m", value: DesignSystem.Spacing.m),
+        Step(name: "l", value: DesignSystem.Spacing.l),
+        Step(name: "xl", value: DesignSystem.Spacing.xl),
+        Step(name: "xxl", value: DesignSystem.Spacing.xxl),
+        Step(name: "xxxl", value: DesignSystem.Spacing.xxxl)
     ]
 
     fileprivate static let colours: [Swatch] = [
@@ -259,7 +259,7 @@ extension DesignSystemCatalogue {
     ]
 
     /// Text that shows what each style is for, in the words the design uses.
-    fileprivate static func sample(for style: TextStyle) -> String {
+    fileprivate static func sample(for style: DesignSystem.TextStyle) -> String {
         switch style {
         case .titleL: "Thank you for using"
         case .titleM: "Awake"
