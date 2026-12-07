@@ -56,7 +56,7 @@ enum TextStyle: Hashable, CaseIterable {
     /// 14 · 600 — the selected chip
     case chipLabelSelected
     /// 13 · 600 — the label of a compact button
-    case buttonCompact
+    case actionLabelCompact
     /// 13 / 1.4 · 400
     case caption
     /// 12 / 1.45 · 400 — the explanation under a field
@@ -169,7 +169,7 @@ extension TextStyle.Metrics {
         case .chipLabelSelected:
             self.init(size: 14, weight: .semibold)
 
-        case .buttonCompact:
+        case .actionLabelCompact:
             self.init(size: 13, weight: .semibold)
 
         case .caption:
