@@ -61,24 +61,40 @@ not restyled: they are being replaced, not updated. Never repaint a UIKit view w
 `DesignSystem/*` colour, and never give a new SwiftUI component a `Legacy*` one — the two palettes
 mark which half of the migration a view belongs to, and mixing them destroys that signal.
 
-### Take every value from the token layer
+### One library, on a 4 pt grid
 
-A new SwiftUI component writes no raw numbers and no colour literals. Colour, font, radius, spacing,
-size, shadow and motion all come from `Wake On Lan/SwiftUI/DesignSystem/`:
+A new SwiftUI component writes no raw numbers and no colour literals. Everything comes from one
+library in `Wake On Lan/SwiftUI/DesignSystem/`, and **a component never has a values file of its
+own**:
 
-| Token | Holds |
-|-------|-------|
-| `Colors.xcassets/DesignSystem/` | every colour, as `Color(.DesignSystem.accent)` |
-| `AwakeTextStyle` | the type scale, applied as `.textStyle(.rowTitle)` — never a bare `.font`, which drops the tracking |
-| `AwakeRadius` / `AwakeSpacing` / `AwakeSize` | section 03 |
-| `AwakeShadow` | the shadow colours from section 01 with their geometry, applied as `.awakeShadow(.accent)` |
-| `AwakeMotion` | the pulse of section 04 |
-| `DesignSystem/Components/Awake<Component>Metrics` | values the design draws for one component and gives no token for |
+| File | Holds |
+|------|-------|
+| `Grid` | the 4 pt step every geometric value is a multiple of, written as `Grid.x(4)` |
+| `Radius` | five corner radii — 8, 12, 16, 24, 32 |
+| `Spacing` | gaps and padding, by role, all aliases into the grid |
+| `Size` | fixed box dimensions, a component's own among them |
+| `Stroke` | line weights — 1 and 2. **Off the grid on purpose**; a weight is not a distance |
+| `TextStyle` | the type scale, applied as `.textStyle(.rowTitle)` — never a bare `.font`, which drops the tracking. **Not on the grid**: type has its own steps |
+| `Shadow` | the shadow colours of section 01 with their geometry, applied as `.shadow(.accent)` |
+| `Motion` | the pulse of section 04 |
+| `Colors.xcassets/DesignSystem/` | every colour, as `Color(.DesignSystem.accent)`, translucent fills included |
+| `DesignSystemCatalogue` | preview-only: the whole library drawn, in both themes |
 
-The last row is the escape hatch, and it stays inside the design system rather than in the view: the
-components section of the design routinely uses type sizes and radii that sections 02 and 03 do not
-list, and those must not be promoted into the shared token files — that would make them claim tokens
-the design does not have.
+Three rules follow from there, and the first replaces a doctrine that used to say the opposite:
+
+1. **A token's name is a label, not a licence.** If the design draws 24 for something, use
+   `Radius.card`, whatever that element is called. Matching by value is reuse. The old rule — that
+   a radius assigned to one role may not be used for another — is what forced a metrics file per
+   component, and it is gone.
+2. **A value the design draws, but the library lacks, is added to the library**, by role, once. It
+   is never written in the view, and never in a file belonging to one component.
+3. **A value the design does not draw is not a token.** A pressed state the design never specifies
+   is an implementation choice: a `private let` beside the view that invented it, where it reads as
+   ours rather than theirs.
+
+The design was drawn in CSS by eye and does not obey the grid on its own — 219 of its 297 radii
+missed it. `Scripts/snap_design_to_grid.py` is the pass that fixed that, and it is re-runnable if
+the design is exported again.
 
 Only two things stay as literals: a structural `spacing: 0`, and the chrome of a preview catalogue,
 which is not product UI.

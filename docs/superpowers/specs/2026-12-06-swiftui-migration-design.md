@@ -153,10 +153,41 @@ Each position earns its place by the seam it proves, cheapest first:
 ### Components are built on first use, not ahead of it
 
 When a screen needs a component, it is built as a real component under
-`Wake On Lan/SwiftUI/Components/`, taking every value from the token layer — never inline in
-the screen, and never ahead of a screen that needs it. A value the design draws for exactly
-one component and gives no token for goes in `DesignSystem/Components/Awake<Component>Metrics`,
-which is the existing escape hatch.
+`Wake On Lan/SwiftUI/Components/`, taking every value from the library — never inline in the
+screen, and never ahead of a screen that needs it.
+
+### The library is one grid, and a component has no values file
+
+Decided on 2026-12-07, when the About menu tile would have been the second component to need
+its own metrics file.
+
+The rule it replaced said that a radius assigned to one role may not be used for another, even
+at the same value — "a chip and a tile differ by one point, and only the role says which is
+which". It followed from that that almost every component needed a file of its own, and that
+the question "what radii does this app have?" had no answer.
+
+So the geometry sits on a **4 pt grid** instead: radii, spacing and box dimensions are all
+multiples of 4, written as `Grid.x(n)` so an off-grid value cannot be added without noticing.
+Snapping collapses the pairs the old rule had to keep apart — 6 and 9 are both 8, 12 and 13 are
+both 12, 22 and 24 are both 24 — and a token's name becomes a label rather than a licence.
+There is no `DesignSystem/Components/` folder.
+
+Three kinds of value stay off the grid, each for its own reason: stroke weights, because 1 pt
+against 2 pt is how the design distinguishes two states; type sizes, because the scale steps in
+1 and 2 pt around what iOS itself uses; and opacities and durations, which are not lengths.
+
+The design did not obey the grid either — 219 of its 297 radii missed it — so it was snapped
+too, in one pass, by `Scripts/snap_design_to_grid.py`. Ties round to the even multiple, which
+keeps the design's own ranges together: a card's 14–18 padding lands on 16 from both ends.
+
+### Tracking only widens, never tightens
+
+The design writes negative tracking on its plain text, −0.8 at 30 pt down to −0.2 at 16. Those
+numbers were authored against a browser, which renders the system typeface without the optical
+adjustment iOS makes for it, so re-applying them on iOS tightens text the platform has already
+tightened. They are gone from both the scale and the mockups. The positive tracking on
+uppercase micro-labels and monospaced addresses stays: that is a deliberate look, and nothing
+applies it for us.
 
 ### A value the platform cannot express is corrected in the design, not worked around in code
 
