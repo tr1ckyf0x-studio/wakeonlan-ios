@@ -206,6 +206,19 @@ no step and belongs to one component is a sign that the layout should produce it
 it. The trade is deliberate: the height now follows the title's length, so a row of one-line
 titles would come out shorter than the mockup draws it.
 
+### The scales live in a `DesignSystem` namespace
+
+Decided on 2026-12-07. Dropping the `Awake` prefix left the scales holding names as general as
+`Size`, `Stroke` and `TextStyle` in the module's own namespace, where the next thing that wants
+one of those words would collide. Nesting them under `DesignSystem` gives the library one entry
+point and makes geometry read the way colour already does: `DesignSystem.Radius.xl` beside
+`Color(.DesignSystem.accent)`.
+
+It costs width at every call site — `DesignSystem.Spacing.m` where `Spacing.m` used to do. No
+alias was added: the longest line in the SwiftUI sources came out at 118 characters, `line_length`
+is disabled in this project anyway, and a `DS` shorthand would be a new name to learn for eleven
+characters saved.
+
 ### Tracking only widens, never tightens
 
 The design writes negative tracking on its plain text, −0.8 at 30 pt down to −0.2 at 16. Those

@@ -20,7 +20,7 @@ import SwiftUI
 ///
 /// ```swift
 /// HostStatusIndicator(status: host.status)
-///     .frame(width: Size.xs, height: Size.xs)
+///     .frame(width: DesignSystem.Size.xs, height: DesignSystem.Size.xs)
 /// ```
 ///
 /// ``Size/xs`` is the diameter the design uses in every list row. Ring widths (2 and
@@ -49,13 +49,13 @@ struct HostStatusIndicator: View {
         Circle()
             .strokeBorder(appearance.stroke, lineWidth: appearance.lineWidth)
             .background(appearance.fill, in: .circle)
-            .shadow(color: appearance.glow, radius: Shadow.statusGlow.radius)
+            .shadow(color: appearance.glow, radius: DesignSystem.Shadow.statusGlow.radius)
             .phaseAnimator(pulsePhases) { dot, isCollapsed in
                 dot
-                    .scaleEffect(isCollapsed ? Motion.pulseScale : 1)
-                    .opacity(isCollapsed ? Motion.pulseOpacity : 1)
+                    .scaleEffect(isCollapsed ? DesignSystem.Motion.pulseScale : 1)
+                    .opacity(isCollapsed ? DesignSystem.Motion.pulseOpacity : 1)
             } animation: { _ in
-                .easeInOut(duration: Motion.pulseDuration)
+                .easeInOut(duration: DesignSystem.Motion.pulseDuration)
             }
             .accessibilityHidden(true)
     }
@@ -100,16 +100,16 @@ extension HostStatusIndicator.Appearance {
             self.init(fill: Color(.DesignSystem.statusQuiet))
 
         case .probing:
-            self.init(stroke: Color(.DesignSystem.statusQuiet), lineWidth: Stroke.thick, isPulsing: true)
+            self.init(stroke: Color(.DesignSystem.statusQuiet), lineWidth: DesignSystem.Stroke.thick, isPulsing: true)
 
         case .waking:
-            self.init(stroke: Color(.DesignSystem.statusOn), lineWidth: Stroke.thick, isPulsing: true)
+            self.init(stroke: Color(.DesignSystem.statusOn), lineWidth: DesignSystem.Stroke.thick, isPulsing: true)
 
         case .unreachable:
             self.init(fill: Color(.DesignSystem.warning))
 
         case .unknown:
-            self.init(stroke: Color(.DesignSystem.statusQuiet), lineWidth: Stroke.thin)
+            self.init(stroke: Color(.DesignSystem.statusQuiet), lineWidth: DesignSystem.Stroke.thin)
         }
     }
 }
