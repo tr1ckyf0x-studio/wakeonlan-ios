@@ -104,6 +104,28 @@ produce it rather than state it**. A menu tile is 124 pt of content in the mocku
 needs a number there; in SwiftUI it is a glyph, a minimum gap and a title, with the grid row
 equalising its siblings — and 124 appears nowhere.
 
+### Six colours are derived from `Accent`, and nothing checks them
+
+Changing the accent means recomputing all six by hand. They fall into two groups, and the second
+is the expensive one:
+
+| Asset | Relation to `Accent` |
+|-------|----------------------|
+| `ShadowAccent` | the same hue at 38 %. The design writes 75 %, which assumes the spread it shrinks the shadow by; without spread that renders twice as bright — see ``Shadow/accent`` |
+| `ChipAccent` | the same hue at 18 % |
+| `StatusGlow` | the same hue, opaque on dark and transparent on light, because the design turns the glow off there |
+| `AccentText` | darkened to `#49601C` for the light theme |
+| `AccentEdge` | darkened to `#5E7A29` for the light theme |
+| `StatusOn` | the same `#5E7A29` on light |
+
+The first three are plain alpha derivations and can be recomputed mechanically. The last three
+were computed for contrast by the audit in section `08` of the design, where the accent itself
+measures 1.41 : 1 against the light background and fails — so a new accent needs that audit run
+again, not a hue swap.
+
+Nothing catches a stale derivative: the asset catalogue has no notion of one colour depending on
+another, the build stays green, and the mistake is visible only on screen, in one theme.
+
 The design was drawn in CSS by eye and does not obey the grid on its own — 219 of its 297 radii
 missed it. `Scripts/snap_design_to_grid.py` is the pass that fixed that, and it is re-runnable if
 the design is exported again.
