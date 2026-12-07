@@ -27,20 +27,20 @@ struct MenuTile: View {
     var body: some View {
         VStack(alignment: .leading, spacing: .zero) {
             icon
-            Spacer(minLength: Spacing.xxxl)
+            Spacer(minLength: DesignSystem.Spacing.xxxl)
             label
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Spacing.m)
+        .padding(DesignSystem.Spacing.m)
         .background(style.tileFill, in: shape)
         .overlay {
-            shape.strokeBorder(style.strokeColor, lineWidth: Stroke.thin)
+            shape.strokeBorder(style.strokeColor, lineWidth: DesignSystem.Stroke.thin)
         }
         .shadow(style.shadow)
     }
 
     private var shape: RoundedRectangle {
-        RoundedRectangle(cornerRadius: Radius.xl)
+        RoundedRectangle(cornerRadius: DesignSystem.Radius.xl)
     }
 
     /// The chip at the top, with the action's glyph centred in it.
@@ -50,14 +50,14 @@ struct MenuTile: View {
     /// rather than `.resizable()`, which scales the vector's stroke along with its box.
     private var icon: some View {
         Image(systemSymbol: configuration.icon)
-            .font(.system(size: IconSize.l, weight: .semibold))
+            .font(.system(size: DesignSystem.IconSize.l, weight: .semibold))
             .foregroundStyle(style.glyphColor)
-            .frame(width: Size.s, height: Size.s)
-            .background(style.iconChipFillColor, in: .rect(cornerRadius: Radius.m))
+            .frame(width: DesignSystem.Size.s, height: DesignSystem.Size.s)
+            .background(style.iconChipFillColor, in: .rect(cornerRadius: DesignSystem.Radius.m))
     }
 
     private var label: some View {
-        VStack(alignment: .leading, spacing: Spacing.xxs) {
+        VStack(alignment: .leading, spacing: DesignSystem.Spacing.xxs) {
             Text(configuration.title)
                 .textStyle(.actionLabel)
                 .foregroundStyle(style.titleColor)
@@ -150,7 +150,7 @@ extension MenuTile {
             }
         }
 
-        fileprivate var shadow: Shadow {
+        fileprivate var shadow: DesignSystem.Shadow {
             switch self {
             case .plain, .plainAccentIcon: .hidden
             case .accent: .accent
@@ -175,11 +175,11 @@ private struct MenuTileCatalogue: View {
     ]
 
     var body: some View {
-        VStack(spacing: Spacing.s) {
+        VStack(spacing: DesignSystem.Spacing.s) {
             row(tiles[0], tiles[1])
             row(tiles[2], tiles[3])
         }
-        .padding(Spacing.m)
+        .padding(DesignSystem.Spacing.m)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(Color(.DesignSystem.background))
     }
@@ -188,7 +188,7 @@ private struct MenuTileCatalogue: View {
         _ leading: MenuTile.Configuration,
         _ trailing: MenuTile.Configuration
     ) -> some View {
-        HStack(alignment: .top, spacing: Spacing.s) {
+        HStack(alignment: .top, spacing: DesignSystem.Spacing.s) {
             MenuTile(configuration: leading)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             MenuTile(configuration: trailing)
