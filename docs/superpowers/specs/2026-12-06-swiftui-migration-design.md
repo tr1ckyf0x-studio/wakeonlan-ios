@@ -180,6 +180,32 @@ The design did not obey the grid either — 219 of its 297 radii missed it — s
 too, in one pass, by `Scripts/snap_design_to_grid.py`. Ties round to the even multiple, which
 keeps the design's own ranges together: a card's 14–18 padding lands on 16 from both ends.
 
+### Scales are named by step, and a component's dimension is produced, not declared
+
+Decided on 2026-12-07, the same day and one round later than the rule above.
+
+Dropping the per-component metrics files was only half the job: the values moved into the shared
+files under the same names — `Size.menuTileChip`, `Size.menuTileGlyph`, `TextStyle.buttonCompact`.
+A library that names a component is that component's metrics file wearing a different hat, and it
+cannot be universal while it does.
+
+So every geometric scale is named by step: `Radius.s`…`xxl`, `Spacing.xxs`…`xxxl`, `IconSize.s`…
+`l`, `Size.xs`…`l`, `Stroke.thin` / `thick`. Fourteen names collapsed to nine steps. Glyph sizes
+got a scale of their own because an icon is measured against the text beside it, not against the
+layout around it.
+
+The cost is that a step says nothing about where it belongs, and picking a neighbouring one gets
+easier. The usual remedy is semantic aliases over the scale — but four names for one 16 pt step is
+what made the first attempt unreadable, so an alias has to earn its place by a role repeating
+across two or three screens.
+
+The last per-component value, a menu tile's 124 pt of content, is not in the library at all. It
+exists in the mockups because CSS needs a number to keep four tiles level; in SwiftUI the tile is
+a glyph, a minimum gap and a title, and the grid row equalises its siblings. A dimension that fits
+no step and belongs to one component is a sign that the layout should produce it rather than state
+it. The trade is deliberate: the height now follows the title's length, so a row of one-line
+titles would come out shorter than the mockup draws it.
+
 ### Tracking only widens, never tightens
 
 The design writes negative tracking on its plain text, −0.8 at 30 pt down to −0.2 at 16. Those
