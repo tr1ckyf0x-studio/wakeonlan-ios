@@ -25,313 +25,313 @@
   <div style="padding:72px 0 0;display:flex;align-items:flex-end;justify-content:space-between;gap:40px">
     <div>
       <div style="font:400 12px/1 var(--mono);letter-spacing:2px;text-transform:uppercase;color:#8E9095">Awake — Wake On Lan</div>
-      <h1 style="margin:18px 0 0;font:600 44px/1.05 var(--sf);letter-spacing:-1.4px;color:#F3F3F5">Компоненты</h1>
+      <h1 style="margin:16px 0 0;font:600 44px/1.05 var(--sf);letter-spacing:-1.4px;color:#F3F3F5">Компоненты</h1>
       <p style="margin:16px 0 0;max-width:700px;font:400 16px/1.55 var(--sf);color:#9A9CA2;text-wrap:pretty">Экраны Green Combo разобраны на четыре слоя. Атом не содержит других частей, молекула склеивает атомы, компонент собирается из молекул, блок расставляет компоненты на экране. У каждой карточки указано, из чего она собрана и куда входит дальше.</p>
     </div>
-    <button onClick="{{ toggleTheme }}" style="flex:none;display:flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:23px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#E8E8EA;font:500 14px/1 var(--sf);cursor:pointer" style-hover="background:rgba(255,255,255,.1)">
-      <span style="width:14px;height:14px;border-radius:50%;background:#F3F3F5;box-shadow:inset -4px -2px 0 0 #141518"></span>
+    <button onClick="{{ toggleTheme }}" style="flex:none;display:flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:24px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#E8E8EA;font:500 14px/1 var(--sf);cursor:pointer" style-hover="background:rgba(255,255,255,.1)">
+      <span style="width:16px;height:16px;border-radius:50%;background:#F3F3F5;box-shadow:inset -4px -2px 0 0 #141518"></span>
       <span>{{ themeName }}</span>
     </button>
   </div>
 
   <div style="height:1px;background:rgba(255,255,255,.1);margin:56px 0 0"></div>
   <div style="padding:56px 0 0">
-    <div style="display:flex;align-items:baseline;gap:14px">
+    <div style="display:flex;align-items:baseline;gap:16px">
       <span style="font:400 12px/1 var(--mono);letter-spacing:1.6px;color:#8E9095">01</span>
       <h2 style="margin:0;font:600 26px/1 var(--sf);letter-spacing:-.6px;color:#F3F3F5">Атомы</h2>
       <span style="font:400 13px/1 var(--sf);color:#8E9095">не содержат других частей</span>
     </div>
-    <div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">A1 · Точка статуса</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">d 9 · d 7 в легенде</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;gap:20px">
-          <div style="display:flex;flex-direction:column;align-items:center;gap:9px"><span style="width:9px;height:9px;border-radius:50%;background:var(--stOn,#ADE04C);box-shadow:var(--stGlow,0 0 10px #ADE04C)"></span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">on</span></div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:9px"><span style="width:9px;height:9px;border-radius:50%;background:var(--stQuiet,#6E7075)"></span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">off</span></div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:9px"><span style="width:9px;height:9px;border-radius:50%;border:2px solid var(--stQuiet,#6E7075);box-sizing:border-box;animation:awPing 1.1s ease-in-out infinite"></span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">probing</span></div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:9px"><span style="width:9px;height:9px;border-radius:50%;border:2px solid var(--stOn,#ADE04C);box-sizing:border-box;animation:awPing 1.1s ease-in-out infinite"></span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">waking</span></div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:9px"><span style="width:9px;height:9px;border-radius:50%;background:var(--warn,#D84547)"></span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">error</span></div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:9px"><span style="width:9px;height:9px;border-radius:50%;border:1px solid var(--stQuiet,#6E7075);box-sizing:border-box"></span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">unknown</span></div>
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;gap:20px">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:var(--stOn,#ADE04C);box-shadow:var(--stGlow,0 0 10px #ADE04C)"></span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">on</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:var(--stQuiet,#6E7075)"></span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">off</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;border:2px solid var(--stQuiet,#6E7075);box-sizing:border-box;animation:awPing 1.1s ease-in-out infinite"></span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">probing</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;border:2px solid var(--stOn,#ADE04C);box-sizing:border-box;animation:awPing 1.1s ease-in-out infinite"></span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">waking</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:var(--warn,#D84547)"></span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">error</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;border:1px solid var(--stQuiet,#6E7075);box-sizing:border-box"></span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">unknown</span></div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Свойства: цвет — status-on / status-quiet / warning, стиль — заливка, контур 2px, контур 1px, плюс флаг пульсации. Прозрачности нет. Входит в M1.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Свойства: цвет — status-on / status-quiet / warning, стиль — заливка, контур 2px, контур 1px, плюс флаг пульсации. Прозрачности нет. Входит в M1.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">A2 · Глиф</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">20 · 24 · 44 · 52</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px;display:flex;align-items:flex-end;gap:22px">
-          <div style="display:flex;flex-direction:column;align-items:center;gap:9px"><svg style="width:20px;height:20px;fill:var(--fg2,#A8AAAF)"><use href="#ic-pc"></use></svg><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">20 строка</span></div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:9px"><svg style="width:24px;height:24px;fill:var(--fg2,#A8AAAF)"><use href="#ic-macmini"></use></svg><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">24 лист</span></div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:9px"><svg style="width:44px;height:44px;fill:var(--fg2,#A8AAAF)"><use href="#ic-server-rack"></use></svg><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">44</span></div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:9px"><svg style="width:52px;height:52px;fill:var(--fg2,#A8AAAF)"><use href="#ic-pc"></use></svg><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">52 кнопка</span></div>
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px;display:flex;align-items:flex-end;gap:24px">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><svg style="width:20px;height:20px;fill:var(--fg2,#A8AAAF)"><use href="#ic-pc"></use></svg><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">20 строка</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><svg style="width:24px;height:24px;fill:var(--fg2,#A8AAAF)"><use href="#ic-macmini"></use></svg><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">24 лист</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><svg style="width:44px;height:44px;fill:var(--fg2,#A8AAAF)"><use href="#ic-server-rack"></use></svg><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">44</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><svg style="width:52px;height:52px;fill:var(--fg2,#A8AAAF)"><use href="#ic-pc"></use></svg><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">52 кнопка</span></div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">SF Symbols, 13 типов устройств и 9 интерфейсных. Красится currentColor: text-secondary в покое, accent-text у активного, on-accent на заливке. Входит в M1, M6, C4.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">SF Symbols, 13 типов устройств и 9 интерфейсных. Красится currentColor: text-secondary в покое, accent-text у активного, on-accent на заливке. Входит в M1, M6, C4.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">A3 · Пилюля</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">r 9 у всех</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
-          <span style="padding:6px 10px;border-radius:9px;background:var(--acc,#ADE04C);color:var(--on,#1D2A08);font:600 11px/1 var(--sf)">Включается</span>
-          <span style="padding:6px 10px;border-radius:9px;background:color-mix(in oklab, var(--warn,#D84547) 20%, transparent);color:var(--warnT,#FF8A8B);font:600 11px/1 var(--sf)">Ошибка</span>
-          <span style="padding:6px 10px;border-radius:9px;background:var(--chip,rgba(255,255,255,.09));color:var(--fg2,#A8AAAF);font:600 11px/1 var(--sf)">Спит</span>
-          <span style="padding:5px 10px;border-radius:9px;background:var(--acc,#ADE04C);color:var(--on,#1D2A08);font:600 10px/1 var(--sf);letter-spacing:.5px">ВЫБИРАЮТ ЧАЩЕ</span>
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <span style="padding:8px 8px;border-radius:8px;background:var(--acc,#ADE04C);color:var(--on,#1D2A08);font:600 11px/1 var(--sf)">Включается</span>
+          <span style="padding:8px 8px;border-radius:8px;background:color-mix(in oklab, var(--warn,#D84547) 20%, transparent);color:var(--warnT,#FF8A8B);font:600 11px/1 var(--sf)">Ошибка</span>
+          <span style="padding:8px 8px;border-radius:8px;background:var(--chip,rgba(255,255,255,.09));color:var(--fg2,#A8AAAF);font:600 11px/1 var(--sf)">Спит</span>
+          <span style="padding:4px 8px;border-radius:8px;background:var(--acc,#ADE04C);color:var(--on,#1D2A08);font:600 10px/1 var(--sf);letter-spacing:.5px">ВЫБИРАЮТ ЧАЩЕ</span>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Радиус 9 у всех четырёх, включая бейдж: вертикальные отступы подобраны так, чтобы ни одна пилюля не превращалась в капсулу — угол должен читаться. Текст ошибки берёт warning-text, он считается против подложки warning 20%. Входит в M3, C10.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Радиус 9 у всех четырёх, включая бейдж: вертикальные отступы подобраны так, чтобы ни одна пилюля не превращалась в капсулу — угол должен читаться. Текст ошибки берёт warning-text, он считается против подложки warning 20%. Входит в M3, C10.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">A4 · Чип</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">10 / 15 · r 13</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;gap:8px">
-          <span style="padding:10px 15px;border-radius:13px;background:var(--acc,#ADE04C);font:600 14px/1 var(--sf);color:var(--on,#1D2A08)">Выбран</span>
-          <span style="padding:10px 15px;border-radius:13px;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08));font:500 14px/1 var(--sf);color:var(--fg2,#A8AAAF)">Обычный</span>
-          <span style="display:flex;align-items:center;gap:6px;padding:10px 15px;border-radius:13px;background:var(--card,#17181B);border:1px dashed var(--stroke,rgba(255,255,255,.18));font:500 14px/1 var(--sf);color:var(--fg3,#808287)"><svg style="width:11px;height:11px;fill:currentColor"><use href="#ic-plus"></use></svg>Новый</span>
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;gap:8px">
+          <span style="padding:8px 16px;border-radius:12px;background:var(--acc,#ADE04C);font:600 14px/1 var(--sf);color:var(--on,#1D2A08)">Выбран</span>
+          <span style="padding:8px 16px;border-radius:12px;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08));font:500 14px/1 var(--sf);color:var(--fg2,#A8AAAF)">Обычный</span>
+          <span style="display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:12px;background:var(--card,#17181B);border:1px dashed var(--stroke,rgba(255,255,255,.18));font:500 14px/1 var(--sf);color:var(--fg3,#808287)"><svg style="width:12px;height:12px;fill:currentColor"><use href="#ic-plus"></use></svg>Новый</span>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Выбранный — вес 600 и заливка accent, обычный — 500 на surface с hairline, пунктирный открывает поле создания. Входит в C7.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Выбранный — вес 600 и заливка accent, обычный — 500 на surface с hairline, пунктирный открывает поле создания. Входит в C7.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">A5 · Метка</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">11 / 600 · +1.3 · +0.8 · +0.9</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:14px">
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:16px">
           <div style="display:flex;align-items:baseline;justify-content:space-between"><span style="font:600 11px/1 var(--sf);letter-spacing:1.3px;color:var(--fg3,#808287)">ДОМ · 3</span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">overline</span></div>
           <div style="display:flex;align-items:baseline;justify-content:space-between"><span style="font:600 11px/1 var(--sf);letter-spacing:.8px;color:var(--fg3,#808287)">MAC АДРЕС</span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">field-label</span></div>
           <div style="display:flex;align-items:baseline;justify-content:space-between"><span style="font:600 11px/1 var(--sf);letter-spacing:.9px;color:var(--accT,#ADE04C)">ЗАЧЕМ УКАЗЫВАТЬ IP</span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">note-label</span></div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Один атом, три трекинга по назначению: раздел списка, метка поля, заголовок заметки. Всегда капсом, третичным или акцентом. Входит в M4, M5, C5.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Один атом, три трекинга по назначению: раздел списка, метка поля, заголовок заметки. Всегда капсом, третичным или акцентом. Входит в M4, M5, C5.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">A6 · Значение</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">17 · 16 · 11</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px">
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px">
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px"><span style="font:400 17px/1.1 var(--sf);color:var(--fg,#F3F3F5)">Игровой ПК</span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">field-value</span></div>
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px"><span style="font:400 17px/1.1 var(--mono);letter-spacing:.5px;color:var(--fg,#F3F3F5)">FF:AA:11:FD:FF:FF</span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">mono +0.5</span></div>
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px"><span style="font:500 16px/1 var(--sf);letter-spacing:-.2px;color:var(--fg,#F3F3F5)">Mac Studio</span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">row-title</span></div>
           <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px"><span style="font:400 11px/1 var(--mono);letter-spacing:.3px;color:var(--fg3,#808287)">AC:DE:48:00:11:22</span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">mono-s</span></div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Адрес, порт и время — всегда моноширинным, колонки цифр должны совпадать по ширине. Имена — системным. Входит в M1, M2, M5.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Адрес, порт и время — всегда моноширинным, колонки цифр должны совпадать по ширине. Имена — системным. Входит в M1, M2, M5.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">A7 · Служебные знаки</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">курсор 2×19 · шеврон 8×13</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;gap:26px;align-items:center">
-          <div style="display:flex;flex-direction:column;align-items:center;gap:9px"><span style="width:2px;height:19px;border-radius:1px;background:var(--acc,#ADE04C);animation:awLed 1.1s steps(1,end) infinite"></span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">курсор</span></div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:9px"><svg style="width:8px;height:13px;fill:var(--fg3,#808287);transform:rotate(180deg)"><use href="#ic-chevron-backward"></use></svg><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">шеврон</span></div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:9px"><span style="width:36px;height:4px;border-radius:2px;background:var(--fg3,#808287)"></span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">рукоятка</span></div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:9px"><span style="width:44px;height:1px;background:var(--hair,rgba(255,255,255,.08))"></span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">hairline</span></div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:9px"><span style="width:40px;height:2px;background:var(--acc,#ADE04C)"></span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">полоса ожидания</span></div>
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;gap:24px;align-items:center">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span style="width:2px;height:20px;border-radius:1px;background:var(--acc,#ADE04C);animation:awLed 1.1s steps(1,end) infinite"></span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">курсор</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><svg style="width:8px;height:12px;fill:var(--fg3,#808287);transform:rotate(180deg)"><use href="#ic-chevron-backward"></use></svg><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">шеврон</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span style="width:36px;height:4px;border-radius:2px;background:var(--fg3,#808287)"></span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">рукоятка</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span style="width:44px;height:1px;background:var(--hair,rgba(255,255,255,.08))"></span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">hairline</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><span style="width:40px;height:2px;background:var(--acc,#ADE04C)"></span><span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">полоса ожидания</span></div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Курсор мигает шагами, без плавности. Разделитель всегда с отступом 14 слева, чтобы линия начиналась под текстом, а не под точкой. Входит в M1, M2, C1, C8.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Курсор мигает шагами, без плавности. Разделитель всегда с отступом 14 слева, чтобы линия начиналась под текстом, а не под точкой. Входит в M1, M2, C1, C8.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">A8 · Поверхности</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">r 12 · 16 · 22 · 24</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;gap:14px">
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;gap:16px">
           <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
-            <div style="width:78px;height:52px;border-radius:12px;background:var(--chip,rgba(255,255,255,.09))"></div>
+            <div style="width:80px;height:52px;border-radius:12px;background:var(--chip,rgba(255,255,255,.09))"></div>
             <span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">chip 12</span>
           </div>
           <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
-            <div style="width:78px;height:52px;border-radius:16px;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08))"></div>
+            <div style="width:80px;height:52px;border-radius:16px;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08))"></div>
             <span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">group 16</span>
           </div>
           <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
-            <div style="width:78px;height:52px;border-radius:22px;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08))"></div>
+            <div style="width:80px;height:52px;border-radius:24px;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08))"></div>
             <span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">field 22</span>
           </div>
           <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
-            <div style="width:78px;height:52px;border-radius:24px 24px 0 0;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08))"></div>
+            <div style="width:80px;height:52px;border-radius:24px 24px 0 0;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08))"></div>
             <span style="font:400 10px/1 var(--mono);color:var(--fg3,#808287)">sheet 24</span>
           </div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Четыре подложки на весь набор. Chip — полупрозрачный, остальные плотные с hairline. Стекла нет: вид не зависит от Reduce Transparency.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Четыре подложки на весь набор. Chip — полупрозрачный, остальные плотные с hairline. Стекла нет: вид не зависит от Reduce Transparency.</div>
       </div>
     </div>
   </div>
 
   <div style="height:1px;background:rgba(255,255,255,.1);margin:56px 0 0"></div>
   <div style="padding:56px 0 0">
-    <div style="display:flex;align-items:baseline;gap:14px">
+    <div style="display:flex;align-items:baseline;gap:16px">
       <span style="font:400 12px/1 var(--mono);letter-spacing:1.6px;color:#8E9095">02</span>
       <h2 style="margin:0;font:600 26px/1 var(--sf);letter-spacing:-.6px;color:#F3F3F5">Молекулы</h2>
       <span style="font:400 13px/1 var(--sf);color:#8E9095">склеены из атомов</span>
     </div>
-    <div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">M1 · Ячейка хоста, две строки</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">A1 + A2 + A6 · p 11 / 14</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:14px">
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px">
           <div style="border-radius:16px;overflow:hidden;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08))">
-            <div style="display:flex;align-items:center;gap:12px;padding:11px 14px">
-              <span style="width:9px;height:9px;flex:none;border-radius:50%;background:var(--stOn,#ADE04C);box-shadow:var(--stGlow,0 0 10px #ADE04C)"></span>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px">
+              <span style="width:8px;height:8px;flex:none;border-radius:50%;background:var(--stOn,#ADE04C);box-shadow:var(--stGlow,0 0 10px #ADE04C)"></span>
               <svg style="width:20px;height:20px;flex:none;fill:var(--fg2,#A8AAAF)"><use href="#ic-macmini"></use></svg>
               <div style="flex:1;min-width:0">
                 <div style="font:500 16px/1 var(--sf);letter-spacing:-.2px;color:var(--fg,#F3F3F5)">Mac Studio</div>
-                <div style="margin-top:6px;font:400 11px/1 var(--mono);letter-spacing:.3px;color:var(--fg3,#808287)">AC:DE:48:00:11:22</div>
+                <div style="margin-top:8px;font:400 11px/1 var(--mono);letter-spacing:.3px;color:var(--fg3,#808287)">AC:DE:48:00:11:22</div>
               </div>
               <span style="flex:none;font:400 11px/1 var(--sf);color:var(--fg3,#808287)">1 мс</span>
             </div>
-            <div style="height:1px;background:var(--hair,rgba(255,255,255,.08));margin-left:14px"></div>
+            <div style="height:1px;background:var(--hair,rgba(255,255,255,.08));margin-left:16px"></div>
             <div style="position:relative;background:color-mix(in oklab, var(--acc,#ADE04C) 9%, transparent)">
-              <div style="display:flex;align-items:center;gap:12px;padding:11px 14px">
-                <span style="width:9px;height:9px;flex:none;border-radius:50%;border:2px solid var(--stOn,#ADE04C);box-sizing:border-box;animation:awPing 1.1s ease-in-out infinite"></span>
+              <div style="display:flex;align-items:center;gap:12px;padding:12px 16px">
+                <span style="width:8px;height:8px;flex:none;border-radius:50%;border:2px solid var(--stOn,#ADE04C);box-sizing:border-box;animation:awPing 1.1s ease-in-out infinite"></span>
                 <svg style="width:20px;height:20px;flex:none;fill:var(--accT,#ADE04C)"><use href="#ic-pc"></use></svg>
                 <div style="flex:1;min-width:0">
                   <div style="font:500 16px/1 var(--sf);letter-spacing:-.2px;color:var(--fg,#F3F3F5)">Игровой ПК</div>
-                  <div style="margin-top:6px;font:600 11px/1 var(--sf);letter-spacing:.2px;color:var(--accT,#ADE04C)">Включается… ещё 47 с</div>
+                  <div style="margin-top:8px;font:600 11px/1 var(--sf);letter-spacing:.2px;color:var(--accT,#ADE04C)">Включается… ещё 47 с</div>
                 </div>
                 <span style="flex:none;font:400 11px/1 var(--mono);color:var(--fg2,#A8AAAF)">опрос 5/20</span>
               </div>
               <div style="position:absolute;left:0;bottom:0;width:22%;height:2px;background:var(--acc,#ADE04C)"></div>
             </div>
-            <div style="height:1px;background:var(--hair,rgba(255,255,255,.08));margin-left:14px"></div>
-            <div style="display:flex;align-items:center;gap:12px;padding:11px 14px">
-              <span style="width:9px;height:9px;flex:none;border-radius:50%;background:var(--warn,#D84547)"></span>
+            <div style="height:1px;background:var(--hair,rgba(255,255,255,.08));margin-left:16px"></div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px">
+              <span style="width:8px;height:8px;flex:none;border-radius:50%;background:var(--warn,#D84547)"></span>
               <svg style="width:20px;height:20px;flex:none;fill:var(--fg2,#A8AAAF)"><use href="#ic-externaldrive-connected"></use></svg>
               <div style="flex:1;min-width:0">
                 <div style="font:500 16px/1 var(--sf);letter-spacing:-.2px;color:var(--fg,#F3F3F5)">NAS в кабинете</div>
-                <div style="margin-top:6px;font:500 11px/1 var(--sf);color:var(--warnT,#FF8A8B)">Нет Wi-Fi — пакет не отправлен</div>
+                <div style="margin-top:8px;font:500 11px/1 var(--sf);color:var(--warnT,#FF8A8B)">Нет Wi-Fi — пакет не отправлен</div>
               </div>
               <span style="flex:none;font:400 11px/1 var(--sf);color:var(--accT,#ADE04C)">Ещё раз</span>
             </div>
           </div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Слоты: точка, глиф, имя, вторая строка, хвост справа. Вторая строка меняет содержимое — MAC в покое, текст состояния во время события; ширина вся, обрезать нечего. Активная ячейка получает подложку accent 9% и полосу. Входит в C1.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Слоты: точка, глиф, имя, вторая строка, хвост справа. Вторая строка меняет содержимое — MAC в покое, текст состояния во время события; ширина вся, обрезать нечего. Активная ячейка получает подложку accent 9% и полосу. Входит в C1.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">M2 · Ячейка хоста, одна строка</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">A1 + A2 + A3 · h 54</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:14px">
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px">
           <div style="border-radius:16px;overflow:hidden;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08))">
-            <div style="display:flex;align-items:center;gap:12px;height:54px;padding:0 14px">
-              <span style="width:9px;height:9px;flex:none;border-radius:50%;background:var(--stOn,#ADE04C);box-shadow:var(--stGlow,0 0 10px #ADE04C)"></span>
+            <div style="display:flex;align-items:center;gap:12px;height:56px;padding:0 16px">
+              <span style="width:8px;height:8px;flex:none;border-radius:50%;background:var(--stOn,#ADE04C);box-shadow:var(--stGlow,0 0 10px #ADE04C)"></span>
               <svg style="width:20px;height:20px;flex:none;fill:var(--fg2,#A8AAAF)"><use href="#ic-macmini"></use></svg>
               <span style="flex:1;min-width:0;font:500 16px/1 var(--sf);letter-spacing:-.2px;color:var(--fg,#F3F3F5);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Mac Studio</span>
               <span style="flex:none;font:400 11px/1 var(--mono);color:var(--fg3,#808287)">AC:DE:48</span>
             </div>
-            <div style="height:1px;background:var(--hair,rgba(255,255,255,.08));margin-left:14px"></div>
-            <div style="display:flex;align-items:center;gap:12px;height:54px;padding:0 14px;background:color-mix(in oklab, var(--acc,#ADE04C) 9%, transparent)">
-              <span style="width:9px;height:9px;flex:none;border-radius:50%;border:2px solid var(--stOn,#ADE04C);box-sizing:border-box;animation:awPing 1.1s ease-in-out infinite"></span>
+            <div style="height:1px;background:var(--hair,rgba(255,255,255,.08));margin-left:16px"></div>
+            <div style="display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;background:color-mix(in oklab, var(--acc,#ADE04C) 9%, transparent)">
+              <span style="width:8px;height:8px;flex:none;border-radius:50%;border:2px solid var(--stOn,#ADE04C);box-sizing:border-box;animation:awPing 1.1s ease-in-out infinite"></span>
               <svg style="width:20px;height:20px;flex:none;fill:var(--accT,#ADE04C)"><use href="#ic-pc"></use></svg>
               <span style="flex:1;min-width:0;font:500 16px/1 var(--sf);letter-spacing:-.2px;color:var(--fg,#F3F3F5);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Игровой ПК</span>
-              <span style="flex:none;padding:6px 10px;border-radius:9px;background:var(--acc,#ADE04C);color:var(--on,#1D2A08);font:600 11px/1 var(--sf)">Включается</span>
+              <span style="flex:none;padding:8px 8px;border-radius:8px;background:var(--acc,#ADE04C);color:var(--on,#1D2A08);font:600 11px/1 var(--sf)">Включается</span>
             </div>
-            <div style="height:1px;background:var(--hair,rgba(255,255,255,.08));margin-left:14px"></div>
-            <div style="display:flex;align-items:center;gap:12px;height:54px;padding:0 14px">
-              <span style="width:9px;height:9px;flex:none;border-radius:50%;background:var(--warn,#D84547)"></span>
+            <div style="height:1px;background:var(--hair,rgba(255,255,255,.08));margin-left:16px"></div>
+            <div style="display:flex;align-items:center;gap:12px;height:56px;padding:0 16px">
+              <span style="width:8px;height:8px;flex:none;border-radius:50%;background:var(--warn,#D84547)"></span>
               <svg style="width:20px;height:20px;flex:none;fill:var(--fg2,#A8AAAF)"><use href="#ic-externaldrive-connected"></use></svg>
               <span style="flex:1;min-width:0;font:500 16px/1 var(--sf);letter-spacing:-.2px;color:var(--fg,#F3F3F5);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">NAS в кабинете</span>
-              <span style="flex:none;padding:6px 10px;border-radius:9px;background:color-mix(in oklab, var(--warn,#D84547) 20%, transparent);color:var(--warnT,#FF8A8B);font:600 11px/1 var(--sf)">Ошибка</span>
+              <span style="flex:none;padding:8px 8px;border-radius:8px;background:color-mix(in oklab, var(--warn,#D84547) 20%, transparent);color:var(--warnT,#FF8A8B);font:600 11px/1 var(--sf)">Ошибка</span>
             </div>
           </div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Плотный вариант: имя обрезается многоточием, состояние уходит в пилюлю фиксированной ширины, полная фраза остаётся в журнале. Входит в C1.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Плотный вариант: имя обрезается многоточием, состояние уходит в пилюлю фиксированной ширины, полная фраза остаётся в журнале. Входит в C1.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">M3 · Строка «ключ — значение»</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">A5 + A6 + A7 · метка 112</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:14px">
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px">
           <div style="border-radius:16px;overflow:hidden;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08))">
-            <div style="display:flex;align-items:center;gap:12px;height:54px;padding:0 14px">
+            <div style="display:flex;align-items:center;gap:12px;height:56px;padding:0 16px">
               <span style="width:112px;flex:none;font:400 16px/1 var(--sf);color:var(--fg,#F3F3F5)">Название</span>
               <span style="flex:1;text-align:right;font:400 16px/1 var(--sf);color:var(--fg2,#A8AAAF)">Игровой ПК</span>
             </div>
-            <div style="height:1px;background:var(--hair,rgba(255,255,255,.08));margin-left:14px"></div>
-            <div style="display:flex;align-items:center;gap:12px;height:54px;padding:0 14px;box-shadow:inset 2px 0 0 0 var(--acc,#ADE04C)">
+            <div style="height:1px;background:var(--hair,rgba(255,255,255,.08));margin-left:16px"></div>
+            <div style="display:flex;align-items:center;gap:12px;height:56px;padding:0 16px;box-shadow:inset 2px 0 0 0 var(--acc,#ADE04C)">
               <span style="width:112px;flex:none;font:400 16px/1 var(--sf);color:var(--fg,#F3F3F5)">MAC</span>
               <span style="flex:1;text-align:right;font:400 16px/1 var(--mono);letter-spacing:.4px;color:var(--fg,#F3F3F5)">FF:AA:11:FD:FF:FF</span>
-              <span style="width:2px;height:18px;border-radius:1px;background:var(--acc,#ADE04C);animation:awLed 1.1s steps(1,end) infinite"></span>
+              <span style="width:2px;height:16px;border-radius:1px;background:var(--acc,#ADE04C);animation:awLed 1.1s steps(1,end) infinite"></span>
             </div>
-            <div style="height:1px;background:var(--hair,rgba(255,255,255,.08));margin-left:14px"></div>
-            <div style="display:flex;align-items:center;gap:12px;height:58px;padding:0 14px">
+            <div style="height:1px;background:var(--hair,rgba(255,255,255,.08));margin-left:16px"></div>
+            <div style="display:flex;align-items:center;gap:12px;height:56px;padding:0 16px">
               <span style="flex:1;font:400 16px/1 var(--sf);color:var(--fg,#F3F3F5)">Иконка</span>
-              <span style="width:34px;height:34px;border-radius:10px;background:var(--chip,rgba(255,255,255,.09));display:grid;place-items:center"><svg style="width:19px;height:19px;fill:var(--accT,#ADE04C)"><use href="#ic-pc"></use></svg></span>
-              <svg style="width:8px;height:13px;fill:var(--fg3,#808287);transform:rotate(180deg)"><use href="#ic-chevron-backward"></use></svg>
+              <span style="width:32px;height:32px;border-radius:8px;background:var(--chip,rgba(255,255,255,.09));display:grid;place-items:center"><svg style="width:20px;height:20px;fill:var(--accT,#ADE04C)"><use href="#ic-pc"></use></svg></span>
+              <svg style="width:8px;height:12px;fill:var(--fg3,#808287);transform:rotate(180deg)"><use href="#ic-chevron-backward"></use></svg>
             </div>
           </div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Три вида хвоста: значение, значение с курсором, превью с шевроном. Активная строка помечается вкладкой accent 2px слева. Входит в C5.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Три вида хвоста: значение, значение с курсором, превью с шевроном. Активная строка помечается вкладкой accent 2px слева. Входит в C5.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">M4 · Заголовок раздела</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">A5 · 8 до группы, 20 после</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:14px">
-          <div style="padding:0 6px 8px;font:600 11px/1 var(--sf);letter-spacing:1.3px;color:var(--fg3,#808287)">ДОМ · 3</div>
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px">
+          <div style="padding:0 8px 8px;font:600 11px/1 var(--sf);letter-spacing:1.3px;color:var(--fg3,#808287)">ДОМ · 3</div>
           <div style="height:44px;border-radius:16px;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08))"></div>
-          <div style="display:flex;align-items:baseline;justify-content:space-between;padding:20px 6px 8px">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;padding:20px 8px 8px">
             <span style="font:600 11px/1 var(--sf);letter-spacing:1.3px;color:var(--fg3,#808287)">ЖУРНАЛ</span>
             <span style="font:400 12px/1 var(--sf);color:var(--accT,#ADE04C)">Все события</span>
           </div>
           <div style="height:44px;border-radius:16px;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08))"></div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Два варианта: только метка и метка с действием справа. Счётчик хостов идёт через средник в самой метке, отдельного элемента не нужно. Входит в C1, C8, B1.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Два варианта: только метка и метка с действием справа. Счётчик хостов идёт через средник в самой метке, отдельного элемента не нужно. Входит в C1, C8, B1.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">M5 · Поле ввода</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">A5 + A6 + A7 · r 22 · 15 / 17</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px">
-          <div style="padding:15px 17px;border-radius:22px;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08))">
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px">
+          <div style="padding:16px 16px;border-radius:24px;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08))">
             <div style="font:600 11px/1 var(--sf);letter-spacing:.8px;color:var(--fg3,#808287)">НАЗВАНИЕ</div>
-            <div style="margin-top:9px;font:400 17px/1.1 var(--sf);color:var(--fg,#F3F3F5)">Игровой ПК</div>
+            <div style="margin-top:8px;font:400 17px/1.1 var(--sf);color:var(--fg,#F3F3F5)">Игровой ПК</div>
           </div>
-          <div style="padding:15px 17px;border-radius:22px;background:var(--card,#17181B);border:1.5px solid var(--acc,#ADE04C);box-shadow:0 0 0 4px color-mix(in oklab, var(--acc,#ADE04C) 14%, transparent)">
+          <div style="padding:16px 16px;border-radius:24px;background:var(--card,#17181B);border:1.5px solid var(--acc,#ADE04C);box-shadow:0 0 0 4px color-mix(in oklab, var(--acc,#ADE04C) 14%, transparent)">
             <div style="display:flex;align-items:center;justify-content:space-between">
               <div style="font:600 11px/1 var(--sf);letter-spacing:.8px;color:var(--accT,#ADE04C)">MAC АДРЕС</div>
               <span style="font:400 11px/1 var(--mono);color:var(--fg3,#808287)">17 / 17</span>
             </div>
-            <div style="margin-top:9px;display:flex;align-items:center;gap:2px">
+            <div style="margin-top:8px;display:flex;align-items:center;gap:2px">
               <span style="font:400 17px/1.1 var(--mono);letter-spacing:.5px;color:var(--fg,#F3F3F5)">FF:AA:11:FD:FF:FF</span>
-              <span style="width:2px;height:19px;border-radius:1px;background:var(--acc,#ADE04C);animation:awLed 1.1s steps(1,end) infinite"></span>
+              <span style="width:2px;height:20px;border-radius:1px;background:var(--acc,#ADE04C);animation:awLed 1.1s steps(1,end) infinite"></span>
             </div>
-            <div style="margin-top:11px;padding-top:11px;border-top:1px solid var(--hair,rgba(255,255,255,.08));font:400 12px/1.45 var(--sf);color:var(--fg2,#A8AAAF);text-wrap:pretty">MAC-адрес вашего компьютера. Вы можете найти его в настройках сети Ethernet.</div>
+            <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--hair,rgba(255,255,255,.08));font:400 12px/1.45 var(--sf);color:var(--fg2,#A8AAAF);text-wrap:pretty">MAC-адрес вашего компьютера. Вы можете найти его в настройках сети Ethernet.</div>
           </div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Четыре слота: метка, счётчик, значение, подсказка за разделителем. В фокусе — обводка accent 1,5px и ореол 4px на 14%. Входит в C5.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Четыре слота: метка, счётчик, значение, подсказка за разделителем. В фокусе — обводка accent 1,5px и ореол 4px на 14%. Входит в C5.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">M6 · Плитка иконки</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">A2 + A8 · 1:1 · r 12 · gap 6</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:14px">
-          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px">
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">
             <div style="aspect-ratio:1;border-radius:12px;background:var(--chip,rgba(255,255,255,.09));display:grid;place-items:center"><svg style="width:24px;height:24px;fill:var(--fg2,#A8AAAF)"><use href="#ic-desktopcomputer"></use></svg></div>
             <div style="aspect-ratio:1;border-radius:12px;background:var(--chip,rgba(255,255,255,.09));display:grid;place-items:center"><svg style="width:24px;height:24px;fill:var(--fg2,#A8AAAF)"><use href="#ic-laptopcomputer"></use></svg></div>
             <div style="aspect-ratio:1;border-radius:12px;background:var(--acc,#ADE04C);display:grid;place-items:center"><svg style="width:24px;height:24px;fill:var(--on,#1D2A08)"><use href="#ic-pc"></use></svg></div>
@@ -339,218 +339,218 @@
             <div style="aspect-ratio:1;border-radius:12px;background:var(--chip,rgba(255,255,255,.09));display:grid;place-items:center"><svg style="width:24px;height:24px;fill:var(--fg2,#A8AAAF)"><use href="#ic-server-rack"></use></svg></div>
           </div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Два состояния: chip с глифом text-secondary и выбранная с заливкой accent и глифом on-accent. Квадрат держится aspect-ratio, а не фиксированной высотой. Входит в C9.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Два состояния: chip с глифом text-secondary и выбранная с заливкой accent и глифом on-accent. Квадрат держится aspect-ratio, а не фиксированной высотой. Входит в C9.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">M7 · Инлайн-редактор</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">A6 + A7 + кнопки · r 16</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:14px">
-          <div style="padding:14px 16px;border-radius:16px;background:var(--card,#17181B);border:1.5px solid var(--acc,#ADE04C);box-shadow:0 0 0 4px color-mix(in oklab, var(--acc,#ADE04C) 12%, transparent)">
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px">
+          <div style="padding:16px 16px;border-radius:16px;background:var(--card,#17181B);border:1.5px solid var(--acc,#ADE04C);box-shadow:0 0 0 4px color-mix(in oklab, var(--acc,#ADE04C) 12%, transparent)">
             <div style="display:flex;align-items:center;gap:12px">
               <div style="flex:1;display:flex;align-items:center;gap:2px">
                 <span style="font:400 16px/1 var(--sf);color:var(--fg,#F3F3F5)">Гостиная</span>
-                <span style="width:2px;height:18px;border-radius:1px;background:var(--acc,#ADE04C);animation:awLed 1.1s steps(1,end) infinite"></span>
+                <span style="width:2px;height:16px;border-radius:1px;background:var(--acc,#ADE04C);animation:awLed 1.1s steps(1,end) infinite"></span>
               </div>
-              <span style="padding:8px 14px;border-radius:11px;background:var(--acc,#ADE04C);font:600 13px/1 var(--sf);color:var(--on,#1D2A08)">Создать</span>
+              <span style="padding:8px 16px;border-radius:12px;background:var(--acc,#ADE04C);font:600 13px/1 var(--sf);color:var(--on,#1D2A08)">Создать</span>
               <span style="font:400 13px/1 var(--sf);color:var(--fg3,#808287)">Отмена</span>
             </div>
           </div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Создание сущности без отдельного экрана: поле, подтверждение, отмена в одну строку. Раскрывается из пунктирного чипа A4. Входит в C7.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Создание сущности без отдельного экрана: поле, подтверждение, отмена в одну строку. Раскрывается из пунктирного чипа A4. Входит в C7.</div>
       </div>
     </div>
   </div>
 
   <div style="height:1px;background:rgba(255,255,255,.1);margin:56px 0 0"></div>
   <div style="padding:56px 0 0">
-    <div style="display:flex;align-items:baseline;gap:14px">
+    <div style="display:flex;align-items:baseline;gap:16px">
       <span style="font:400 12px/1 var(--mono);letter-spacing:1.6px;color:#8E9095">03</span>
       <h2 style="margin:0;font:600 26px/1 var(--sf);letter-spacing:-.6px;color:#F3F3F5">Компоненты</h2>
       <span style="font:400 13px/1 var(--sf);color:#8E9095">собраны из молекул</span>
     </div>
-    <div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">C1 · Группа списка</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">M4 + n×M1 или n×M2</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:14px">
-          <div style="padding:0 6px 8px;font:600 11px/1 var(--sf);letter-spacing:1.3px;color:var(--fg3,#808287)">ОФИС · 2</div>
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px">
+          <div style="padding:0 8px 8px;font:600 11px/1 var(--sf);letter-spacing:1.3px;color:var(--fg3,#808287)">ОФИС · 2</div>
           <div style="border-radius:16px;overflow:hidden;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08))">
-            <div style="display:flex;align-items:center;gap:12px;padding:11px 14px">
-              <span style="width:9px;height:9px;flex:none;border-radius:50%;background:var(--warn,#D84547)"></span>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px">
+              <span style="width:8px;height:8px;flex:none;border-radius:50%;background:var(--warn,#D84547)"></span>
               <svg style="width:20px;height:20px;flex:none;fill:var(--fg2,#A8AAAF)"><use href="#ic-externaldrive-connected"></use></svg>
               <div style="flex:1;min-width:0">
                 <div style="font:500 16px/1 var(--sf);letter-spacing:-.2px;color:var(--fg,#F3F3F5)">NAS в кабинете</div>
-                <div style="margin-top:6px;font:500 11px/1 var(--sf);color:var(--warnT,#FF8A8B)">Не ответил за минуту</div>
+                <div style="margin-top:8px;font:500 11px/1 var(--sf);color:var(--warnT,#FF8A8B)">Не ответил за минуту</div>
               </div>
               <span style="flex:none;font:400 11px/1 var(--sf);color:var(--accT,#ADE04C)">Ещё раз</span>
             </div>
-            <div style="height:1px;background:var(--hair,rgba(255,255,255,.08));margin-left:14px"></div>
-            <div style="display:flex;align-items:center;gap:12px;padding:11px 14px">
-              <span style="width:9px;height:9px;flex:none;border-radius:50%;border:1px solid var(--stQuiet,#6E7075);box-sizing:border-box"></span>
+            <div style="height:1px;background:var(--hair,rgba(255,255,255,.08));margin-left:16px"></div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px">
+              <span style="width:8px;height:8px;flex:none;border-radius:50%;border:1px solid var(--stQuiet,#6E7075);box-sizing:border-box"></span>
               <svg style="width:20px;height:20px;flex:none;fill:var(--fg2,#A8AAAF)"><use href="#ic-xserve"></use></svg>
               <div style="flex:1;min-width:0">
                 <div style="font:500 16px/1 var(--sf);letter-spacing:-.2px;color:var(--fg,#F3F3F5)">Xserve RAID</div>
-                <div style="margin-top:6px;font:400 11px/1 var(--sf);color:var(--fg3,#808287)">Статус неизвестен — нет IP-адреса</div>
+                <div style="margin-top:8px;font:400 11px/1 var(--sf);color:var(--fg3,#808287)">Статус неизвестен — нет IP-адреса</div>
               </div>
               <span style="flex:none;font:400 11px/1 var(--sf);color:var(--accT,#ADE04C)">Указать</span>
             </div>
           </div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Ячейки одного вида в одной группе — смешивать M1 и M2 внутри экрана нельзя. Первый и последний радиус срезаются overflow контейнера. Входит в B1.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Ячейки одного вида в одной группе — смешивать M1 и M2 внутри экрана нельзя. Первый и последний радиус срезаются overflow контейнера. Входит в B1.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">C2 · Навигационная панель</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">h 46 · три слота</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;overflow:hidden">
-          <div style="height:46px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--hair,rgba(255,255,255,.08))">
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;overflow:hidden">
+          <div style="height:48px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--hair,rgba(255,255,255,.08))">
             <span style="font:400 16px/1 var(--sf);color:var(--accT,#ADE04C)">Изм.</span>
             <span style="font:600 17px/1 var(--sf);letter-spacing:-.2px;color:var(--fg,#F3F3F5)">Хосты</span>
-            <img src="icons/owl.svg" alt="" style="width:32px;height:32px;border-radius:10px;background:#2E2E31">
+            <img src="icons/owl.svg" alt="" style="width:32px;height:32px;border-radius:8px;background:#2E2E31">
           </div>
-          <div style="height:46px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--hair,rgba(255,255,255,.08))">
+          <div style="height:48px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--hair,rgba(255,255,255,.08))">
             <span style="font:400 16px/1 var(--sf);color:var(--fg2,#A8AAAF)">Отмена</span>
             <span style="font:600 17px/1 var(--sf);letter-spacing:-.2px;color:var(--fg,#F3F3F5)">Новый хост</span>
             <span style="font:600 16px/1 var(--sf);color:var(--accT,#ADE04C)">Готово</span>
           </div>
-          <div style="height:46px;padding:0 18px;display:flex;align-items:center;justify-content:space-between">
-            <span style="display:flex;align-items:center;gap:5px;font:400 16px/1 var(--sf);color:var(--accT,#ADE04C)"><svg style="width:9px;height:15px;fill:currentColor"><use href="#ic-chevron-backward"></use></svg>Хосты</span>
+          <div style="height:48px;padding:0 16px;display:flex;align-items:center;justify-content:space-between">
+            <span style="display:flex;align-items:center;gap:4px;font:400 16px/1 var(--sf);color:var(--accT,#ADE04C)"><svg style="width:8px;height:16px;fill:currentColor"><use href="#ic-chevron-backward"></use></svg>Хосты</span>
             <span style="font:600 17px/1 var(--sf);letter-spacing:-.2px;color:var(--fg,#F3F3F5)">О программе</span>
             <span style="width:56px"></span>
           </div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Три конфигурации слотов на все пять экранов. Правый слот держит распорку 56, когда пуст, иначе заголовок съезжает с центра. Входит в B1, B2, B3, B4.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Три конфигурации слотов на все пять экранов. Правый слот держит распорку 56, когда пуст, иначе заголовок съезжает с центра. Входит в B1, B2, B3, B4.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">C3 · Главная кнопка</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">h 54 · r 16 · edge 1px</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:14px">
-          <div style="height:54px;box-sizing:border-box;border-radius:16px;background:var(--acc,#ADE04C);border:1px solid var(--accEdge,transparent);display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 30px -12px color-mix(in oklab, var(--acc,#ADE04C) 75%, transparent)">
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px">
+          <div style="height:56px;box-sizing:border-box;border-radius:16px;background:var(--acc,#ADE04C);border:1px solid var(--accEdge,transparent);display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 12px 30px -12px color-mix(in oklab, var(--acc,#ADE04C) 75%, transparent)">
             <svg style="width:16px;height:16px;fill:var(--on,#1D2A08)"><use href="#ic-plus"></use></svg>
             <span style="font:600 17px/1 var(--sf);letter-spacing:-.2px;color:var(--on,#1D2A08)">Добавить хост</span>
           </div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Одна на экран, прижата к низу, над ней градиент из фона. На светлой теме добавляется обводка 1px #5E7A29: без неё кромка сливается с фоном. Входит в B1.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Одна на экран, прижата к низу, над ней градиент из фона. На светлой теме добавляется обводка 1px #5E7A29: без неё кромка сливается с фоном. Входит в B1.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">C4 · Вторичные действия</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">9 / 16 · r 14 · 46 · 34</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px">
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-            <span style="padding:9px 16px;border-radius:14px;background:var(--acc,#ADE04C);font:600 13px/1 var(--sf);color:var(--on,#1D2A08)">Купить</span>
-            <span style="padding:9px 16px;border-radius:14px;background:var(--chip,rgba(255,255,255,.09));font:600 13px/1 var(--sf);color:var(--fg,#F3F3F5)">Купить</span>
-            <span style="padding:9px 16px;font:600 13px/1 var(--sf);color:var(--accT,#ADE04C)">Ещё раз</span>
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="padding:8px 16px;border-radius:16px;background:var(--acc,#ADE04C);font:600 13px/1 var(--sf);color:var(--on,#1D2A08)">Купить</span>
+            <span style="padding:8px 16px;border-radius:16px;background:var(--chip,rgba(255,255,255,.09));font:600 13px/1 var(--sf);color:var(--fg,#F3F3F5)">Купить</span>
+            <span style="padding:8px 16px;font:600 13px/1 var(--sf);color:var(--accT,#ADE04C)">Ещё раз</span>
           </div>
-          <div style="display:flex;align-items:center;gap:10px">
-            <span style="width:46px;height:46px;border-radius:15px;background:var(--chip,rgba(255,255,255,.09));display:grid;place-items:center"><svg style="width:19px;height:5px;fill:var(--fg2,#A8AAAF)"><use href="#ic-ellipsis"></use></svg></span>
-            <span style="width:46px;height:46px;border-radius:15px;background:var(--chip,rgba(255,255,255,.09));display:grid;place-items:center"><svg style="width:17px;height:17px;fill:var(--warnT,#FF8A8B)"><use href="#ic-trash"></use></svg></span>
-            <span style="width:34px;height:34px;border-radius:17px;background:var(--acc,#ADE04C);display:grid;place-items:center"><svg style="width:14px;height:14px;fill:var(--on,#1D2A08)"><use href="#ic-plus"></use></svg></span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="width:48px;height:48px;border-radius:16px;background:var(--chip,rgba(255,255,255,.09));display:grid;place-items:center"><svg style="width:20px;height:4px;fill:var(--fg2,#A8AAAF)"><use href="#ic-ellipsis"></use></svg></span>
+            <span style="width:48px;height:48px;border-radius:16px;background:var(--chip,rgba(255,255,255,.09));display:grid;place-items:center"><svg style="width:16px;height:16px;fill:var(--warnT,#FF8A8B)"><use href="#ic-trash"></use></svg></span>
+            <span style="width:32px;height:32px;border-radius:16px;background:var(--acc,#ADE04C);display:grid;place-items:center"><svg style="width:16px;height:16px;fill:var(--on,#1D2A08)"><use href="#ic-plus"></use></svg></span>
           </div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Приоритеты: акцент, chip, текст без фона. Удаление рисуется текстом warning-text, а не красной заливкой. Квадратная 46 в ряду действий, круглая 34 в панели.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Приоритеты: акцент, chip, текст без фона. Удаление рисуется текстом warning-text, а не красной заливкой. Квадратная 46 в ряду действий, круглая 34 в панели.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">C5 · Секция формы</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">n×M5 + подсказка · gap 12</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px">
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px">
           <div style="display:flex;gap:12px">
-            <div style="flex:1;padding:15px 17px;border-radius:22px;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08))">
+            <div style="flex:1;padding:16px 16px;border-radius:24px;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08))">
               <div style="font:600 11px/1 var(--sf);letter-spacing:.8px;color:var(--fg3,#808287)">IP АДРЕС</div>
-              <div style="margin-top:9px;font:400 15px/1.1 var(--mono);color:var(--fg3,#808287)">255.255.255.255</div>
+              <div style="margin-top:8px;font:400 15px/1.1 var(--mono);color:var(--fg3,#808287)">255.255.255.255</div>
             </div>
-            <div style="width:104px;flex:none;padding:15px 17px;border-radius:22px;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08))">
+            <div style="width:104px;flex:none;padding:16px 16px;border-radius:24px;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08))">
               <div style="font:600 11px/1 var(--sf);letter-spacing:.8px;color:var(--fg3,#808287)">ПОРТ</div>
-              <div style="margin-top:9px;font:400 15px/1.1 var(--mono);color:var(--fg,#F3F3F5)">9</div>
+              <div style="margin-top:8px;font:400 15px/1.1 var(--mono);color:var(--fg,#F3F3F5)">9</div>
             </div>
           </div>
           <div style="padding:0 8px;font:400 12px/1.45 var(--sf);color:var(--fg3,#808287);text-wrap:pretty">Оба поля необязательны. По умолчанию Awake отправит пакет на 255.255.255.255, порт 9.</div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Пара «широкое + узкое 104» для адреса и порта. Общая подсказка выносится под секцию с отступом 8 по бокам, частная живёт внутри поля. Входит в B2.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Пара «широкое + узкое 104» для адреса и порта. Общая подсказка выносится под секцию с отступом 8 по бокам, частная живёт внутри поля. Входит в B2.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">C6 · Заметка</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">A5 + текст · r 16 · 10% / 28%</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px">
-          <div style="padding:14px 16px;border-radius:16px;background:color-mix(in oklab, var(--acc,#ADE04C) 10%, transparent);border:1px solid color-mix(in oklab, var(--acc,#ADE04C) 28%, transparent)">
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px">
+          <div style="padding:16px 16px;border-radius:16px;background:color-mix(in oklab, var(--acc,#ADE04C) 10%, transparent);border:1px solid color-mix(in oklab, var(--acc,#ADE04C) 28%, transparent)">
             <div style="font:600 11px/1 var(--sf);letter-spacing:.9px;color:var(--accT,#ADE04C)">ЗАЧЕМ УКАЗЫВАТЬ IP</div>
-            <div style="margin-top:9px;font:400 12px/1.5 var(--sf);color:var(--fg2,#A8AAAF);text-wrap:pretty">С адресом Awake опрашивает хост и показывает в списке, включён он или выключен.</div>
+            <div style="margin-top:8px;font:400 12px/1.5 var(--sf);color:var(--fg2,#A8AAAF);text-wrap:pretty">С адресом Awake опрашивает хост и показывает в списке, включён он или выключен.</div>
           </div>
-          <div style="padding:14px 16px;border-radius:16px;border:1px solid color-mix(in oklab, var(--acc,#ADE04C) 28%, transparent)">
+          <div style="padding:16px 16px;border-radius:16px;border:1px solid color-mix(in oklab, var(--acc,#ADE04C) 28%, transparent)">
             <div style="font:400 12px/1.5 var(--sf);color:var(--fg2,#A8AAAF);text-wrap:pretty">Без заливки — когда рядом уже есть акцентная кнопка.</div>
           </div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Принят вариант с заливкой. Не больше одной заметки на экран: вторая превращает акцент в фон, и обе перестают работать. Входит в B2.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Принят вариант с заливкой. Не больше одной заметки на экран: вторая превращает акцент в фон, и обе перестают работать. Входит в B2.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">C7 · Выбор группы</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">A5 + n×A4 + M7</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:14px">
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px">
           <div style="font:600 11px/1 var(--sf);letter-spacing:1.3px;color:var(--fg3,#808287)">ГРУППА</div>
           <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px">
-            <span style="padding:10px 15px;border-radius:13px;background:var(--acc,#ADE04C);font:600 14px/1 var(--sf);color:var(--on,#1D2A08)">Дом</span>
-            <span style="padding:10px 15px;border-radius:13px;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08));font:500 14px/1 var(--sf);color:var(--fg2,#A8AAAF)">Офис</span>
-            <span style="display:flex;align-items:center;gap:6px;padding:10px 15px;border-radius:13px;background:var(--card,#17181B);border:1px dashed var(--stroke,rgba(255,255,255,.18));font:500 14px/1 var(--sf);color:var(--fg3,#808287)"><svg style="width:11px;height:11px;fill:currentColor"><use href="#ic-plus"></use></svg>Новая</span>
+            <span style="padding:8px 16px;border-radius:12px;background:var(--acc,#ADE04C);font:600 14px/1 var(--sf);color:var(--on,#1D2A08)">Дом</span>
+            <span style="padding:8px 16px;border-radius:12px;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08));font:500 14px/1 var(--sf);color:var(--fg2,#A8AAAF)">Офис</span>
+            <span style="display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:12px;background:var(--card,#17181B);border:1px dashed var(--stroke,rgba(255,255,255,.18));font:500 14px/1 var(--sf);color:var(--fg3,#808287)"><svg style="width:12px;height:12px;fill:currentColor"><use href="#ic-plus"></use></svg>Новая</span>
           </div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Ровно один выбранный чип. Пунктирный раскрывает M7 на месте — отдельный лист для создания группы не нужен. Входит в B2.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Ровно один выбранный чип. Пунктирный раскрывает M7 на месте — отдельный лист для создания группы не нужен. Входит в B2.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">C8 · Журнал</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">M4 + n×строк · gap 9</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:14px">
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px">
           <div style="display:flex;align-items:baseline;justify-content:space-between;padding:0 2px 8px">
             <span style="font:600 11px/1 var(--sf);letter-spacing:1.3px;color:var(--fg3,#808287)">ЖУРНАЛ</span>
             <span style="font:400 12px/1 var(--sf);color:var(--accT,#ADE04C)">Все события</span>
           </div>
-          <div style="border-radius:16px;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08));padding:13px 14px;display:flex;flex-direction:column;gap:9px">
-            <div style="display:flex;gap:10px;font:400 11px/1.3 var(--mono);color:var(--fg2,#A8AAAF)"><span style="color:var(--accT,#ADE04C)">09:41</span><span style="flex:1">Игровой ПК · пакет отправлен, ждём ответа</span></div>
-            <div style="display:flex;gap:10px;font:400 11px/1.3 var(--mono);color:var(--fg3,#808287)"><span>09:12</span><span style="flex:1">Mac Studio · ответил за 1 мс</span></div>
-            <div style="display:flex;gap:10px;font:400 11px/1.3 var(--mono);color:var(--fg3,#808287)"><span>23:10</span><span style="flex:1">NAS в кабинете · не ответил за 60 с</span></div>
+          <div style="border-radius:16px;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08));padding:12px 16px;display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;gap:8px;font:400 11px/1.3 var(--mono);color:var(--fg2,#A8AAAF)"><span style="color:var(--accT,#ADE04C)">09:41</span><span style="flex:1">Игровой ПК · пакет отправлен, ждём ответа</span></div>
+            <div style="display:flex;gap:8px;font:400 11px/1.3 var(--mono);color:var(--fg3,#808287)"><span>09:12</span><span style="flex:1">Mac Studio · ответил за 1 мс</span></div>
+            <div style="display:flex;gap:8px;font:400 11px/1.3 var(--mono);color:var(--fg3,#808287)"><span>23:10</span><span style="flex:1">NAS в кабинете · не ответил за 60 с</span></div>
           </div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Строка: время в фиксированной колонке плюс описание. Последнее событие — accent-text, остальные третичным. Три записи в 3a, две в 3c. Входит в B1.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Строка: время в фиксированной колонке плюс описание. Последнее событие — accent-text, остальные третичным. Три записи в 3a, две в 3c. Входит в B1.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">C9 · Лист</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">A7 + шапка + n×M6</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:14px">
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px">
           <div style="border-radius:24px 24px 0 0;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08));border-bottom:none;padding:8px 16px 16px">
             <div style="width:36px;height:4px;border-radius:2px;background:var(--fg3,#808287);margin:0 auto 12px"></div>
-            <div style="display:flex;align-items:center;justify-content:space-between;padding:0 2px 14px;border-bottom:1px solid var(--hair,rgba(255,255,255,.08))">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:0 2px 16px;border-bottom:1px solid var(--hair,rgba(255,255,255,.08))">
               <span style="font:400 16px/1 var(--sf);color:var(--fg2,#A8AAAF)">Отмена</span>
               <span style="font:600 15px/1 var(--sf);letter-spacing:.2px;color:var(--fg,#F3F3F5)">ИКОНКА</span>
               <span style="font:600 16px/1 var(--sf);color:var(--accT,#ADE04C)">Готово</span>
             </div>
-            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding-top:14px">
+            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding-top:16px">
               <div style="aspect-ratio:1;border-radius:12px;background:var(--chip,rgba(255,255,255,.09));display:grid;place-items:center"><svg style="width:24px;height:24px;fill:var(--fg2,#A8AAAF)"><use href="#ic-desktopcomputer"></use></svg></div>
               <div style="aspect-ratio:1;border-radius:12px;background:var(--acc,#ADE04C);display:grid;place-items:center"><svg style="width:24px;height:24px;fill:var(--on,#1D2A08)"><use href="#ic-pc"></use></svg></div>
               <div style="aspect-ratio:1;border-radius:12px;background:var(--chip,rgba(255,255,255,.09));display:grid;place-items:center"><svg style="width:24px;height:24px;fill:var(--fg2,#A8AAAF)"><use href="#ic-macmini"></use></svg></div>
@@ -559,82 +559,82 @@
             </div>
           </div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Рукоятка, шапка с заголовком капсом между двумя действиями, содержимое. Радиус 24 только сверху, лист всегда прижат к низу экрана. Входит в B3.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Рукоятка, шапка с заголовком капсом между двумя действиями, содержимое. Радиус 24 только сверху, лист всегда прижат к низу экрана. Входит в B3.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">C10 · Карточка тарифа</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">A3 + A6 + C4 · r 24 · p 18</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px">
-          <div style="padding:18px;border-radius:24px;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08));display:flex;align-items:center;gap:16px">
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px">
+          <div style="padding:16px;border-radius:24px;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08));display:flex;align-items:center;gap:16px">
             <div style="flex:1">
               <div style="font:600 17px/1.2 var(--sf);color:var(--fg,#F3F3F5)">Чашка кофе</div>
-              <div style="margin-top:6px;font:400 13px/1.4 var(--sf);color:var(--fg3,#808287)">Небольшая благодарность</div>
+              <div style="margin-top:8px;font:400 13px/1.4 var(--sf);color:var(--fg3,#808287)">Небольшая благодарность</div>
             </div>
             <div style="text-align:right">
               <div style="font:700 22px/1 var(--sf);letter-spacing:-.5px;color:var(--fg,#F3F3F5)">199 ₽</div>
-              <div style="margin-top:9px;padding:9px 16px;border-radius:14px;background:var(--chip,rgba(255,255,255,.09));font:600 13px/1 var(--sf);color:var(--fg,#F3F3F5)">Купить</div>
+              <div style="margin-top:8px;padding:8px 16px;border-radius:16px;background:var(--chip,rgba(255,255,255,.09));font:600 13px/1 var(--sf);color:var(--fg,#F3F3F5)">Купить</div>
             </div>
           </div>
-          <div style="position:relative;padding:18px;border-radius:24px;background:linear-gradient(155deg, color-mix(in oklab, var(--acc,#ADE04C) 24%, transparent), transparent 65%), var(--card,#17181B);border:1.5px solid var(--acc,#ADE04C);display:flex;align-items:center;gap:16px">
-            <span style="position:absolute;top:-9px;left:18px;padding:5px 10px;border-radius:9px;background:var(--acc,#ADE04C);color:var(--on,#1D2A08);font:600 10px/1 var(--sf);letter-spacing:.5px">ВЫБИРАЮТ ЧАЩЕ</span>
+          <div style="position:relative;padding:16px;border-radius:24px;background:linear-gradient(155deg, color-mix(in oklab, var(--acc,#ADE04C) 24%, transparent), transparent 65%), var(--card,#17181B);border:1.5px solid var(--acc,#ADE04C);display:flex;align-items:center;gap:16px">
+            <span style="position:absolute;top:-9px;left:18px;padding:4px 8px;border-radius:8px;background:var(--acc,#ADE04C);color:var(--on,#1D2A08);font:600 10px/1 var(--sf);letter-spacing:.5px">ВЫБИРАЮТ ЧАЩЕ</span>
             <div style="flex:1">
               <div style="font:600 17px/1.2 var(--sf);color:var(--fg,#F3F3F5)">Хороший обед</div>
-              <div style="margin-top:6px;font:400 13px/1.4 var(--sf);color:var(--fg2,#A8AAAF)">Заметная помощь проекту</div>
+              <div style="margin-top:8px;font:400 13px/1.4 var(--sf);color:var(--fg2,#A8AAAF)">Заметная помощь проекту</div>
             </div>
             <div style="text-align:right">
               <div style="font:700 22px/1 var(--sf);letter-spacing:-.5px;color:var(--fg,#F3F3F5)">499 ₽</div>
-              <div style="margin-top:9px;padding:9px 16px;border-radius:14px;background:var(--acc,#ADE04C);font:600 13px/1 var(--sf);color:var(--on,#1D2A08)">Купить</div>
+              <div style="margin-top:8px;padding:8px 16px;border-radius:16px;background:var(--acc,#ADE04C);font:600 13px/1 var(--sf);color:var(--on,#1D2A08)">Купить</div>
             </div>
           </div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Рекомендуемый получает градиент accent 24%, обводку 1,5px и бейдж, наезжающий на верхний край на −9. Ровно один такой в наборе. Входит в B4.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Рекомендуемый получает градиент accent 24%, обводку 1,5px и бейдж, наезжающий на верхний край на −9. Ровно один такой в наборе. Входит в B4.</div>
       </div>
 
-      <div style="padding:20px;border-radius:18px;background:#141518;border:1px solid rgba(255,255,255,.08)">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="padding:20px;border-radius:16px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
           <div style="font:600 13px/1 var(--sf);color:#F3F3F5">C11 · Плитки действий</div>
           <div style="font:400 10px/1 var(--mono);color:#8E9095">2×2 · h 124 · r 24</div>
         </div>
-        <div style="margin-top:14px;background:var(--bg,#0B0C0D);border-radius:12px;padding:14px">
+        <div style="margin-top:16px;background:var(--bg,#0B0C0D);border-radius:12px;padding:16px">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
             <div style="height:124px;border-radius:24px;padding:16px;box-sizing:border-box;background:var(--card,#17181B);border:1px solid var(--hair,rgba(255,255,255,.08));display:flex;flex-direction:column;justify-content:space-between">
-              <div style="width:38px;height:38px;border-radius:12px;background:color-mix(in oklab, var(--acc,#ADE04C) 18%, transparent);display:grid;place-items:center"><svg style="width:19px;height:19px;fill:var(--accT,#ADE04C)"><use href="#ic-star-fill"></use></svg></div>
-              <div style="font:600 15px/normal var(--sf);color:var(--fg,#F3F3F5)">Оценить<br>приложение</div>
+              <div style="width:40px;height:40px;border-radius:12px;background:color-mix(in oklab, var(--acc,#ADE04C) 18%, transparent);display:grid;place-items:center"><svg style="width:20px;height:20px;fill:var(--accT,#ADE04C)"><use href="#ic-star-fill"></use></svg></div>
+              <div style="font:600 16px/normal var(--sf);color:var(--fg,#F3F3F5)">Оценить<br>приложение</div>
             </div>
-            <div style="height:124px;border-radius:24px;padding:16px;box-sizing:border-box;background:var(--acc,#ADE04C);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 14px 34px -14px color-mix(in oklab, var(--acc,#ADE04C) 80%, transparent)">
-              <div style="width:38px;height:38px;border-radius:12px;background:rgba(0,0,0,.16);display:grid;place-items:center;font:600 19px/1 var(--sf);color:var(--on,#1D2A08)">$</div>
-              <div style="font:600 15px/normal var(--sf);color:var(--on,#1D2A08)">Поддержать<br>разработку</div>
+            <div style="height:124px;border-radius:24px;padding:16px;box-sizing:border-box;background:var(--acc,#ADE04C);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 12px 30px -12px color-mix(in oklab, var(--acc,#ADE04C) 75%, transparent)">
+              <div style="width:40px;height:40px;border-radius:12px;background:rgba(0,0,0,.16);display:grid;place-items:center;font:600 19px/1 var(--sf);color:var(--on,#1D2A08)">$</div>
+              <div style="font:600 16px/normal var(--sf);color:var(--on,#1D2A08)">Поддержать<br>разработку</div>
             </div>
           </div>
         </div>
-        <div style="margin-top:10px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Иконка сверху, подпись прижата к низу, перенос строки задаётся вручную. Одна плитка в наборе может быть акцентной — она же главное действие экрана. Входит в B4.</div>
+        <div style="margin-top:8px;font:400 11px/1.45 var(--sf);color:#8E9095;text-wrap:pretty">Иконка сверху, подпись прижата к низу, перенос строки задаётся вручную. Одна плитка в наборе может быть акцентной — она же главное действие экрана. Входит в B4.</div>
       </div>
     </div>
   </div>
 
   <div style="height:1px;background:rgba(255,255,255,.1);margin:56px 0 0"></div>
   <div style="padding:56px 0 0">
-    <div style="display:flex;align-items:baseline;gap:14px">
+    <div style="display:flex;align-items:baseline;gap:16px">
       <span style="font:400 12px/1 var(--mono);letter-spacing:1.6px;color:#8E9095">04</span>
       <h2 style="margin:0;font:600 26px/1 var(--sf);letter-spacing:-.6px;color:#F3F3F5">Блоки и карта сборки</h2>
     </div>
-    <div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px">
-      <div style="padding:22px;border-radius:20px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+    <div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div style="padding:24px;border-radius:20px;background:#141518;border:1px solid rgba(255,255,255,.08)">
         <div style="font:600 14px/1 var(--sf);color:#F3F3F5">Из чего собран каждый экран</div>
         <div style="margin-top:16px;display:flex;flex-direction:column;gap:0">
-          <div style="display:flex;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)"><span style="width:96px;flex:none;font:500 12px/1.4 var(--sf);color:#F3F3F5">B1 · Хосты</span><span style="flex:1;font:400 11px/1.5 var(--mono);color:#8E9095">C2 + n×C1 + легенда + C8 + C3</span></div>
-          <div style="display:flex;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)"><span style="width:96px;flex:none;font:500 12px/1.4 var(--sf);color:#F3F3F5">B2 · Хост</span><span style="flex:1;font:400 11px/1.5 var(--mono);color:#8E9095">C2 + кнопка иконки + C5 + C6 + C7</span></div>
-          <div style="display:flex;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)"><span style="width:96px;flex:none;font:500 12px/1.4 var(--sf);color:#F3F3F5">B3 · Иконка</span><span style="flex:1;font:400 11px/1.5 var(--mono);color:#8E9095">затемнение + C9 (n×M6)</span></div>
-          <div style="display:flex;gap:14px;padding:12px 0"><span style="width:96px;flex:none;font:500 12px/1.4 var(--sf);color:#F3F3F5">B4 · Поддержка<br>и «О программе»</span><span style="flex:1;font:400 11px/1.5 var(--mono);color:#8E9095">C2 + шапка + n×C10 или C11</span></div>
+          <div style="display:flex;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)"><span style="width:96px;flex:none;font:500 12px/1.4 var(--sf);color:#F3F3F5">B1 · Хосты</span><span style="flex:1;font:400 11px/1.5 var(--mono);color:#8E9095">C2 + n×C1 + легенда + C8 + C3</span></div>
+          <div style="display:flex;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)"><span style="width:96px;flex:none;font:500 12px/1.4 var(--sf);color:#F3F3F5">B2 · Хост</span><span style="flex:1;font:400 11px/1.5 var(--mono);color:#8E9095">C2 + кнопка иконки + C5 + C6 + C7</span></div>
+          <div style="display:flex;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)"><span style="width:96px;flex:none;font:500 12px/1.4 var(--sf);color:#F3F3F5">B3 · Иконка</span><span style="flex:1;font:400 11px/1.5 var(--mono);color:#8E9095">затемнение + C9 (n×M6)</span></div>
+          <div style="display:flex;gap:16px;padding:12px 0"><span style="width:96px;flex:none;font:500 12px/1.4 var(--sf);color:#F3F3F5">B4 · Поддержка<br>и «О программе»</span><span style="flex:1;font:400 11px/1.5 var(--mono);color:#8E9095">C2 + шапка + n×C10 или C11</span></div>
         </div>
       </div>
 
-      <div style="padding:22px;border-radius:20px;background:#141518;border:1px solid rgba(255,255,255,.08)">
+      <div style="padding:24px;border-radius:20px;background:#141518;border:1px solid rgba(255,255,255,.08)">
         <div style="font:600 14px/1 var(--sf);color:#F3F3F5">Правила переиспользования</div>
-        <div style="margin-top:14px;display:flex;flex-direction:column;gap:12px">
+        <div style="margin-top:16px;display:flex;flex-direction:column;gap:12px">
           <div style="font:400 12px/1.5 var(--sf);color:#8E9095;text-wrap:pretty"><span style="color:#F3F3F5">Слой не перескакивает.</span> Компонент собирается из молекул, а не из атомов напрямую: если нужен атом, значит не хватает молекулы и её стоит назвать.</div>
           <div style="font:400 12px/1.5 var(--sf);color:#8E9095;text-wrap:pretty"><span style="color:#F3F3F5">Один вид ячейки на экран.</span> M1 и M2 не смешиваются: плотность списка — свойство экрана, а не отдельной строки.</div>
           <div style="font:400 12px/1.5 var(--sf);color:#8E9095;text-wrap:pretty"><span style="color:#F3F3F5">Один акцент на экран.</span> Из C3, акцентной плитки C11 и заливки C10 одновременно живёт только одна.</div>
