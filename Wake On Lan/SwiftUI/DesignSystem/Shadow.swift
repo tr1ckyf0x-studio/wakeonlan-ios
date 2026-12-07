@@ -14,6 +14,10 @@ struct Shadow {
     let radius: CGFloat
     let offsetY: CGFloat
 
+    /// No shadow. A state that casts none still carries the modifier, so that moving between
+    /// states does not change the view's identity.
+    static let hidden = Self(color: .clear, radius: 0, offsetY: 0)
+
     /// `0 12px 30px -12px accent 75%` — the screen's main button, and an accent menu tile.
     ///
     /// Both the radius and `ShadowAccent`'s alpha stand in for the spread, which SwiftUI cannot
