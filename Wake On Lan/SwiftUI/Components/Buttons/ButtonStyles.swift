@@ -19,15 +19,15 @@ import SwiftUI
 struct PrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .labelStyle(ButtonLabelStyle(glyphSize: Size.buttonGlyph))
+            .labelStyle(ButtonLabelStyle(glyphSize: IconSize.m))
             .textStyle(.navTitle)
             .foregroundStyle(Color(.DesignSystem.onAccent))
             .frame(maxWidth: .infinity)
-            .frame(height: Size.primaryButton)
-            .background(Color(.DesignSystem.accent), in: .rect(cornerRadius: Radius.group))
+            .frame(height: Size.l)
+            .background(Color(.DesignSystem.accent), in: .rect(cornerRadius: Radius.l))
             .overlay {
-                RoundedRectangle(cornerRadius: Radius.group)
-                    .strokeBorder(Color(.DesignSystem.accentEdge), lineWidth: Stroke.hairline)
+                RoundedRectangle(cornerRadius: Radius.l)
+                    .strokeBorder(Color(.DesignSystem.accentEdge), lineWidth: Stroke.thin)
             }
             .shadow(.accent)
             .opacity(configuration.isPressed ? pressedOpacity : 1)
@@ -49,12 +49,12 @@ struct CompactButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .labelStyle(ButtonLabelStyle(glyphSize: Size.compactButtonGlyph))
-            .textStyle(.buttonCompact)
+            .labelStyle(ButtonLabelStyle(glyphSize: IconSize.s))
+            .textStyle(.actionLabelCompact)
             .foregroundStyle(foreground)
-            .padding(.vertical, Spacing.compactButtonVertical)
-            .padding(.horizontal, Spacing.compactButtonHorizontal)
-            .background(background, in: .rect(cornerRadius: Radius.group))
+            .padding(.vertical, Spacing.xs)
+            .padding(.horizontal, Spacing.m)
+            .background(background, in: .rect(cornerRadius: Radius.l))
             .opacity(configuration.isPressed ? pressedOpacity : 1)
     }
 
@@ -90,7 +90,7 @@ private struct ButtonLabelStyle: LabelStyle {
     let glyphSize: CGFloat
 
     func makeBody(configuration: Configuration) -> some View {
-        HStack(spacing: Spacing.buttonLabel) {
+        HStack(spacing: Spacing.s) {
             configuration.icon
                 .font(.system(size: glyphSize, weight: .semibold))
             configuration.title
@@ -116,14 +116,14 @@ extension ButtonStyle where Self == CompactButtonStyle {
 
 private struct ButtonCatalogue: View {
     var body: some View {
-        VStack(spacing: Spacing.betweenCards) {
+        VStack(spacing: Spacing.s) {
             Button {
             } label: {
                 Label("Add host", systemSymbol: .plus)
             }
             .buttonStyle(.primary)
 
-            HStack(spacing: Spacing.betweenCards) {
+            HStack(spacing: Spacing.s) {
                 Button("Buy") {}
                     .buttonStyle(.compact(.accent))
                 Button("Buy") {}
@@ -133,7 +133,7 @@ private struct ButtonCatalogue: View {
                 Spacer()
             }
         }
-        .padding(Spacing.screenMargin)
+        .padding(Spacing.m)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(Color(.DesignSystem.background))
     }

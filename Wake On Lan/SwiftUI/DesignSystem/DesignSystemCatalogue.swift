@@ -3,6 +3,7 @@
 //  Wake on LAN
 //
 
+import SFSafeSymbols
 import SwiftUI
 
 /// Preview-only specimen of the whole design system: palette, type, radii, spacing, strokes and
@@ -19,15 +20,17 @@ import SwiftUI
 private struct DesignSystemCatalogue: View {
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.groupToNextSection) {
+            VStack(alignment: .leading, spacing: Spacing.l) {
                 section("Palette") { palette }
                 section("Type") { type }
                 section("Radius") { radii }
                 section("Spacing") { spacing }
+                section("Icon size") { glyphs }
+                section("Size") { boxes }
                 section("Stroke") { strokes }
                 section("Shadow") { shadows }
             }
-            .padding(Spacing.screenMargin)
+            .padding(Spacing.m)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .background(Color(.DesignSystem.background))
@@ -36,15 +39,15 @@ private struct DesignSystemCatalogue: View {
     // MARK: - Palette
 
     private var palette: some View {
-        VStack(alignment: .leading, spacing: Spacing.titleToSubtitle) {
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
             ForEach(Self.colours, id: \.name) { swatch in
-                HStack(spacing: Spacing.betweenCards) {
-                    RoundedRectangle(cornerRadius: Radius.key)
+                HStack(spacing: Spacing.s) {
+                    RoundedRectangle(cornerRadius: Radius.s)
                         .fill(swatch.colour)
-                        .frame(width: Size.menuTileChip, height: Size.listRowSingleLine / 2)
+                        .frame(width: Size.s, height: Size.l / 2)
                         .overlay {
-                            RoundedRectangle(cornerRadius: Radius.key)
-                                .strokeBorder(Color(.DesignSystem.hairline), lineWidth: Stroke.hairline)
+                            RoundedRectangle(cornerRadius: Radius.s)
+                                .strokeBorder(Color(.DesignSystem.hairline), lineWidth: Stroke.thin)
                         }
                     Text(swatch.name)
                         .textStyle(.monoS)
@@ -57,9 +60,9 @@ private struct DesignSystemCatalogue: View {
     // MARK: - Type
 
     private var type: some View {
-        VStack(alignment: .leading, spacing: Spacing.sectionHeaderToGroup) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             ForEach(TextStyle.allCases, id: \.self) { style in
-                VStack(alignment: .leading, spacing: Spacing.titleToSubtitle) {
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(String(describing: style))
                         .textStyle(.monoS)
                         .foregroundStyle(Color(.DesignSystem.textTertiary))
@@ -74,23 +77,23 @@ private struct DesignSystemCatalogue: View {
     // MARK: - Geometry
 
     private var radii: some View {
-        HStack(alignment: .bottom, spacing: Spacing.betweenCards) {
-            specimen("key", Radius.key)
-            specimen("tile", Radius.tile)
-            specimen("group", Radius.group)
-            specimen("card", Radius.card)
-            specimen("iconXL", Radius.iconXL)
+        HStack(alignment: .bottom, spacing: Spacing.s) {
+            specimen("s", Radius.s)
+            specimen("m", Radius.m)
+            specimen("l", Radius.l)
+            specimen("xl", Radius.xl)
+            specimen("xxl", Radius.xxl)
         }
     }
 
     private func specimen(_ name: String, _ radius: CGFloat) -> some View {
-        VStack(spacing: Spacing.titleToSubtitle) {
+        VStack(spacing: Spacing.xxs) {
             RoundedRectangle(cornerRadius: radius)
                 .fill(Color(.DesignSystem.surface))
-                .frame(width: Size.listRowSingleLine, height: Size.listRowSingleLine)
+                .frame(width: Size.l, height: Size.l)
                 .overlay {
                     RoundedRectangle(cornerRadius: radius)
-                        .strokeBorder(Color(.DesignSystem.accent), lineWidth: Stroke.hairline)
+                        .strokeBorder(Color(.DesignSystem.accent), lineWidth: Stroke.thin)
                 }
             Text("\(name) · \(Int(radius))")
                 .textStyle(.monoS)
@@ -99,13 +102,13 @@ private struct DesignSystemCatalogue: View {
     }
 
     private var spacing: some View {
-        VStack(alignment: .leading, spacing: Spacing.titleToSubtitle) {
-            ForEach(1...6, id: \.self) { step in
-                HStack(spacing: Spacing.betweenCards) {
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
+            ForEach(Self.spacingSteps, id: \.name) { step in
+                HStack(spacing: Spacing.s) {
                     Rectangle()
                         .fill(Color(.DesignSystem.accent))
-                        .frame(width: Grid.x(step), height: Grid.x(3))
-                    Text("x\(step) · \(Int(Grid.x(step)))")
+                        .frame(width: step.value, height: Spacing.s)
+                    Text("\(step.name) · \(Int(step.value))")
                         .textStyle(.monoS)
                         .foregroundStyle(Color(.DesignSystem.textSecondary))
                 }
@@ -113,18 +116,58 @@ private struct DesignSystemCatalogue: View {
         }
     }
 
+    private var glyphs: some View {
+        HStack(alignment: .bottom, spacing: Spacing.xl) {
+            glyph("s", IconSize.s)
+            glyph("m", IconSize.m)
+            glyph("l", IconSize.l)
+        }
+    }
+
+    private func glyph(_ name: String, _ size: CGFloat) -> some View {
+        VStack(spacing: Spacing.xxs) {
+            Image(systemSymbol: .starFill)
+                .font(.system(size: size, weight: .semibold))
+                .foregroundStyle(Color(.DesignSystem.accent))
+                .frame(height: IconSize.l)
+            Text("\(name) · \(Int(size))")
+                .textStyle(.monoS)
+                .foregroundStyle(Color(.DesignSystem.textTertiary))
+        }
+    }
+
+    private var boxes: some View {
+        HStack(alignment: .bottom, spacing: Spacing.s) {
+            box("xs", Size.xs)
+            box("s", Size.s)
+            box("m", Size.m)
+            box("l", Size.l)
+        }
+    }
+
+    private func box(_ name: String, _ side: CGFloat) -> some View {
+        VStack(spacing: Spacing.xxs) {
+            RoundedRectangle(cornerRadius: Radius.m)
+                .fill(Color(.DesignSystem.chip))
+                .frame(width: side, height: side)
+            Text("\(name) · \(Int(side))")
+                .textStyle(.monoS)
+                .foregroundStyle(Color(.DesignSystem.textTertiary))
+        }
+    }
+
     private var strokes: some View {
-        VStack(alignment: .leading, spacing: Spacing.betweenCards) {
-            weight("hairline · 1", Stroke.hairline)
-            weight("statusRingPolling · 2", Stroke.statusRingPolling)
+        VStack(alignment: .leading, spacing: Spacing.s) {
+            weight("thin · 1", Stroke.thin)
+            weight("thick · 2", Stroke.thick)
         }
     }
 
     private func weight(_ name: String, _ width: CGFloat) -> some View {
-        HStack(spacing: Spacing.betweenCards) {
+        HStack(spacing: Spacing.s) {
             Circle()
                 .strokeBorder(Color(.DesignSystem.textPrimary), lineWidth: width)
-                .frame(width: Size.deviceIcon, height: Size.deviceIcon)
+                .frame(width: IconSize.l, height: IconSize.l)
             Text(name)
                 .textStyle(.monoS)
                 .foregroundStyle(Color(.DesignSystem.textSecondary))
@@ -132,17 +175,17 @@ private struct DesignSystemCatalogue: View {
     }
 
     private var shadows: some View {
-        HStack(spacing: Spacing.groupToNextSection) {
+        HStack(spacing: Spacing.l) {
             drop("accent", .accent)
             drop("sheet", .sheet)
         }
     }
 
     private func drop(_ name: String, _ shadow: Shadow) -> some View {
-        VStack(spacing: Spacing.sectionHeaderToGroup) {
-            RoundedRectangle(cornerRadius: Radius.group)
+        VStack(spacing: Spacing.xs) {
+            RoundedRectangle(cornerRadius: Radius.l)
                 .fill(Color(.DesignSystem.accent))
-                .frame(width: Size.listRowSingleLine, height: Size.listRowSingleLine)
+                .frame(width: Size.l, height: Size.l)
                 .shadow(shadow)
             Text(name)
                 .textStyle(.monoS)
@@ -156,7 +199,7 @@ private struct DesignSystemCatalogue: View {
         _ title: String,
         @ViewBuilder content: () -> some View
     ) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.sectionHeaderToGroup) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             Text(title)
                 .textStyle(.overline)
                 .foregroundStyle(Color(.DesignSystem.textTertiary))
@@ -172,6 +215,22 @@ extension DesignSystemCatalogue {
         let name: String
         let colour: Color
     }
+
+    fileprivate struct Step {
+        let name: String
+        let value: CGFloat
+    }
+
+    fileprivate static let spacingSteps: [Step] = [
+        Step(name: "xxs", value: Spacing.xxs),
+        Step(name: "xs", value: Spacing.xs),
+        Step(name: "s", value: Spacing.s),
+        Step(name: "m", value: Spacing.m),
+        Step(name: "l", value: Spacing.l),
+        Step(name: "xl", value: Spacing.xl),
+        Step(name: "xxl", value: Spacing.xxl),
+        Step(name: "xxxl", value: Spacing.xxxl)
+    ]
 
     fileprivate static let colours: [Swatch] = [
         Swatch(name: "accent", colour: Color(.DesignSystem.accent)),
@@ -213,7 +272,7 @@ extension DesignSystemCatalogue {
         case .rowTitle: "Home server"
         case .chipLabel: "Office"
         case .chipLabelSelected: "Home"
-        case .buttonCompact: "Again"
+        case .actionLabelCompact: "Again"
         case .caption: "A small thank you"
         case .hint: "Your computer's MAC address. You can find it in the Ethernet network settings."
         case .overline: "Home · 3"

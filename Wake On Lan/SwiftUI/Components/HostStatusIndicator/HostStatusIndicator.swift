@@ -20,10 +20,10 @@ import SwiftUI
 ///
 /// ```swift
 /// HostStatusIndicator(status: host.status)
-///     .frame(width: Size.statusDot, height: Size.statusDot)
+///     .frame(width: Size.xs, height: Size.xs)
 /// ```
 ///
-/// ``Size/statusDot`` is the diameter the design uses in every list row. Ring widths (2 and
+/// ``Size/xs`` is the diameter the design uses in every list row. Ring widths (2 and
 /// 1) and the glow radius do **not** scale with the frame — the design keeps them absolute, and card 4b makes that
 /// deliberate by drawing an 11 pt dot with the same 2 pt ring. Sizes far from 9 will look
 /// off-proportion until the design supplies numbers for them.
@@ -100,16 +100,16 @@ extension HostStatusIndicator.Appearance {
             self.init(fill: Color(.DesignSystem.statusQuiet))
 
         case .probing:
-            self.init(stroke: Color(.DesignSystem.statusQuiet), lineWidth: Stroke.statusRingPolling, isPulsing: true)
+            self.init(stroke: Color(.DesignSystem.statusQuiet), lineWidth: Stroke.thick, isPulsing: true)
 
         case .waking:
-            self.init(stroke: Color(.DesignSystem.statusOn), lineWidth: Stroke.statusRingPolling, isPulsing: true)
+            self.init(stroke: Color(.DesignSystem.statusOn), lineWidth: Stroke.thick, isPulsing: true)
 
         case .unreachable:
             self.init(fill: Color(.DesignSystem.warning))
 
         case .unknown:
-            self.init(stroke: Color(.DesignSystem.statusQuiet), lineWidth: Stroke.statusRingIdle)
+            self.init(stroke: Color(.DesignSystem.statusQuiet), lineWidth: Stroke.thin)
         }
     }
 }

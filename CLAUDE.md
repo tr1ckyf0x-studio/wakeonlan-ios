@@ -70,27 +70,39 @@ own**:
 | File | Holds |
 |------|-------|
 | `Grid` | the 4 pt step every geometric value is a multiple of, written as `Grid.x(4)` |
-| `Radius` | five corner radii — 8, 12, 16, 24, 32 |
-| `Spacing` | gaps and padding, by role, all aliases into the grid |
-| `Size` | fixed box dimensions, a component's own among them |
-| `Stroke` | line weights — 1 and 2. **Off the grid on purpose**; a weight is not a distance |
+| `Radius` | corner radii, `s`…`xxl` — 8, 12, 16, 24, 32 |
+| `Spacing` | gaps and padding, `xxs`…`xxxl` — 4, 8, 12, 16, 20, 24, 32, 48 |
+| `IconSize` | glyph sizes, `s`…`l` — 12, 16, 20. Measured against the text beside them, so a scale of their own |
+| `Size` | squares and control heights, `xs`…`l` — 8, 40, 48, 56. Sparse: these are the ones the design draws |
+| `Stroke` | line weights — `thin` 1, `thick` 2. **Off the grid on purpose**; a weight is not a distance |
 | `TextStyle` | the type scale, applied as `.textStyle(.rowTitle)` — never a bare `.font`, which drops the tracking. **Not on the grid**: type has its own steps |
 | `Shadow` | the shadow colours of section 01 with their geometry, applied as `.shadow(.accent)` |
 | `Motion` | the pulse of section 04 |
 | `Colors.xcassets/DesignSystem/` | every colour, as `Color(.DesignSystem.accent)`, translucent fills included |
 | `DesignSystemCatalogue` | preview-only: the whole library drawn, in both themes |
 
-Three rules follow from there, and the first replaces a doctrine that used to say the opposite:
+Four rules follow from there, and the first two each replace a doctrine that used to say the
+opposite:
 
-1. **A token's name is a label, not a licence.** If the design draws 24 for something, use
-   `Radius.card`, whatever that element is called. Matching by value is reuse. The old rule — that
-   a radius assigned to one role may not be used for another — is what forced a metrics file per
-   component, and it is gone.
-2. **A value the design draws, but the library lacks, is added to the library**, by role, once. It
+1. **Scales are named by step, never by what uses them.** `Radius.m`, not `Radius.tile`;
+   `IconSize.l`, not `Size.menuTileGlyph`. A library that names a component is that component's
+   metrics file wearing a different hat — which is what the first attempt at this produced. The
+   cost is real: a step does not say where it belongs. A semantic alias over a step earns its place
+   only once a role has repeated across two or three screens; none has yet.
+2. **A token's name is a label, not a licence.** If the design draws 24 for something, use
+   `Radius.xl`, whatever that element is called. Matching by value is reuse. The rule that a radius
+   assigned to one role may not be used for another is what forced a metrics file per component,
+   and it is gone.
+3. **A value the design draws, but the library lacks, is added to the library** as a step, once. It
    is never written in the view, and never in a file belonging to one component.
-3. **A value the design does not draw is not a token.** A pressed state the design never specifies
+4. **A value the design does not draw is not a token.** A pressed state the design never specifies
    is an implementation choice: a `private let` beside the view that invented it, where it reads as
    ours rather than theirs.
+
+A dimension that fits no step and belongs to one component is a sign that the **layout should
+produce it rather than state it**. A menu tile is 124 pt of content in the mockups because CSS
+needs a number there; in SwiftUI it is a glyph, a minimum gap and a title, with the grid row
+equalising its siblings — and 124 appears nowhere.
 
 The design was drawn in CSS by eye and does not obey the grid on its own — 219 of its 297 radii
 missed it. `Scripts/snap_design_to_grid.py` is the pass that fixed that, and it is re-runnable if
