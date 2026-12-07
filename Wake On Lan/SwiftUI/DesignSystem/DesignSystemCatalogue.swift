@@ -95,7 +95,7 @@ private struct DesignSystemCatalogue: View {
                     RoundedRectangle(cornerRadius: radius)
                         .strokeBorder(Color(.DesignSystem.accent), lineWidth: Stroke.thin)
                 }
-            Text("\(name) · \(Int(radius))")
+            Text(verbatim: "\(name) · \(Int(radius))")
                 .textStyle(.monoS)
                 .foregroundStyle(Color(.DesignSystem.textTertiary))
         }
@@ -108,7 +108,7 @@ private struct DesignSystemCatalogue: View {
                     Rectangle()
                         .fill(Color(.DesignSystem.accent))
                         .frame(width: step.value, height: Spacing.s)
-                    Text("\(step.name) · \(Int(step.value))")
+                    Text(verbatim: "\(step.name) · \(Int(step.value))")
                         .textStyle(.monoS)
                         .foregroundStyle(Color(.DesignSystem.textSecondary))
                 }
@@ -130,7 +130,7 @@ private struct DesignSystemCatalogue: View {
                 .font(.system(size: size, weight: .semibold))
                 .foregroundStyle(Color(.DesignSystem.accent))
                 .frame(height: IconSize.l)
-            Text("\(name) · \(Int(size))")
+            Text(verbatim: "\(name) · \(Int(size))")
                 .textStyle(.monoS)
                 .foregroundStyle(Color(.DesignSystem.textTertiary))
         }
@@ -150,7 +150,7 @@ private struct DesignSystemCatalogue: View {
             RoundedRectangle(cornerRadius: Radius.m)
                 .fill(Color(.DesignSystem.chip))
                 .frame(width: side, height: side)
-            Text("\(name) · \(Int(side))")
+            Text(verbatim: "\(name) · \(Int(side))")
                 .textStyle(.monoS)
                 .foregroundStyle(Color(.DesignSystem.textTertiary))
         }

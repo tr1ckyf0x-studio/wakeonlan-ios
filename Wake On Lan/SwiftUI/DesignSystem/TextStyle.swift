@@ -6,31 +6,11 @@
 import SwiftUI
 import UIKit
 
-/// The type scale of section 02 of the design system — the app's font library.
+/// The type scale of section 02 — the app's font library.
 ///
-/// A style carries everything the design specifies about a piece of text except its colour: size,
-/// weight, typeface design, line height, tracking and letter case. Colour stays out because the
-/// design assigns it per context — an action label is the same type whether the navigation bar
-/// draws it in the accent or a menu tile draws it in the primary text colour.
-///
-/// **Type is not on ``Grid``.** The scale steps in 1 and 2 pt around the sizes iOS itself uses
-/// (11, 13, 17), and rounding it to multiples of 4 would leave four sizes for sixteen roles.
-///
-/// Apply with ``SwiftUI/View/textStyle(_:)`` rather than reaching for `.font` directly: tracking is
-/// not part of `Font`, so a bare `.font(...)` silently drops it.
-///
-/// **Tracking only widens, never tightens.** The design writes negative tracking on its plain
-/// text — −0.8 at 30 pt down to −0.2 at 16 — because the mockups are CSS, where the system
-/// typeface is rendered without the optical adjustment iOS makes for it. Re-applying those numbers
-/// on iOS tightens text that the platform has already tightened, so they are gone. What is left is
-/// the positive tracking the design adds to uppercase micro-labels and to monospaced addresses:
-/// that is a deliberate look, and nothing applies it for us.
-///
-/// A line height appears only where it does something. SwiftUI has no line-height: `lineSpacing`
-/// *adds* between lines, so the floor is the font's own line box — about 1.178 × size — and a
-/// ratio below that is simply not expressible. The design's `titleL` 1.15 and `fieldValue` 1.1 sit
-/// under the floor and used to be written here, clamped to zero at runtime, which made this file
-/// claim leading the app never applied. They are gone, and the design says `normal` in their place.
+/// Apply with ``SwiftUI/View/textStyle(_:)``, never a bare `.font`, which drops the tracking.
+/// **Not on ``Grid``**: type has its own steps. A line height appears only where it does
+/// something, and tracking only ever widens; the design document says why.
 enum TextStyle: Hashable, CaseIterable {
     /// 30 · 700
     case titleL
