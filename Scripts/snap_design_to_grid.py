@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Snap the vendored design mockups onto the 4 pt grid.
+"""Bring the vendored design mockups in line with what the platform can draw.
 
-Only inline-style geometry is touched: radii, padding, margins, gaps and box dimensions.
-Everything else — fonts, line heights, letter spacing, opacity, shadows, borders and the
-drawn phone body — is left exactly as it was.
+Two passes, both over inline styles only:
+
+- geometry — radii, padding, margins, gaps and box dimensions — is snapped to the 4 pt grid;
+- negative letter spacing is dropped, because tracking on iOS only ever widens.
+
+Everything else — fonts, line heights, opacity, shadows, borders and the drawn phone body —
+is left exactly as it was.
 """
 
 import argparse
@@ -92,6 +96,20 @@ def snap_style(style: str, tally: collections.Counter) -> str:
     return ";".join(out)
 
 
+# Tracking only ever widens: see the design document. Negative letter spacing was authored
+# against a browser, which renders the system typeface without the optical adjustment iOS makes
+# for it, so re-applying it on iOS tightens text the platform has already tightened.
+NEGATIVE_TRACKING = re.compile(r";?letter-spacing:-[0-9.]+px")
+
+
+def drop_negative_tracking(style: str, tally: collections.Counter) -> str:
+    def replace(match: re.Match) -> str:
+        tally[f"letter-spacing: {match.group(0).lstrip(';')} -> снято"] += 1
+        return ""
+
+    return NEGATIVE_TRACKING.sub(replace, style)
+
+
 def process(path: pathlib.Path, write: bool) -> collections.Counter:
     tally: collections.Counter = collections.Counter()
     lines = path.read_text().split("\n")
@@ -102,7 +120,7 @@ def process(path: pathlib.Path, write: bool) -> collections.Counter:
             continue
         lines[index] = re.sub(
             r'style="([^"]*)"',
-            lambda m: 'style="' + snap_style(m.group(1), tally) + '"',
+            lambda m: 'style="' + drop_negative_tracking(snap_style(m.group(1), tally), tally) + '"',
             line,
         )
 
