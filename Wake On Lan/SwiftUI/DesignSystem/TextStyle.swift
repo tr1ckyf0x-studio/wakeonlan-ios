@@ -1,43 +1,62 @@
 //
-//  AwakeTextStyle.swift
+//  TextStyle.swift
 //  Wake on LAN
 //
 
 import SwiftUI
 import UIKit
 
-/// The type scale of section 02 of the design system.
+/// The type scale of section 02 of the design system — the app's font library.
 ///
 /// A style carries everything the design specifies about a piece of text except its colour: size,
 /// weight, typeface design, line height, tracking and letter case. Colour stays out because the
-/// design assigns it per context — `nav-action` is the same type as any 16 pt semibold label and
-/// differs only by being drawn in the accent.
+/// design assigns it per context — an action label is the same type whether the navigation bar
+/// draws it in the accent or a menu tile draws it in the primary text colour.
+///
+/// **Type is not on ``Grid``.** The scale steps in 1 and 2 pt around the sizes iOS itself uses
+/// (11, 13, 17), and rounding it to multiples of 4 would leave four sizes for sixteen roles.
 ///
 /// Apply with ``SwiftUI/View/textStyle(_:)`` rather than reaching for `.font` directly: tracking is
 /// not part of `Font`, so a bare `.font(...)` silently drops it.
-enum AwakeTextStyle: Hashable, CaseIterable {
-    /// 30 / 1.15 · 700 · −0.8
+///
+/// **Tracking only widens, never tightens.** The design writes negative tracking on its plain
+/// text — −0.8 at 30 pt down to −0.2 at 16 — because the mockups are CSS, where the system
+/// typeface is rendered without the optical adjustment iOS makes for it. Re-applying those numbers
+/// on iOS tightens text that the platform has already tightened, so they are gone. What is left is
+/// the positive tracking the design adds to uppercase micro-labels and to monospaced addresses:
+/// that is a deliberate look, and nothing applies it for us.
+///
+/// A line height appears only where it does something. SwiftUI has no line-height: `lineSpacing`
+/// *adds* between lines, so the floor is the font's own line box — about 1.178 × size — and a
+/// ratio below that is simply not expressible. The design's `titleL` 1.15 and `fieldValue` 1.1 sit
+/// under the floor and used to be written here, clamped to zero at runtime, which made this file
+/// claim leading the app never applied. They are gone, and the design says `normal` in their place.
+enum TextStyle: Hashable, CaseIterable {
+    /// 30 · 700
     case titleL
-    /// 24 · 700 · −0.5
+    /// 24 · 700
     case titleM
-    /// 22 · 700 · −0.5
+    /// 22 · 700
     case titleS
-    /// 17 · 600 · −0.2 — navigation bar title
+    /// 17 · 600 — navigation bar title
     case navTitle
-    /// 16 · 600 — navigation bar action, drawn in the accent by its caller
-    case navAction
-    /// 17 / 1.1 · 400 — a value inside a form field
+    /// 16 · 600 — an action's label: a navigation bar action, drawn in the accent by its caller,
+    /// and a menu tile's title.
+    case actionLabel
+    /// 17 · 400 — a value inside a form field
     case fieldValue
-    /// 17 / 1.1 · 400 · +0.5 · monospaced — an address inside a form field
+    /// 17 · 400 · +0.5 · monospaced — an address inside a form field
     case fieldValueMono
     /// 11 · 600 · +0.8 · caps — the label inside a form field
     case fieldLabel
-    /// 16 · 500 · −0.2 — a host name in a list row
+    /// 16 · 500 — a host name in a list row
     case rowTitle
     /// 14 · 500 · radius 13 chip
     case chipLabel
     /// 14 · 600 — the selected chip
     case chipLabelSelected
+    /// 13 · 600 — the label of a compact button
+    case buttonCompact
     /// 13 / 1.4 · 400
     case caption
     /// 12 / 1.45 · 400 — the explanation under a field
@@ -54,16 +73,16 @@ enum AwakeTextStyle: Hashable, CaseIterable {
 
 extension View {
     /// Applies a design-system text style: font, tracking, line height and letter case at once.
-    func textStyle(_ style: AwakeTextStyle) -> some View {
-        modifier(AwakeTextStyleModifier(style: style))
+    func textStyle(_ style: TextStyle) -> some View {
+        modifier(TextStyleModifier(style: style))
     }
 }
 
-private struct AwakeTextStyleModifier: ViewModifier {
-    let style: AwakeTextStyle
+private struct TextStyleModifier: ViewModifier {
+    let style: TextStyle
 
     func body(content: Content) -> some View {
-        let metrics = AwakeTextStyle.Metrics(style: style)
+        let metrics = TextStyle.Metrics(style: style)
 
         content
             .font(metrics.font)
@@ -75,7 +94,7 @@ private struct AwakeTextStyleModifier: ViewModifier {
 
 // MARK: - Metrics
 
-extension AwakeTextStyle {
+extension TextStyle {
     /// One row of the type scale, in the design's own terms.
     fileprivate struct Metrics {
         var size: CGFloat
@@ -83,7 +102,8 @@ extension AwakeTextStyle {
         var isMonospaced = false
 
         /// A multiple of the size, the way the design writes it (`13 / 1.4`). Styles the design
-        /// gives no ratio for are single-line and stay at 1.
+        /// gives no ratio for, and styles whose ratio falls below the font's own line box, stay
+        /// at 1.
         var lineHeight: CGFloat = 1
         var tracking: CGFloat = 0
         var isUppercased = false
@@ -92,7 +112,7 @@ extension AwakeTextStyle {
 
 // The mapping lives in its own extension so that `Metrics` keeps its memberwise initialiser, which
 // every case below delegates to.
-extension AwakeTextStyle.Metrics {
+extension TextStyle.Metrics {
     var font: Font {
         isMonospaced
             ? .system(size: size, weight: weight, design: .monospaced)
@@ -114,40 +134,43 @@ extension AwakeTextStyle.Metrics {
         return max(0, size * lineHeight - natural)
     }
 
-    init(style: AwakeTextStyle) {
+    init(style: TextStyle) {
         switch style {
         case .titleL:
-            self.init(size: 30, weight: .bold, lineHeight: 1.15, tracking: -0.8)
+            self.init(size: 30, weight: .bold)
 
         case .titleM:
-            self.init(size: 24, weight: .bold, tracking: -0.5)
+            self.init(size: 24, weight: .bold)
 
         case .titleS:
-            self.init(size: 22, weight: .bold, tracking: -0.5)
+            self.init(size: 22, weight: .bold)
 
         case .navTitle:
-            self.init(size: 17, weight: .semibold, tracking: -0.2)
+            self.init(size: 17, weight: .semibold)
 
-        case .navAction:
+        case .actionLabel:
             self.init(size: 16, weight: .semibold)
 
         case .fieldValue:
-            self.init(size: 17, lineHeight: 1.1)
+            self.init(size: 17)
 
         case .fieldValueMono:
-            self.init(size: 17, isMonospaced: true, lineHeight: 1.1, tracking: 0.5)
+            self.init(size: 17, isMonospaced: true, tracking: 0.5)
 
         case .fieldLabel:
             self.init(size: 11, weight: .semibold, tracking: 0.8, isUppercased: true)
 
         case .rowTitle:
-            self.init(size: 16, weight: .medium, tracking: -0.2)
+            self.init(size: 16, weight: .medium)
 
         case .chipLabel:
             self.init(size: 14, weight: .medium)
 
         case .chipLabelSelected:
             self.init(size: 14, weight: .semibold)
+
+        case .buttonCompact:
+            self.init(size: 13, weight: .semibold)
 
         case .caption:
             self.init(size: 13, lineHeight: 1.4)
@@ -183,58 +206,4 @@ private extension Font.Weight {
         default: UIFont.Weight.regular.rawValue
         }
     }
-}
-
-// MARK: - Previews
-
-/// Preview-only specimen of the whole scale, in the order section 02 lists it.
-private struct AwakeTextStyleSpecimen: View {
-    private let samples: [(AwakeTextStyle, String)] = [
-        (.titleL, "Thank you for using"),
-        (.titleM, "Awake"),
-        (.titleS, "499 ₽"),
-        (.navTitle, "New host"),
-        (.fieldValue, "Gaming PC"),
-        (.fieldValueMono, "FF:AA:11:FD:FF:FF"),
-        (.rowTitle, "Home server"),
-        (.navAction, "Done"),
-        (.chipLabelSelected, "Home"),
-        (.chipLabel, "Office"),
-        (.caption, "A small thank you"),
-        (.hint, "Your computer's MAC address. You can find it in the Ethernet network settings."),
-        (.overline, "Home · 3"),
-        (.fieldLabel, "MAC address"),
-        (.monoS, "09:41 · Gaming PC · sent"),
-        (.badge, "Most chosen")
-    ]
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                ForEach(Array(samples.enumerated()), id: \.offset) { _, sample in
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(String(describing: sample.0))
-                            .textStyle(.monoS)
-                            .foregroundStyle(Color(.DesignSystem.textTertiary))
-                        Text(sample.1)
-                            .textStyle(sample.0)
-                            .foregroundStyle(Color(.DesignSystem.textPrimary))
-                    }
-                }
-            }
-            .padding(20)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .background(Color(.DesignSystem.background))
-    }
-}
-
-#Preview("Dark") {
-    AwakeTextStyleSpecimen()
-        .preferredColorScheme(.dark)
-}
-
-#Preview("Light") {
-    AwakeTextStyleSpecimen()
-        .preferredColorScheme(.light)
 }
