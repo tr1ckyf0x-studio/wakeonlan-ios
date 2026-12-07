@@ -158,6 +158,29 @@ the screen, and never ahead of a screen that needs it. A value the design draws 
 one component and gives no token for goes in `DesignSystem/Components/Awake<Component>Metrics`,
 which is the existing escape hatch.
 
+### A value the platform cannot express is corrected in the design, not worked around in code
+
+Decided on 2026-12-07, when the About menu tile turned out to ask for type the token layer could
+not carry.
+
+CSS line height and SwiftUI leading are not the same thing. CSS sets the height of the line box,
+above and below the text, and can make it tighter than the font asks for. SwiftUI has
+`lineSpacing`, which only ever *adds* space between lines. The floor is therefore the system
+font's own line box, about 1.178 × size, and a design that writes `15px/1.25` is asking for
+1.08 pt that the app has no native way to produce — measured, not guessed.
+
+The rule: **a design value the platform cannot express natively is changed in the design**, so
+that the mockup draws what ships. It is not reproduced in code by deriving the platform's number
+and compensating for it. Where the mockup means "the font's own leading", it says `normal`.
+
+`AwakeTextStyle` keeps its line heights, because above the floor they are real typography and
+`lineSpacing` is the native API for them — Apple's own text styles lead body text the same way
+(17/22, 13/18). What the rule forbids is carrying that machinery into component metrics to
+recover a point. Three of the scale's own ratios — `titleL` 1.15, `fieldValue` and
+`fieldValueMono` 1.1 — sit below the floor and are clamped to zero at runtime, so the scale
+currently claims leading it does not apply; correcting them in the design and then in the token
+file is its own task.
+
 ### The shape of a task
 
 Every task in the plan satisfies all of:
