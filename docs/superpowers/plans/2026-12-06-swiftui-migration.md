@@ -68,6 +68,15 @@ The cheapest screen: static, no data layer, no async. It proves the hosting seam
   version, taken as parameters so nothing reads `Bundle` inside. `.titleL` / `.caption` from
   `AwakeTextStyle`, text colours from `DesignSystem`, spacing from `AwakeSpacing`.
   *Done when:* builds, lints, preview renders, no raw values.
+- **1.2a `AwakeTextSpec`** — before 1.2. The tile's title is 600 / 15 / 1.25 and section 02 has no
+  15 pt, so the scale cannot carry it and must not be made to: the rule is that a component's own
+  values stay out of the token files. But a bare `.font(.system(size:weight:))`, the way
+  `AwakeButtonMetrics` applies its 13 pt, drops the line height — and at 15 semibold the design's
+  ratio adds 1.08 pt of leading between the two lines a tile title wraps to (measured against the
+  font's own 17.67). The conversion already exists as `AwakeTextStyle.Metrics.lineSpacing`, private
+  to that file. Lift it out as an internal `AwakeTextSpec` and add a `textStyle(_ spec:)` overload,
+  so a metrics file can declare type the design draws for one component only.
+  *Done when:* the scale's specimen preview is unchanged and both overloads exist.
 - **1.2 `AwakeMenuTile`** — `SwiftUI/Components/MenuTile/AwakeMenuTile.swift`. One menu card: icon,
   title, subtitle, a tap action. A real component under `Components/`, not a private view, because
   four of them make the menu. Values the design gives only for this component go in
@@ -89,9 +98,9 @@ The cheapest screen: static, no data layer, no async. It proves the hosting seam
   *Done when:* with the flag on, the app opens the SwiftUI About from the host list; with it off,
   the UIKit one.
 
-**The numbering is not the order.** 1.1, 1.2 and 1.4 depend on nothing — three independent starting
-points, not a sequence. 1.3 needs 1.2, because it composes the tile. 1.5 needs 1.1, 1.3 and 1.4.
-1.6 needs 1.5. Nothing else in the phase blocks anything.
+**The numbering is not the order.** 1.1, 1.2a and 1.4 depend on nothing — three independent
+starting points, not a sequence. 1.2 needs 1.2a, 1.3 needs 1.2 because it composes the tile, 1.5
+needs 1.1, 1.3 and 1.4, and 1.6 needs 1.5. Nothing else in the phase blocks anything.
 
 **The nav bar stays inside 1.5 for now.** Every screen in the design has one, so lifting
 `AwakeNavBar` out immediately is tempting. One instance does not show what varies, though: «Новый
