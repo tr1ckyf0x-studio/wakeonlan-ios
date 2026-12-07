@@ -5,24 +5,29 @@
 
 import SwiftUI
 
-/// The shadows of design-system section 01, geometry included.
+/// The shadows of design-system section 01, colour and geometry together.
 ///
-/// The asset catalogue can hold a shadow's colour but not its offset or blur, so the two halves of
-/// each token meet here. CSS blur is 2σ where a SwiftUI shadow radius is σ, so every blur is
-/// halved, and the result is then snapped to ``Grid`` like any other length. CSS spread has no
-/// SwiftUI equivalent and is dropped, which makes each shadow reach slightly further than the
-/// design draws it.
+/// CSS blur is 2σ where a SwiftUI radius is σ, so every blur is halved and then snapped to
+/// ``Grid``. CSS spread has no SwiftUI equivalent and is dropped.
 struct Shadow {
     let color: Color
     let radius: CGFloat
     let offsetY: CGFloat
 
-    /// `0 12px 30px -12px accent 75%` — under the screen's main button, and under an accent menu
-    /// tile. The tile's own `0 14px 34px -14px` was within two points of this one and is now drawn
-    /// the same way in the design: a second accent shadow was a difference nobody could see.
+    /// No shadow. A state that casts none still carries the modifier, so that moving between
+    /// states does not change the view's identity.
+    static let hidden = Self(color: .clear, radius: 0, offsetY: 0)
+
+    /// `0 12px 30px -12px accent 75%` — the screen's main button, and an accent menu tile.
+    ///
+    /// Both the radius and `ShadowAccent`'s alpha stand in for the spread, which SwiftUI cannot
+    /// express. The design shrinks the shadow by 12 pt before blurring it; reproducing the blur
+    /// alone put the halo 1.6 times further out and twice as bright as the mockup renders it.
+    /// Measured against that render: the radius two steps down matches the reach, and 38 % in
+    /// place of the design's 75 % matches the brightness.
     static let accent = Self(
         color: Color(.DesignSystem.shadowAccent),
-        radius: Grid.x(4),
+        radius: Grid.x(2),
         offsetY: Grid.x(3)
     )
 
@@ -33,8 +38,7 @@ struct Shadow {
         offsetY: Grid.x(9)
     )
 
-    /// `0 0 10px` around the dot of a host that answered. `StatusGlow` is transparent on the light
-    /// theme, where the design turns the glow off.
+    /// `0 0 10px` around the dot of a host that answered. `StatusGlow` is transparent on light.
     static let statusGlow = Self(
         color: Color(.DesignSystem.statusGlow),
         radius: Grid.x(1),
