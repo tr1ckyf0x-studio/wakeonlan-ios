@@ -65,21 +65,27 @@ mark which half of the migration a view belongs to, and mixing them destroys tha
 
 A new SwiftUI component writes no raw numbers and no colour literals. Everything comes from one
 library in `Wake On Lan/SwiftUI/DesignSystem/`, and **a component never has a values file of its
-own**:
+own**. Every scale is nested in the `DesignSystem` namespace and written out in full at the call
+site — `DesignSystem.Spacing.m` — which is how colour already reads, `Color(.DesignSystem.accent)`,
+where that second `DesignSystem` is the asset catalogue's own folder:
 
-| File | Holds |
+| Type | Holds |
 |------|-------|
-| `Grid` | the 4 pt step every geometric value is a multiple of, written as `Grid.x(4)` |
-| `Radius` | corner radii, `s`…`xxl` — 8, 12, 16, 24, 32 |
-| `Spacing` | gaps and padding, `xxs`…`xxxl` — 4, 8, 12, 16, 20, 24, 32, 48 |
-| `IconSize` | glyph sizes, `s`…`l` — 12, 16, 20. Measured against the text beside them, so a scale of their own |
-| `Size` | squares and control heights, `xs`…`l` — 8, 40, 48, 56. Sparse: these are the ones the design draws |
-| `Stroke` | line weights — `thin` 1, `thick` 2. **Off the grid on purpose**; a weight is not a distance |
-| `TextStyle` | the type scale, applied as `.textStyle(.rowTitle)` — never a bare `.font`, which drops the tracking. **Not on the grid**: type has its own steps |
-| `Shadow` | the shadow colours of section 01 with their geometry, applied as `.shadow(.accent)` |
-| `Motion` | the pulse of section 04 |
+| `DesignSystem.Grid` | the 4 pt step every geometric value is a multiple of, written as `Grid.x(4)` |
+| `DesignSystem.Radius` | corner radii, `s`…`xxl` — 8, 12, 16, 24, 32 |
+| `DesignSystem.Spacing` | gaps and padding, `xxs`…`xxxl` — 4, 8, 12, 16, 20, 24, 32, 48 |
+| `DesignSystem.IconSize` | glyph sizes, `s`…`l` — 12, 16, 20. Measured against the text beside them, so a scale of their own |
+| `DesignSystem.Size` | squares and control heights, `xs`…`l` — 8, 40, 48, 56. Sparse: these are the ones the design draws |
+| `DesignSystem.Stroke` | line weights — `thin` 1, `thick` 2. **Off the grid on purpose**; a weight is not a distance |
+| `DesignSystem.TextStyle` | the type scale, applied as `.textStyle(.rowTitle)` — never a bare `.font`, which drops the tracking. **Not on the grid**: type has its own steps |
+| `DesignSystem.Shadow` | the shadow colours of section 01 with their geometry, applied as `.shadow(.accent)` |
+| `DesignSystem.Motion` | the pulse of section 04 |
 | `Colors.xcassets/DesignSystem/` | every colour, as `Color(.DesignSystem.accent)`, translucent fills included |
 | `DesignSystemCatalogue` | preview-only: the whole library drawn, in both themes |
+
+There is no short alias for the namespace. `DesignSystem.Spacing.m` is wide but says what it is,
+and one `typealias` would be a second name every reader has to learn to save eleven characters.
+Adding one later is a single line if the width ever grates.
 
 Four rules follow from there, and the first two each replace a doctrine that used to say the
 opposite:
