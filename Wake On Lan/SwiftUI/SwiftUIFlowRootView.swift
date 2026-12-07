@@ -3,6 +3,7 @@
 //  Wake on LAN
 //
 
+import SFSafeSymbols
 import SwiftUI
 
 /// The root of the SwiftUI flow while that flow is still being built.
@@ -14,13 +15,13 @@ struct SwiftUIFlowRootView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: AwakeSpacing.groupToNextSectionTight) {
+                VStack(alignment: .leading, spacing: Spacing.groupToNextSection) {
                     section("Host status") {
-                        VStack(alignment: .leading, spacing: AwakeSpacing.betweenCards) {
+                        VStack(alignment: .leading, spacing: Spacing.betweenCards) {
                             ForEach(HostStatus.allCases, id: \.self) { status in
-                                HStack(spacing: AwakeSpacing.betweenCards) {
+                                HStack(spacing: Spacing.betweenCards) {
                                     HostStatusIndicator(status: status)
-                                        .frame(width: AwakeSize.statusDot, height: AwakeSize.statusDot)
+                                        .frame(width: Size.statusDot, height: Size.statusDot)
                                     Text(status.name)
                                         .textStyle(.rowTitle)
                                         .foregroundStyle(Color(.DesignSystem.textPrimary))
@@ -30,26 +31,26 @@ struct SwiftUIFlowRootView: View {
                     }
 
                     section("Buttons") {
-                        VStack(spacing: AwakeSpacing.betweenCards) {
+                        VStack(spacing: Spacing.betweenCards) {
                             Button {
                             } label: {
-                                Label("Add host", systemImage: "plus")
+                                Label("Add host", systemSymbol: .plus)
                             }
-                            .buttonStyle(.awakePrimary)
+                            .buttonStyle(.primary)
 
-                            HStack(spacing: AwakeSpacing.betweenCards) {
+                            HStack(spacing: Spacing.betweenCards) {
                                 Button("Buy") {}
-                                    .buttonStyle(.awakeCompact(.accent))
+                                    .buttonStyle(.compact(.accent))
                                 Button("Buy") {}
-                                    .buttonStyle(.awakeCompact(.secondary))
+                                    .buttonStyle(.compact(.secondary))
                                 Button("Again") {}
-                                    .buttonStyle(.awakeCompact(.plain))
+                                    .buttonStyle(.compact(.plain))
                                 Spacer()
                             }
                         }
                     }
                 }
-                .padding(AwakeSpacing.screenMargin)
+                .padding(Spacing.screenMargin)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .background(Color(.DesignSystem.background))
@@ -61,7 +62,7 @@ struct SwiftUIFlowRootView: View {
         _ title: String,
         @ViewBuilder content: () -> some View
     ) -> some View {
-        VStack(alignment: .leading, spacing: AwakeSpacing.sectionHeaderToGroup) {
+        VStack(alignment: .leading, spacing: Spacing.sectionHeaderToGroup) {
             Text(title)
                 .textStyle(.overline)
                 .foregroundStyle(Color(.DesignSystem.textTertiary))
