@@ -16,6 +16,14 @@ the one thing the file cannot — state.
 
 - **One epic per phase**, `AW-1` … `AW-7`, plus `AW-8` for what v2 deliberately leaves out. An epic
   is a swimlane, so phases read down the board.
+- **Order is carried as `depends on` links.** Each phase epic depends on the one before it; `AW-7`
+  depends on all five screen epics, because the scaffolding goes only when the last screen is
+  replaced; the two `AW-8` tasks depend on `AW-6`, since both are host-list features. Inside a
+  phase, only the real dependencies are linked — a task with no link is one that can be started
+  now, and that is the point of linking at all.
+- **A task names its neighbours by issue ID, never by phase number.** `1.2` is a heading, not an
+  address: it does not link, and it cannot be searched for. A description that points at another
+  task writes `AW-12`.
 - The board links sprints to the `Sprints` field, which means **a swimlane only appears when the
   epic itself carries the sprint**. An epic in flight is therefore put in the current sprint; it is
   *moved* to the next one rather than accumulating, because "allow cards in multiple sprints" is off.
@@ -80,6 +88,17 @@ The cheapest screen: static, no data layer, no async. It proves the hosting seam
   app and not only from the component catalogue. The UIKit About screen is left in place.
   *Done when:* with the flag on, the app opens the SwiftUI About from the host list; with it off,
   the UIKit one.
+
+**The numbering is not the order.** 1.1, 1.2 and 1.4 depend on nothing — three independent starting
+points, not a sequence. 1.3 needs 1.2, because it composes the tile. 1.5 needs 1.1, 1.3 and 1.4.
+1.6 needs 1.5. Nothing else in the phase blocks anything.
+
+**The nav bar stays inside 1.5 for now.** Every screen in the design has one, so lifting
+`AwakeNavBar` out immediately is tempting. One instance does not show what varies, though: «Новый
+хост» has «Отмена» on the left and an action on the right, «Хосты» has nothing on the left and «+»
+on the right. A component extracted from a single example guesses the axis of variation and usually
+guesses wrong. The second nav bar arrives in phase 2; that is when it is lifted out. A nav bar
+copied there is a ticket to extract, not a decision.
 
 ## Phases 2–5 — outlined, decomposed when reached
 
