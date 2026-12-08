@@ -84,11 +84,11 @@ The cheapest screen: static, no data layer, no async. It proves the hosting seam
 - **1.3 `TileGrid`** — `SwiftUI/Components/TileGrid/TileGrid.swift`, the 2×2 of tiles:
   «Оценить приложение», «Исходный код · github.com», «Поделиться», «Поддержать разработку». Icons
   through SFSafeSymbols. `LazyVGrid` over `columnCount` `GridItem(.flexible(), spacing:)`, with
-  `AboutMenuItem` in `Screens/About/` naming the four actions and carrying their configurations. A
-  press hands the item back; nothing navigates yet. Generic over the cell as well as over the item,
-  so the icon picker of phase 2 is a second caller rather than a second grid. The press is answered
-  by a `TileButtonStyle` in `Components/Buttons/ButtonStyles.swift` beside the other two, in a second
-  edit after the grid itself.
+  `AboutMenuItem` in `Screens/About/` naming the four actions and carrying their configurations.
+  Generic over the cell as well as over the item, so the icon picker of phase 2 is a second caller
+  rather than a second grid. The grid lays out and no more: the screen wraps each cell in a `Button`
+  and styles it with `TileButtonStyle`, which lives in `Components/Buttons/ButtonStyles.swift`
+  beside the other two. Nothing navigates yet.
   *Done when:* builds, preview matches the card's arrangement, a tile dims under a finger.
   VoiceOver is checked at 1.5, not here: a static preview render cannot show focus order, and until
   the screen exists there is nothing to run an accessibility inspector against.

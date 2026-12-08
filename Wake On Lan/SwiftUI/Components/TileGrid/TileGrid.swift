@@ -8,7 +8,8 @@
 
 import SwiftUI
 
-/// Items in equal columns, each one a button.
+/// Items in equal columns. Layout only: a cell that should be pressable is wrapped in a `Button`
+/// by the caller, which is what leaves the press style free to differ from cell to cell.
 ///
 /// Generic over the cell: the about menu draws ``MenuTile``, the icon picker square glyphs.
 struct TileGrid<Item: Identifiable, Cell: View>: View {
@@ -16,7 +17,6 @@ struct TileGrid<Item: Identifiable, Cell: View>: View {
     let columnCount: Int
     /// The gap, on both axes. No default: the menu wants 12 and the picker 8.
     let spacing: CGFloat
-    let onSelect: (Item) -> Void
     @ViewBuilder let cell: (Item) -> Cell
 
     /// `spacing` goes here too: `LazyVGrid(spacing:)` sets the row gap alone, and columns
@@ -31,12 +31,7 @@ struct TileGrid<Item: Identifiable, Cell: View>: View {
     var body: some View {
         LazyVGrid(columns: columns, spacing: spacing) {
             ForEach(items) { item in
-                Button {
-                    onSelect(item)
-                } label: {
-                    cell(item)
-                }
-                .buttonStyle(.plain)
+                cell(item)
             }
         }
     }
@@ -46,6 +41,9 @@ struct TileGrid<Item: Identifiable, Cell: View>: View {
 
 /// Preview only: the about screen's four tiles, with its margins, so the columns come out the
 /// width the real screen gives them. Items are local — a component must not reach into `Screens/`.
+///
+/// It wraps each cell in a button because that is how a screen is meant to use the grid, and this
+/// is the only place the arrangement is written down.
 private struct TileGridCatalogue: View {
     private struct PreviewItem: Identifiable {
         let id: Int
@@ -60,8 +58,11 @@ private struct TileGridCatalogue: View {
     ].enumerated().map { PreviewItem(id: $0.offset, configuration: $0.element) }
 
     var body: some View {
-        TileGrid(items: items, columnCount: 2, spacing: DesignSystem.Spacing.s) { _ in } cell: { item in
-            MenuTile(configuration: item.configuration)
+        TileGrid(items: items, columnCount: 2, spacing: DesignSystem.Spacing.s) { item in
+            Button {} label: {
+                MenuTile(configuration: item.configuration)
+            }
+            .buttonStyle(.tile)
         }
         .padding(DesignSystem.Spacing.m)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)

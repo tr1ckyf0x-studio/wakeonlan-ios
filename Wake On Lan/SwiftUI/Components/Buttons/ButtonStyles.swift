@@ -75,6 +75,14 @@ struct CompactButtonStyle: ButtonStyle {
     }
 }
 
+/// A whole tile as a button: the cell draws itself, this only answers the finger.
+struct TileButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .opacity(configuration.isPressed ? pressedOpacity : 1)
+    }
+}
+
 // MARK: - Pressed state
 
 /// Not a design token: the design specifies no pressed state at all, so this is not a value taken
@@ -105,6 +113,11 @@ extension ButtonStyle where Self == PrimaryButtonStyle {
     static var primary: Self { PrimaryButtonStyle() }
 }
 
+extension ButtonStyle where Self == TileButtonStyle {
+    /// A whole tile in a ``TileGrid``.
+    static var tile: Self { TileButtonStyle() }
+}
+
 extension ButtonStyle where Self == CompactButtonStyle {
     /// A small button in a row. See ``CompactButtonStyle/Emphasis`` for which fill to use.
     static func compact(_ emphasis: CompactButtonStyle.Emphasis) -> Self {
@@ -130,6 +143,22 @@ private struct ButtonCatalogue: View {
                     .buttonStyle(.compact(.secondary))
                 Button("Again") {}
                     .buttonStyle(.compact(.plain))
+                Spacer()
+            }
+
+            // Half width, like a column of the two-column menu — catalogue chrome, so a literal is
+            // allowed. `fixedSize` vertically because the tile ends in a greedy `Spacer` and would
+            // otherwise eat the whole catalogue; in a grid the row is what bounds it.
+            HStack(spacing: DesignSystem.Spacing.s) {
+                Button {
+                } label: {
+                    MenuTile(
+                        configuration: .init(icon: .starFill, style: .plainAccentIcon, title: "Tile", subtitle: nil)
+                    )
+                }
+                .buttonStyle(.tile)
+                .frame(width: 180)
+                .fixedSize(horizontal: false, vertical: true)
                 Spacer()
             }
         }

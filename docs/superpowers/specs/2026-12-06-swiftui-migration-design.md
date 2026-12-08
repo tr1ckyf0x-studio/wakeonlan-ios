@@ -254,18 +254,18 @@ file is its own task.
 ### A menu of tiles is a component; its layout is `LazyVGrid`
 
 The 2×2 of the about screen is `TileGrid`, in `SwiftUI/Components/TileGrid/`: generic over
-`Item: Identifiable` and over the cell view, taking a column count, a gap, a `@ViewBuilder` that
-draws one item and a closure that reports the item that was tapped. The count and the gap are
+`Item: Identifiable` and over the cell view, taking a column count, a gap and a `@ViewBuilder`
+that draws one item. The count and the gap are
 parameters rather than constants, because how many tiles stand side by side and how far apart they
 sit both belong to the screen. The screen's four actions are the cases of an `AboutMenuItem` enum in
 `Screens/About/`, and `allCases` is the array the grid draws.
 
 **The action does not live in the tile's configuration.** A stored closure makes that configuration
 incomparable — no `Equatable`, no `Hashable`, no cheap `Identifiable` — so `ForEach` needs a
-synthetic `id`; and the projection from item to configuration throws away the one thing a tap has to
-report, which item it was. The grid therefore carries items and asks each for its configuration at
-the leaf, where identity is still in hand. `MenuTile` stays a view that only draws, and the enum is
-what the screen will hand a presenter or an `@Observable` model later.
+synthetic `id`; and a projection from item to configuration throws away the one thing a tap has to
+report, which item it was. The grid therefore carries items and hands each back to the cell builder,
+where identity is still in hand and the screen can close over it. `MenuTile` stays a view that only
+draws, and the enum is what the screen will hand a presenter or an `@Observable` model later.
 
 **The design draws exactly two grids in all twelve cards, and the component is shaped for both.**
 This one, `1fr 1fr` with a 12 pt gap around four tiles, and the icon picker's `repeat(5, 1fr)` with
@@ -277,8 +277,8 @@ screen's own state, captured by the closure that builds it. So the parameter lis
 what the two grids need, not a first instalment.
 
 **Generalising at one call site, rather than waiting for the second, was a deliberate trade.** What
-the two grids share is real but small: N equal columns with one gap value written to both axes, and
-each cell as a whole-area button with one accessibility stop. Against that, a component extracted
+the two grids share is real but small: N equal columns with one gap value written to both axes.
+Against that, a component extracted
 from two screens that both render is checked, while one extracted from a real screen and a drawn one
 is only reasoned about — the picker may still want something this signature cannot express, and
 changing it then costs a signature and two call sites. The trade was taken because the second caller
@@ -287,13 +287,20 @@ there was still a single call site. An earlier version of this section claimed t
 not* use the grid at all; that was too strong, and it is the kind of wrong that forecloses a
 decision instead of recording it.
 
-**Only a `ButtonStyle` can answer the press, so the grid owns that as well.** The cell cannot:
-`isPressed` is handed to a `ButtonStyle` and to nothing else, and the grid is what builds the
-`Button`. `.buttonStyle(.plain)` draws the label untouched and leaves a tap with no feedback at all,
-which is the state the note beside `pressedOpacity` in section 05 calls reading broken. A
-`TileButtonStyle` next to the other two therefore gives both grids one answer to a finger, and the
-cell goes on drawing only. It is a separate edit from the generalisation, so that a signature change
-and a new style do not arrive in one diff.
+**The button belongs to the caller, and that is a decision rather than an omission.** `isPressed`
+is handed to a `ButtonStyle` and to nothing else, so whoever builds the `Button` owns the feedback.
+The grid built it at first, which fixed one press style for every cell in it. A style set *outside*
+the grid does reach the buttons inside — measured with a probe: a bare `Button` under an outer
+`.buttonStyle` renders with it, while the grid's own cells ignore it, because the nearer style to a
+button wins. Passing the style in as a parameter would have answered that, at the price of a third
+generic parameter and still one style per grid; handing the whole `Button` to the caller answers it
+and shrinks the grid to what it actually is, a layout.
+
+The cost is real and falls on the screens: the press covering the whole tile, and the single
+VoiceOver stop that comes with wrapping the cell rather than its text, are now theirs to get right,
+and nothing checks either. The grid's preview wraps its cells in buttons for that reason — it is
+the only written record of how the component is meant to be used. `TileButtonStyle` sits beside the
+other two styles, because `pressedOpacity` is private to that file.
 
 **Four facts about `LazyVGrid`, measured rather than assumed.** Through `ImageRenderer` at 361 pt —
 393 minus the screen's margins — over cells shaped like the tile, sampling each cell's painted
