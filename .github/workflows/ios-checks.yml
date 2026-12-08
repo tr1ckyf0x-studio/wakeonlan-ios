@@ -20,6 +20,12 @@ jobs:
         with:
           lfs: true
 
+      # First, because it needs nothing built and takes a second. Xcode cannot do this itself: the
+      # catalogue is reached through generated symbols, and the file that generates them spells out
+      # every key, so the compiler's own stale marking would call all of them used.
+      - name: Unused string keys
+        run: python3 Scripts/find_unused_strings.py
+
       - name: Bootstrap
         run: |
           # The shims are baked into the image. rbenv 1.3.2's own rehash fails when another one holds

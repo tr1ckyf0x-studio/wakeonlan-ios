@@ -6,7 +6,7 @@
 import SFSafeSymbols
 import SwiftUI
 
-/// Preview-only specimen of the whole design system: palette, type, radii, spacing, strokes and
+/// Preview only, the whole design system: palette, type, radii, spacing, strokes and
 /// shadows, in both themes.
 ///
 /// This is the library made visible. The values themselves live in ``Grid``, ``Radius``,
@@ -78,15 +78,15 @@ private struct DesignSystemCatalogue: View {
 
     private var radii: some View {
         HStack(alignment: .bottom, spacing: DesignSystem.Spacing.s) {
-            specimen("s", DesignSystem.Radius.s)
-            specimen("m", DesignSystem.Radius.m)
-            specimen("l", DesignSystem.Radius.l)
-            specimen("xl", DesignSystem.Radius.xl)
-            specimen("xxl", DesignSystem.Radius.xxl)
+            radiusBox("s", DesignSystem.Radius.s)
+            radiusBox("m", DesignSystem.Radius.m)
+            radiusBox("l", DesignSystem.Radius.l)
+            radiusBox("xl", DesignSystem.Radius.xl)
+            radiusBox("xxl", DesignSystem.Radius.xxl)
         }
     }
 
-    private func specimen(_ name: String, _ radius: CGFloat) -> some View {
+    private func radiusBox(_ name: String, _ radius: CGFloat) -> some View {
         VStack(spacing: DesignSystem.Spacing.xxs) {
             RoundedRectangle(cornerRadius: radius)
                 .fill(Color(.DesignSystem.surface))

@@ -251,6 +251,78 @@ recover a point. Three of the scale's own ratios — `titleL` 1.15, `fieldValue`
 currently claims leading it does not apply; correcting them in the design and then in the token
 file is its own task.
 
+### A menu of tiles is a component; its layout is `LazyVGrid`
+
+The 2×2 of the about screen is `TileGrid`, in `SwiftUI/Components/TileGrid/`: generic over
+`Item: Identifiable` and over the cell view, taking a column count, a gap and a `@ViewBuilder`
+that draws one item. The count and the gap are
+parameters rather than constants, because how many tiles stand side by side and how far apart they
+sit both belong to the screen. The screen's four actions are the cases of an `AboutMenuItem` enum in
+`Screens/About/`, and `allCases` is the array the grid draws.
+
+**The action does not live in the tile's configuration.** A stored closure makes that configuration
+incomparable — no `Equatable`, no `Hashable`, no cheap `Identifiable` — so `ForEach` needs a
+synthetic `id`; and a projection from item to configuration throws away the one thing a tap has to
+report, which item it was. The grid therefore carries items and hands each back to the cell builder,
+where identity is still in hand and the screen can close over it. `MenuTile` stays a view that only
+draws, and the enum is what the screen will hand a presenter or an `@Observable` model later.
+
+**The design draws exactly two grids in all twelve cards, and the component is shaped for both.**
+This one, `1fr 1fr` with a 12 pt gap around four tiles, and the icon picker's `repeat(5, 1fr)` with
+8 pt around 13 square cells and a selection state. Three things differed, not one: the column count,
+the gap, and the cell. All three are parameters — which is why the type is `TileGrid<Item, Cell>`
+rather than `MenuTileGrid`, in a folder of its own rather than beside the tile. Nothing of the
+picker leaks in: a square cell is an `aspectRatio` on the cell itself, and the selection is the
+screen's own state, captured by the closure that builds it. So the parameter list is the whole of
+what the two grids need, not a first instalment.
+
+**Generalising at one call site, rather than waiting for the second, was a deliberate trade.** What
+the two grids share is real but small: N equal columns with one gap value written to both axes.
+Against that, a component extracted
+from two screens that both render is checked, while one extracted from a real screen and a drawn one
+is only reasoned about — the picker may still want something this signature cannot express, and
+changing it then costs a signature and two call sites. The trade was taken because the second caller
+is drawn in the design rather than imagined, and because the refactor was compiler-driven while
+there was still a single call site. An earlier version of this section claimed the picker *could
+not* use the grid at all; that was too strong, and it is the kind of wrong that forecloses a
+decision instead of recording it.
+
+**The button belongs to the caller, and that is a decision rather than an omission.** `isPressed`
+is handed to a `ButtonStyle` and to nothing else, so whoever builds the `Button` owns the feedback.
+The grid built it at first, which fixed one press style for every cell in it. A style set *outside*
+the grid does reach the buttons inside — measured with a probe: a bare `Button` under an outer
+`.buttonStyle` renders with it, while the grid's own cells ignore it, because the nearer style to a
+button wins. Passing the style in as a parameter would have answered that, at the price of a third
+generic parameter and still one style per grid; handing the whole `Button` to the caller answers it
+and shrinks the grid to what it actually is, a layout.
+
+The cost is real and falls on the screens: the press covering the whole tile, and the single
+VoiceOver stop that comes with wrapping the cell rather than its text, are now theirs to get right,
+and nothing checks either. The grid's preview wraps its cells in buttons for that reason — it is
+the only written record of how the component is meant to be used. `TileButtonStyle` sits beside the
+other two styles, because `pressedOpacity` is private to that file.
+
+**Four facts about `LazyVGrid`, measured rather than assumed.** Through `ImageRenderer` at 361 pt —
+393 minus the screen's margins — over cells shaped like the tile, sampling each cell's painted
+vertical extent so that text punching holes in the fill cannot skew the number:
+
+| Claim | Measurement |
+|-------|-------------|
+| it breaks items into rows itself | four cells render 158 + 12 + 158 = 328 pt, with no chunking code |
+| a row equalises, if the cell will take the height | the probe's inert cells measured 158/139, and `.frame(maxHeight: .infinity)` made them 158/158. `MenuTile` ends in a greedy `Spacer`, so it fills the row by itself and needs no modifier — rendered on an iPhone 18 Pro, both cells of each row measure the same |
+| a row does not stretch into slack | in a 700 pt box the same two rows still measure 328 pt |
+| `spacing:` is the row gap only | columns default to 8 pt apart, so the design's 12 must also go in `GridItem(spacing:)` |
+
+The last is the trap: `LazyVGrid(spacing: 12)` on its own renders 12 pt vertically and 8 pt
+horizontally, which reads as correct and measures wrong. The third retires a workaround — the
+`.fixedSize(horizontal: false, vertical: true)` that a bare `HStack` needs to stop a greedy cell
+propagating its appetite upward is unnecessary here, because the grid bounds the cell to its row.
+
+Columns are two explicit `GridItem(.flexible(), spacing:)` entries rather than one
+`.adaptive(minimum:)`, which produces two columns at this width as well. The app is iPhone-only and
+portrait-only and the design draws `1fr 1fr`; a layout that reflows at other widths would claim a
+behaviour the design never specifies.
+
 ### The shape of a task
 
 Every task in the plan satisfies all of:
