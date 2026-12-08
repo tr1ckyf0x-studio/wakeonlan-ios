@@ -18,3 +18,43 @@ enum AboutMenuItem: CaseIterable, Identifiable {
 
     var id: Self { self }
 }
+
+extension AboutMenuItem {
+    var tile: MenuTile.Configuration {
+        switch self {
+        case .rate:
+            MenuTile.Configuration(
+                icon: .starFill,
+                style: .plainAccentIcon,
+                title: String(localized: .aboutScreenTileRate),
+                subtitle: nil
+            )
+
+        case .sourceCode:
+            MenuTile.Configuration(
+                icon: .tag,
+                style: .plain,
+                title: String(localized: .aboutScreenTileSourceCode),
+                // In the catalogue, but flagged `shouldTranslate: false`: it is an address, the
+                // same in every language, and the flag is what says so to whoever translates.
+                subtitle: String(localized: .aboutScreenTileSourceCodeSubtitle)
+            )
+
+        case .share:
+            MenuTile.Configuration(
+                icon: .squareAndArrowUp,
+                style: .plain,
+                title: String(localized: .aboutScreenTileShare),
+                subtitle: nil
+            )
+
+        case .donate:
+            MenuTile.Configuration(
+                icon: .dollarsign,
+                style: .accent,
+                title: String(localized: .aboutScreenTileDonate),
+                subtitle: nil
+            )
+        }
+    }
+}
