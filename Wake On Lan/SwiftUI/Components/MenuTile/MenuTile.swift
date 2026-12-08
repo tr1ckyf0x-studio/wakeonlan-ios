@@ -37,6 +37,9 @@ struct MenuTile: View {
             shape.strokeBorder(style.strokeColor, lineWidth: DesignSystem.Stroke.thin)
         }
         .shadow(style.shadow)
+        // One stop, not two: title and subtitle are separate `Text`s, and VoiceOver would otherwise
+        // make the caller swipe between "Source code" and "github.com".
+        .accessibilityElement(children: .combine)
     }
 
     private var shape: RoundedRectangle {
