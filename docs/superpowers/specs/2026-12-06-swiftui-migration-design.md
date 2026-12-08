@@ -251,6 +251,71 @@ recover a point. Three of the scale's own ratios — `titleL` 1.15, `fieldValue`
 currently claims leading it does not apply; correcting them in the design and then in the token
 file is its own task.
 
+### A menu of tiles is a component; its layout is `LazyVGrid`
+
+The 2×2 of the about screen is `TileGrid`, in `SwiftUI/Components/TileGrid/`: generic over
+`Item: Identifiable` and over the cell view, taking a column count, a gap, a `@ViewBuilder` that
+draws one item and a closure that reports the item that was tapped. The count and the gap are
+parameters rather than constants, because how many tiles stand side by side and how far apart they
+sit both belong to the screen. The screen's four actions are the cases of an `AboutMenuItem` enum in
+`Screens/About/`, and `allCases` is the array the grid draws.
+
+**The action does not live in the tile's configuration.** A stored closure makes that configuration
+incomparable — no `Equatable`, no `Hashable`, no cheap `Identifiable` — so `ForEach` needs a
+synthetic `id`; and the projection from item to configuration throws away the one thing a tap has to
+report, which item it was. The grid therefore carries items and asks each for its configuration at
+the leaf, where identity is still in hand. `MenuTile` stays a view that only draws, and the enum is
+what the screen will hand a presenter or an `@Observable` model later.
+
+**The design draws exactly two grids in all twelve cards, and the component is shaped for both.**
+This one, `1fr 1fr` with a 12 pt gap around four tiles, and the icon picker's `repeat(5, 1fr)` with
+8 pt around 13 square cells and a selection state. Three things differed, not one: the column count,
+the gap, and the cell. All three are parameters — which is why the type is `TileGrid<Item, Cell>`
+rather than `MenuTileGrid`, in a folder of its own rather than beside the tile. Nothing of the
+picker leaks in: a square cell is an `aspectRatio` on the cell itself, and the selection is the
+screen's own state, captured by the closure that builds it. So the parameter list is the whole of
+what the two grids need, not a first instalment.
+
+**Generalising at one call site, rather than waiting for the second, was a deliberate trade.** What
+the two grids share is real but small: N equal columns with one gap value written to both axes, and
+each cell as a whole-area button with one accessibility stop. Against that, a component extracted
+from two screens that both render is checked, while one extracted from a real screen and a drawn one
+is only reasoned about — the picker may still want something this signature cannot express, and
+changing it then costs a signature and two call sites. The trade was taken because the second caller
+is drawn in the design rather than imagined, and because the refactor was compiler-driven while
+there was still a single call site. An earlier version of this section claimed the picker *could
+not* use the grid at all; that was too strong, and it is the kind of wrong that forecloses a
+decision instead of recording it.
+
+**Only a `ButtonStyle` can answer the press, so the grid owns that as well.** The cell cannot:
+`isPressed` is handed to a `ButtonStyle` and to nothing else, and the grid is what builds the
+`Button`. `.buttonStyle(.plain)` draws the label untouched and leaves a tap with no feedback at all,
+which is the state the note beside `pressedOpacity` in section 05 calls reading broken. A
+`TileButtonStyle` next to the other two therefore gives both grids one answer to a finger, and the
+cell goes on drawing only. It is a separate edit from the generalisation, so that a signature change
+and a new style do not arrive in one diff.
+
+**Four facts about `LazyVGrid`, measured rather than assumed.** Through `ImageRenderer` at 361 pt —
+393 minus the screen's margins — over cells shaped like the tile, sampling each cell's painted
+vertical extent so that text punching holes in the fill cannot skew the number:
+
+| Claim | Measurement |
+|-------|-------------|
+| it breaks items into rows itself | four cells render 158 + 12 + 158 = 328 pt, with no chunking code |
+| a row equalises, if the cell will take the height | the probe's inert cells measured 158/139, and `.frame(maxHeight: .infinity)` made them 158/158. `MenuTile` ends in a greedy `Spacer`, so it fills the row by itself and needs no modifier — rendered on an iPhone 18 Pro, both cells of each row measure the same |
+| a row does not stretch into slack | in a 700 pt box the same two rows still measure 328 pt |
+| `spacing:` is the row gap only | columns default to 8 pt apart, so the design's 12 must also go in `GridItem(spacing:)` |
+
+The last is the trap: `LazyVGrid(spacing: 12)` on its own renders 12 pt vertically and 8 pt
+horizontally, which reads as correct and measures wrong. The third retires a workaround — the
+`.fixedSize(horizontal: false, vertical: true)` that a bare `HStack` needs to stop a greedy cell
+propagating its appetite upward is unnecessary here, because the grid bounds the cell to its row.
+
+Columns are two explicit `GridItem(.flexible(), spacing:)` entries rather than one
+`.adaptive(minimum:)`, which produces two columns at this width as well. The app is iPhone-only and
+portrait-only and the design draws `1fr 1fr`; a layout that reflows at other widths would claim a
+behaviour the design never specifies.
+
 ### The shape of a task
 
 Every task in the plan satisfies all of:

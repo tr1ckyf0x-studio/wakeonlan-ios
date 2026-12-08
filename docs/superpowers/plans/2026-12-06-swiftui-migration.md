@@ -76,22 +76,29 @@ The cheapest screen: static, no data layer, no async. It proves the hosting seam
   font's own 17.67). The conversion already exists as `AwakeTextStyle.Metrics.lineSpacing`, private
   to that file. Lift it out as an internal `AwakeTextSpec` and add a `textStyle(_ spec:)` overload,
   so a metrics file can declare type the design draws for one component only.
-  *Done when:* the scale's specimen preview is unchanged and both overloads exist.
-- **1.2 `AwakeMenuTile`** — `SwiftUI/Components/MenuTile/AwakeMenuTile.swift`. One menu card: icon,
-  title, subtitle, a tap action. A real component under `Components/`, not a private view, because
-  four of them make the menu. Values the design gives only for this component go in
-  `DesignSystem/Components/AwakeMenuTileMetrics`.
+  *Done when:* the scale's preview is unchanged and both overloads exist.
+- **1.2 `MenuTile`** — `SwiftUI/Components/MenuTile/MenuTile.swift`. One menu card: icon, title,
+  subtitle, in one of three fills. A real component under `Components/`, not a private view, because
+  four of them make the menu. It only draws — no tap — and it has no values file of its own.
   *Done when:* builds, lints, preview shows all four variants, no raw values.
-- **1.3 The menu grid** — the 2×2 of tiles: «Оценить приложение», «Исходный код · github.com»,
-  «Поделиться», «Поддержать разработку». Icons through SFSafeSymbols. Actions are closures passed
-  in; nothing navigates yet.
-  *Done when:* builds, preview matches the card's arrangement.
+- **1.3 `TileGrid`** — `SwiftUI/Components/TileGrid/TileGrid.swift`, the 2×2 of tiles:
+  «Оценить приложение», «Исходный код · github.com», «Поделиться», «Поддержать разработку». Icons
+  through SFSafeSymbols. `LazyVGrid` over `columnCount` `GridItem(.flexible(), spacing:)`, with
+  `AboutMenuItem` in `Screens/About/` naming the four actions and carrying their configurations. A
+  press hands the item back; nothing navigates yet. Generic over the cell as well as over the item,
+  so the icon picker of phase 2 is a second caller rather than a second grid. The press is answered
+  by a `TileButtonStyle` in `Components/Buttons/ButtonStyles.swift` beside the other two, in a second
+  edit after the grid itself.
+  *Done when:* builds, preview matches the card's arrangement, a tile dims under a finger.
+  VoiceOver is checked at 1.5, not here: a static preview render cannot show focus order, and until
+  the screen exists there is nothing to run an accessibility inspector against.
 - **1.4 The footer** — the privacy sentence and `© 2026 tr1ckyf0x studio · MIT License`, both
   localized.
   *Done when:* builds, both languages present in the catalogue.
 - **1.5 `AboutScreenView`** — composes header, grid and footer into the screen, scrollable, with the
   nav title «О программе» and the back item.
-  *Done when:* preview renders the whole screen and a screenshot matches card `3a`.
+  *Done when:* preview renders the whole screen, a screenshot matches card `3a`, and VoiceOver
+  walks header, four tiles and footer — one stop per tile, the icon not announced.
 - **1.6 Wire it into the real flow** — the About route's factory returns a `UIHostingController`
   around `AboutScreenView` behind its own flag, so the screen is reachable from the running UIKit
   app and not only from the component catalogue. The UIKit About screen is left in place.
@@ -130,6 +137,14 @@ needs. The order is fixed, the breakdown is not.
 
 Only once the last screen is replaced: delete the UIKit modules, `WOLUIComponents/SoftUI`, the
 `Legacy*` colour sets, and the hosting seam itself. The `swiftUIFlow` flag goes with them.
+
+## Deferred — trim the doc comments already written
+
+Everything under `SwiftUI/` written before 2026-12-08 is over-documented: 282 `///` lines against
+some 970 of code, with `DesignSystem.swift`, `HostStatus.swift` and `Spacing.swift` at or above
+1 : 1. `TileGrid` was cut from 39 lines to 8 and sets the measure — one line saying what the thing
+is, a second paragraph only where a trap would otherwise bite, and the reasoning moved to the design
+document. One pass, one commit, no code touched; a build and the catalogue renders verify it.
 
 ## Not in v2
 
