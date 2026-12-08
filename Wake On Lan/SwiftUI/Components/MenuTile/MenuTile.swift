@@ -161,7 +161,7 @@ extension MenuTile {
 
 // MARK: - Previews
 
-/// Preview-only specimen: the four tiles of the about screen, laid out as the design draws them.
+/// Preview only: the four tiles of the about screen, laid out as the design draws them.
 ///
 /// The tiles split whatever width the canvas offers rather than being pinned to the device's
 /// column, because the tile does not care how wide it is. Equal row heights are the grid's job,
