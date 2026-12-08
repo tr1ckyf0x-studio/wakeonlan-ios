@@ -9,6 +9,9 @@ install_bundle:
 generate_xcodeproj_file:
 	mint run xcodegen
 
+check_strings:
+	python3 Scripts/find_unused_strings.py
+
 git_clean:
 	git clean -f -d -x
 
