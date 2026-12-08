@@ -424,6 +424,18 @@ becomes `.addHostFormFieldMacAddressFailureInvalidMACAddress`. Long, but a missi
 **compile error**, and the symbols are regenerated on every build rather than whenever someone
 remembers to run a tool.
 
+**The price of that is Xcode's stale marking, and it cannot be bought back.** The generated
+`GeneratedStringSymbols_Localizable.swift` spells out every key as a literal and compiles into the
+target, so with `SWIFT_EMIT_LOC_STRINGS` on, extraction finds every key *in the generator* and none
+in the code that uses them — measured on 2026-12-08 with a probe build: 44 keys from the generated
+file, 0 each from `AboutMenuItem.swift`, `AboutScreenPresenter.swift` and `TileGrid.swift`. Every
+key is therefore `manual`, and changing that would do nothing. `Scripts/find_unused_strings.py`
+replaces the lost half: it matches each key to its generated symbol, greps the tracked sources, and
+treats `Intents.xcstrings` separately because those ids live in the intent definition rather than in
+Swift. `make check_strings` runs it, and it is the first step of `ios-checks.yml`. The alternative —
+literals in the code, extraction on, symbols off — returns stale marking and costs the compile error
+for a mistyped key, which is the more expensive of the two to lose.
+
 Both catalogs hold every language in one file — edit them in Xcode's String Catalog editor, which
 tracks per-language translation state. `InfoPlist.xcstrings` carries the permission prompts
 (`NSLocalNetworkUsageDescription`); the system reads it straight from the bundle, so nothing in code
@@ -554,6 +566,13 @@ than the protocol. No mocks are generated — hand-written fakes are enough at t
 ### General
 
 - **Comments and documentation in English.** Use `///` for public/internal API.
+- **A doc comment is one line** — what the thing is. A second paragraph is earned only by a trap: a
+  silent default (`LazyVGrid` leaves columns 8 pt apart whatever its own `spacing:` says), an order
+  the compiler does not enforce, an API that traps at runtime. Reasoning, rejected alternatives and
+  measurements go to `docs/superpowers/specs/`, which is read as prose; in a source file they bury
+  the code the reader came for. Most properties need no comment at all — the name and the type are
+  the comment — and a diagnostic the compiler already emits is never one. The rule comes from the
+  SwiftUI tree reaching 28 % comment lines, several files above 50 %.
 - Programmatic UI, SnapKit for layout, no Interface Builder.
 - File header comments are the Xcode default block (`//  <name>.swift` / `//  Wake on LAN` / author / copyright).
 - `// MARK: -` sections in a consistent order: `Properties`, `Init`, `Lifecycle`, `Private`, then protocol conformances in extensions.
