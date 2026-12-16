@@ -18,7 +18,7 @@ the one thing the file cannot — state.
   is a swimlane, so phases read down the board.
 - **Order is carried as `depends on` links.** Each phase epic depends on the one before it; `AW-7`
   depends on all five screen epics, because the scaffolding goes only when the last screen is
-  replaced; the two `AW-8` tasks depend on `AW-6`, since both are host-list features. Inside a
+  replaced; `AW-17` and `AW-18` under `AW-8` depend on `AW-6`, since both are host-list features. Inside a
   phase, only the real dependencies are linked — a task with no link is one that can be started
   now, and that is the point of linking at all.
 - **A task names its neighbours by issue ID, never by phase number.** `1.2` is a heading, not an
@@ -150,3 +150,28 @@ document. One pass, one commit, no code touched; a build and the catalogue rende
 
 Host groups, and host polling with its response times and the journal of replies. Both have designs
 and both wait for their own branch — see the design document for why.
+
+### One host for the LAN and the VPN — `AW-23`
+
+`WakeOnLanService` sends to exactly one address, so a machine woken both at home and over a VPN has
+to be entered twice. Its own IP works through the VPN but not at home, where a sleeping machine does
+not answer ARP and the packet never leaves the phone. The broadcast address works at home, but a
+router does not normally forward it out of a VPN.
+
+Send the same packet concurrently to the host's `destination` **and** to `255.255.255.255`. This is a
+Composite inside `WakeOnLanService`: `UDPService` still knows one address per call, and neither the
+form nor the data model changes. It depends on nothing in v2 and can be started at any time.
+
+- An empty `destination`, or one that is already `255.255.255.255`, sends once.
+- Both sends are awaited, and the first success does not cancel the other. A send to a sleeping
+  machine's IP can report success although ARP fails afterwards, so success is not delivery.
+- It throws only when every send failed. Without Wi-Fi the broadcast may have nowhere to go, and that
+  is not an error worth showing.
+
+*Done when:* `SharedCodeTests` covers, with a fake `UDPService`, two destinations, the single send
+without a duplicate, one failure of two not throwing, and two failures throwing. On an iPhone, a
+sleeping machine stored by its IP wakes over home Wi-Fi with no VPN and over LTE through WireGuard,
+from the app and from Shortcuts alike.
+
+The router still needs a static ARP entry for the machine's IP on the VPN path; the app cannot fix
+that. Dropping the broadcast advice from the host field's hint is a separate commit.
