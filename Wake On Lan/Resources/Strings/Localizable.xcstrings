@@ -36,6 +36,23 @@
         }
       }
     },
+    "AboutScreen.Header.Tagline" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wake on LAN for iPhone"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wake On Lan для iPhone"
+          }
+        }
+      }
+    },
     "AboutScreen.Item.Donate" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -117,6 +134,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Версия"
+          }
+        }
+      }
+    },
+    "AboutScreen.NavigationBar.Title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "О программе"
           }
         }
       }
