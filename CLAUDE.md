@@ -156,7 +156,8 @@ flow is shown at runtime is a decision made where the root view controller is bu
 
 ### Key architectural decisions
 
-- **Composition roots are Factories.** Every module has a `Factory` conforming to `RouteComposer.Factory` that constructs and wires the whole stack. Dependencies are resolved *inside* `build(with:)`, mostly from `.shared` singletons — there is no DI container.
+- **Composition roots are Factories.** Every module has a `Factory` conforming to `RouteComposer.Factory` that constructs and wires the whole stack. Dependencies are resolved *inside* `build(with:)`, mostly from `.shared` singletons. The UIKit
+  half has no container and is not being rewired — see "Dependency injection" below.
 - **Navigation is data.** A `Route` (`Frameworks/SharedRouter/Core/Route.swift`) wraps a closure. Presenters conform to `Navigates` and call `navigate(to: router?.someRoute())`. Concrete routes live in `Wake On Lan/Routes/` as `WOLRouter` extensions, one file per destination module.
 - **Modules declare what they need, not where they go.** Each module owns a `<Module>Routes` protocol; `WOLRouter` conforms to all of them (`Routes/Routes.swift`).
 - **Delegate-based module output.** A module that must report back takes its caller as `Context` (see `ChooseIconFactory.Context = ChooseIconModuleOutput`).
@@ -391,8 +392,37 @@ xcodebuild -project "Wake On LAN.xcodeproj" -scheme "Wake On LAN" \
 | firebase-ios-sdk | 13.2.0 | `FirebaseCore` + `FirebaseCrashlytics` |
 | RouteComposer | 2.22.3 | Navigation engine behind `WOLRouter` |
 | SFSafeSymbols | 7.0.0 | Compile-time-checked SF Symbols |
+| Factory | 3.7.1 | DI container for the SwiftUI half (`FactoryKit`) |
 | SnapKit | 6.0.0 | Auto Layout DSL |
 | shared-frameworks | 1.2.0 | `PersistenceCore`, `SharedProtocolsAndModels` |
+
+### Dependency injection
+
+Two mechanisms, split the same way the design system is: **Factory for the SwiftUI half, nothing new
+for the UIKit half.** The UIKit screens build their dependencies inside each VIPER `Factory` and are
+being deleted rather than rewired.
+
+Everything the SwiftUI half resolves is registered in one file,
+`Wake On Lan/SwiftUI/DI/Container+Registrations.swift`, as computed `Factory<T>` properties on
+`Container`, and consumed with `@Injected(\.key)`. A preview or a test overrides one with
+`Container.shared.key.register { … }`. The shape follows `numia-ios`, which is where this pattern
+is already in use.
+
+**`Factory` means two different types in this target.** `RouteComposer.Factory` is what every VIPER
+module's entry point conforms to; `FactoryKit.Factory` is the container's registration type. They
+only collide in a file that imports both, which today is no file at all — the registrations file
+imports `FactoryKit` alone, and the VIPER factories import `RouteComposer` alone. Keep it that way,
+or spell the module out.
+
+**Register the value, not the provider, when the provider is expensive.** `bundleInfo` is a
+`Factory<BundleInfo>` rather than a `Factory<ProvidesBundleInfo>` because
+`BundleInfoProvider.fetchBundleInfo()` reads and decodes `Info.plist` on every call and traps when
+it cannot; a view that held the provider would pay that on every render.
+
+**The weak singletons do not fit the container yet.** `CoreDataService`, `WakeOnLanService` and
+`IAPManager` are held in a `static weak var` and die when their last owner does (see "Gotchas").
+Factory's `.singleton` holds strongly, so registering them would quietly change their lifetime.
+That has to be settled when a SwiftUI screen first needs Core Data, not before.
 
 ## Code generation
 
