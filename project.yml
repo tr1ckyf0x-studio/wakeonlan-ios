@@ -27,6 +27,9 @@ packages:
   SnapKit:
     url: https://github.com/SnapKit/SnapKit.git
     exactVersion: 6.0.0
+  Factory:
+    url: https://github.com/hmlongco/Factory.git
+    exactVersion: 3.7.1
   FoxDebug:
     url: https://github.com/tr1ckyf0x-studio/FoxDebug.git
     exactVersion: 2.0.1
@@ -66,6 +69,8 @@ targets:
         products:
           - FirebaseCore
           - FirebaseCrashlytics
+      - package: Factory
+        product: FactoryKit
       - package: RouteComposer
         product: RouteComposer
       - package: SFSafeSymbols
