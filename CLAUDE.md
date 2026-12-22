@@ -75,12 +75,14 @@ where that second `DesignSystem` is the asset catalogue's own folder:
 | `DesignSystem.Radius` | corner radii, `s`…`xxl` — 8, 12, 16, 24, 32 |
 | `DesignSystem.Spacing` | gaps and padding, `xxs`…`xxxl` — 4, 8, 12, 16, 20, 24, 32, 48 |
 | `DesignSystem.IconSize` | glyph sizes, `s`…`l` — 12, 16, 20. Measured against the text beside them, so a scale of their own |
-| `DesignSystem.Size` | squares and control heights, `xs`…`l` — 8, 40, 48, 56. Sparse: these are the ones the design draws |
+| `DesignSystem.Size` | squares and control heights, `xs`…`xl` — 8, 40, 48, 56, 76. Sparse: these are the ones the design draws |
 | `DesignSystem.Stroke` | line weights — `thin` 1, `thick` 2. **Off the grid on purpose**; a weight is not a distance |
 | `DesignSystem.TextStyle` | the type scale, applied as `.textStyle(.rowTitle)` — never a bare `.font`, which drops the tracking. **Not on the grid**: type has its own steps |
 | `DesignSystem.Shadow` | the shadow colours of section 01 with their geometry, applied as `.shadow(.accent)` |
+| `DesignSystem.Gradient` | the gradient fills, colour and geometry together, as `DesignSystem.Gradient.aboutHeader`. The unit points carry the proportions of the box the design drew on: a CSS angle is angle-true, `UnitPoint` is box-relative |
 | `DesignSystem.Motion` | the pulse of section 04 |
 | `Colors.xcassets/DesignSystem/` | every colour, as `Color(.DesignSystem.accent)`, translucent fills included |
+| `Assets.xcassets/DesignSystem/` | the v2 artwork, as `Image(.DesignSystem.owl)`. The pre-v2 `Logo/Owl.imageset` is still what the UIKit screens use |
 | `DesignSystemCatalogue` | preview-only: the whole library drawn, in both themes |
 
 There is no short alias for the namespace. `DesignSystem.Spacing.m` is wide but says what it is,
@@ -110,21 +112,22 @@ produce it rather than state it**. A menu tile is 124 pt of content in the mocku
 needs a number there; in SwiftUI it is a glyph, a minimum gap and a title, with the grid row
 equalising its siblings — and 124 appears nowhere.
 
-### Six colours are derived from `Accent`, and nothing checks them
+### Seven colours are derived from `Accent`, and nothing checks them
 
-Changing the accent means recomputing all six by hand. They fall into two groups, and the second
+Changing the accent means recomputing all seven by hand. They fall into two groups, and the second
 is the expensive one:
 
 | Asset | Relation to `Accent` |
 |-------|----------------------|
 | `ShadowAccent` | the same hue at 38 %. The design writes 75 %, which assumes the spread it shrinks the shadow by; without spread that renders twice as bright — see ``Shadow/accent`` |
 | `ChipAccent` | the same hue at 18 % |
+| `GradientAccent` | the same hue at 26 % — the first stop of the about header's wash |
 | `StatusGlow` | the same hue, opaque on dark and transparent on light, because the design turns the glow off there |
 | `AccentText` | darkened to `#49601C` for the light theme |
 | `AccentEdge` | darkened to `#5E7A29` for the light theme |
 | `StatusOn` | the same `#5E7A29` on light |
 
-The first three are plain alpha derivations and can be recomputed mechanically. The last three
+The first four are plain alpha derivations and can be recomputed mechanically. The last three
 were computed for contrast by the audit in section `08` of the design, where the accent itself
 measures 1.41 : 1 against the light background and fails — so a new accent needs that audit run
 again, not a hue swap.
@@ -435,6 +438,20 @@ treats `Intents.xcstrings` separately because those ids live in the intent defin
 Swift. `make check_strings` runs it, and it is the first step of `ios-checks.yml`. The alternative —
 literals in the code, extraction on, symbols off — returns stale marking and costs the compile error
 for a mistyped key, which is the more expensive of the two to lose.
+
+**Extraction also writes.** `SWIFT_EMIT_LOC_STRINGS` does not only mark keys stale: when Xcode
+builds, a bare `Text("something")` anywhere in the target is synced into `Localizable.xcstrings` as
+a new key with no value in any language. Text that is not user-facing — a label in the design-system
+catalogue, a preview caption — therefore says `Text(verbatim:)`, which extraction ignores. On
+2026-12-22 a `Text("aboutHeader")` in `DesignSystemCatalogue.swift` put an empty `aboutHeader` key
+into the shipping catalogue, three days after the commit that introduced it, the first time the
+project was built from the IDE rather than `xcodebuild`.
+
+That key passed `make check_strings`, and the reason is worth knowing: the script derives each key's
+generated symbol and greps the tracked sources for that text, so a key whose symbol matches *any*
+Swift identifier reads as used. `aboutHeader` matched `DesignSystem.Gradient.aboutHeader`. The
+script answers "is this key's name mentioned anywhere", not "does anything localize this key", and
+it cannot be trusted against a key named after something the code already contains.
 
 Both catalogs hold every language in one file — edit them in Xcode's String Catalog editor, which
 tracks per-language translation state. `InfoPlist.xcstrings` carries the permission prompts

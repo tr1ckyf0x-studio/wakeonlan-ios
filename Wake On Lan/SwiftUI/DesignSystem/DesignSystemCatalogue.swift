@@ -6,11 +6,12 @@
 import SFSafeSymbols
 import SwiftUI
 
-/// Preview only, the whole design system: palette, type, radii, spacing, strokes and
-/// shadows, in both themes.
+/// Preview only, the whole design system: palette, type, radii, spacing, strokes, shadows and
+/// gradients, in both themes.
 ///
 /// This is the library made visible. The values themselves live in ``Grid``, ``Radius``,
-/// ``Spacing``, ``Size``, ``Stroke``, ``TextStyle``, ``Shadow`` and ``Motion``, and the colours in
+/// ``Spacing``, ``Size``, ``Stroke``, ``TextStyle``, ``Shadow``, ``Gradient`` and ``Motion``, and
+/// the colours in
 /// `Colors.xcassets/DesignSystem`; this file only draws them, so that "what does this app have?"
 /// is answered by looking rather than by reading eight files.
 ///
@@ -29,6 +30,7 @@ private struct DesignSystemCatalogue: View {
                 section("Size") { boxes }
                 section("Stroke") { strokes }
                 section("Shadow") { shadows }
+                section("Gradient") { gradients }
             }
             .padding(DesignSystem.Spacing.m)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -181,6 +183,25 @@ private struct DesignSystemCatalogue: View {
         }
     }
 
+    // MARK: - Gradient
+
+    private var gradients: some View {
+        VStack(alignment: .leading, spacing: DesignSystem.Spacing.xs) {
+            RoundedRectangle(cornerRadius: DesignSystem.Radius.xl)
+                .fill(Color(.DesignSystem.surface))
+                .overlay {
+                    RoundedRectangle(cornerRadius: DesignSystem.Radius.xl)
+                        .fill(DesignSystem.Gradient.aboutHeader)
+                }
+                .frame(height: DesignSystem.Size.xl + DesignSystem.Spacing.m * 2)
+            Text(verbatim: "aboutHeader")
+                .textStyle(.monoS)
+                .foregroundStyle(Color(.DesignSystem.textTertiary))
+        }
+    }
+
+    // MARK: - Shadow helpers
+
     private func drop(_ name: String, _ shadow: DesignSystem.Shadow) -> some View {
         VStack(spacing: DesignSystem.Spacing.xs) {
             RoundedRectangle(cornerRadius: DesignSystem.Radius.l)
@@ -242,6 +263,7 @@ extension DesignSystemCatalogue {
         Swatch(name: "chip", colour: Color(.DesignSystem.chip)),
         Swatch(name: "chipAccent", colour: Color(.DesignSystem.chipAccent)),
         Swatch(name: "chipOnAccent", colour: Color(.DesignSystem.chipOnAccent)),
+        Swatch(name: "gradientAccent", colour: Color(.DesignSystem.gradientAccent)),
         Swatch(name: "hairline", colour: Color(.DesignSystem.hairline)),
         Swatch(name: "stroke", colour: Color(.DesignSystem.stroke)),
         Swatch(name: "textPrimary", colour: Color(.DesignSystem.textPrimary)),

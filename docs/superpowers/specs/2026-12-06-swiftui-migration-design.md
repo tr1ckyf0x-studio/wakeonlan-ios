@@ -251,6 +251,30 @@ recover a point. Three of the scale's own ratios — `titleL` 1.15, `fieldValue`
 currently claims leading it does not apply; correcting them in the design and then in the token
 file is its own task.
 
+### A colour the audit cleared on a flat card can still fail under a wash
+
+Decided on 2026-12-19, when the about header's gradient was measured against the text sitting over
+it.
+
+Section `08` of the design audits each text colour against the surface behind it, and set the dark
+tertiary at `#808287` — 4.62 : 1 on `Surface`, just over the 4.5 : 1 it targets. The header then
+lays a 26 % accent wash across that same card, and under the version line the wash still carries
+8 % alpha. Measured against the real assets, resolved in the dark trait collection: **3.91 : 1,
+below AA**. The light theme keeps 5.07 : 1, because there the wash is lighter than the card it
+covers, so the failure exists in one theme only.
+
+`TextTertiary` on dark is therefore `#8A8D92` rather than the design's `#808287`: 4.51 : 1 under
+the wash, 5.33 : 1 on the flat card, 5.88 : 1 on `Background`. One asset, no layout change, and the
+three levels of text survive — tertiary still sits 1.43 : 1 below secondary, which is where it was.
+The alternatives were giving the version line `textSecondary`, which collapses the hierarchy into
+two levels, and shipping the known failure.
+
+The general point, and why this is a decision rather than a repair: **an audit that pairs a text
+colour with one background says nothing about that colour under something translucent laid over
+it.** Every later overlay — a wash, a scrim, a pressed state — reopens the question for each text
+colour beneath it, and neither the asset catalogue nor the build will mention it. The arithmetic is
+cheap; remembering to do it is the hard part.
+
 ### A menu of tiles is a component; its layout is `LazyVGrid`
 
 The 2×2 of the about screen is `TileGrid`, in `SwiftUI/Components/TileGrid/`: generic over

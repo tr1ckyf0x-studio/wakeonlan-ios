@@ -19,5 +19,7 @@ extension DesignSystem {
         static let m = Grid.x(12)
         /// 56 — a single-line list row, and the screen's main button.
         static let l = Grid.x(14)
+        /// 76 — the app icon on the about screen.
+        static let xl = Grid.x(19)
     }
 }
