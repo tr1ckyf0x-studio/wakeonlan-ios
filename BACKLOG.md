@@ -444,6 +444,27 @@ carry more capabilities than the app requests, only the reverse fails. Proved by
 a device against the existing profiles — `codesign` succeeded and the signed binary carries only
 app-groups, Siri and multicast.
 
+### Require a trailing comma on multi-line lists · wanted, and only half of it is available
+
+Swift 6 accepts a trailing comma after the last element of a multi-line list, and requiring one
+keeps diffs honest: adding an argument then touches one line instead of two, so the commit shows the
+addition rather than the punctuation that came with it.
+
+**Collections — cheap, do it.** `trailing_comma` with `mandatory_comma: true` inverts the rule's
+default. It is currently in `disabled_rules`, so neither form is enforced today. Measured on
+2026-12-22 with the rule enabled: **18 violations across 16 files**, and the rule is correctable, so
+`.bin/swiftlint --fix` closes it. Not the repository-wide churn it sounds like.
+
+**Argument lists — not expressible.** SwiftLint 0.65.1 has no rule for it: `trailing_comma` covers
+array and dictionary literals only, and the `multiline_arguments*` / `multiline_parameters*` family
+governs where arguments break, never their punctuation. A `custom_rules` regex would have to match
+`\n\s*\)` preceded by a line with no comma, across lines, and would fire on empty calls, trailing
+closures and generic argument lists alike. Either wait for an upstream rule or accept that the
+convention is unenforced in calls.
+
+> Measuring this needs the temporary config **in the repository root**: `included:` resolves against
+> the config's own directory, so a copy in a scratch folder lints zero files and reports a clean run.
+
 ## Tests
 
 `SharedCodeTests` now exists — a unit-test target over `SharedCode/` with no host app, so it needs no
