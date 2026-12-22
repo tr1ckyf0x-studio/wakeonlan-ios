@@ -12,14 +12,32 @@ UIKit, Swift, targeting iOS 17.0+. Ships on the App Store as **Awake**.
 
 ## Design source (v2)
 
-The v2 redesign is **vendored into this repository**, under `docs/design/`;
-[`docs/design/README.md`](docs/design/README.md) lists what each file holds.
+**The design is edited in Penpot, and implementation reads it there.** Self-hosted at
+<https://penpot.tr1ckyf0x.dev> (studio VPN only), file `Awake`,
+`2ba55fd1-904e-8103-8009-22af18c175c0`, on three pages:
 
-It is a copy. The design is still *edited* in Claude artifact
-`cd93b353-c66c-4ad4-97b1-80bcdf9a4e78`, and copied here so it survives that artifact — it has
-already outlived one home, the retired standalone Claude Design project `c668bd3e-…` that the
-`DesignSync` tool read. Neither that project nor that tool exists any more; nothing should reach
-for them.
+| Page | Holds |
+|------|-------|
+| `Экраны v2` | the five accepted screens of tour `3a` |
+| `Вне v2` | `3a · Новая группа`, the `3b` host-state study, and the rejected variants `4a`, `3c` (three screens), `5a` and `5b` |
+| `Дизайн-система` | eleven sections, the contrast audit among them |
+
+Behind them is a library of 39 components and 74 tokens, in `global` plus `theme/light` and
+`theme/dark`. A board id in the URL opens a single screen, so the per-screen links recorded in
+epics AW-2 — AW-6 go straight to one.
+
+**Where Penpot and the vendored markup disagree, Penpot wins.** The port deliberately followed the
+code rather than the markup — natural line height instead of the CSS `1`, `Shadow.accent`, a square
+menu tile, the corrected `text-tertiary` — which is also why it is not a copy. It predicts the app;
+the markup records what was first drawn.
+
+### The vendored markup, kept as the record
+
+`docs/design/` still holds the HTML the design was drawn in, and
+[`docs/design/README.md`](docs/design/README.md) lists what each file holds. It is **not** what a
+screen is built from any more. It stays because eleven of the twelve screens are still unwritten and
+a port cannot be checked against itself; it goes once the SwiftUI half catches up, as a task of its
+own, coordinated with whoever is working on `feature/v2`.
 
 | What | Where |
 |------|-------|
@@ -49,9 +67,12 @@ of 900 KB of mockup markup, and the design document is the only place that recor
 built *minus* — host groups, and host polling with its response times — and that the seven
 questions `Awake Conflicts.dc.html` still asks out loud are settled.
 
-**A vendored copy goes stale silently.** `docs/design/MANIFEST.sha256` is what makes it loud:
-the artifact's `list_files` reports a `sha256` per file, so compare and re-vendor what differs.
-The palette and the host-status states have each been revised once mid-implementation.
+**`MANIFEST.sha256` has nothing left to compare against.** It guarded the vendored copy against
+drifting from Claude artifact `cd93b353-c66c-4ad4-97b1-80bcdf9a4e78`, where the design used to be
+edited — and that artifact is frozen now, as is the retired standalone Claude Design project
+`c668bd3e-…` that the `DesignSync` tool read before it. Neither is edited any more, neither tool
+exists; nothing should reach for them. The manifest records the state the Penpot port was made
+from, and that is all it is now good for.
 
 ### Where the v2 design system applies
 
