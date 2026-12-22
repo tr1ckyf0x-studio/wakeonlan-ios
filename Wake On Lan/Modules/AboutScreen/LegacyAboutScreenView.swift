@@ -1,5 +1,5 @@
 //
-//  AboutScreenView.swift
+//  LegacyAboutScreenView.swift
 //  AboutScreen
 //
 //  Created by Vladislav Lisianskii on 24.04.2021.
@@ -10,11 +10,11 @@ import SharedProtocolsAndModels
 import UIKit
 import WOLSharedProtocolsAndModels
 
-protocol AboutScreenViewDelegate: AnyObject {
-    func aboutScreenViewDidPressBackButton(_ view: AboutScreenView)
+protocol LegacyAboutScreenViewDelegate: AnyObject {
+    func legacyAboutScreenViewDidPressBackButton(_ view: LegacyAboutScreenView)
 }
 
-final class AboutScreenView: UIView {
+final class LegacyAboutScreenView: UIView {
     // MARK: - Appearance
 
     private let appearance = Appearance(); struct Appearance {
@@ -35,7 +35,7 @@ final class AboutScreenView: UIView {
 
     // MARK: - Properties
 
-    weak var delegate: AboutScreenViewDelegate?
+    weak var delegate: LegacyAboutScreenViewDelegate?
 
     lazy var backBarButton: UIBarButtonItem = {
         let imageView = UIImageView(image: appearance.backBarButtonImage)
@@ -84,7 +84,7 @@ final class AboutScreenView: UIView {
 
 // MARK: - Configuration
 
-extension AboutScreenView {
+extension LegacyAboutScreenView {
     func configure(with viewModel: AboutScreenViewViewModel) {
         // Configure header view
         headerView.configure(with: viewModel.headerViewModel)
@@ -103,7 +103,7 @@ extension AboutScreenView {
 
 // MARK: - Private
 
-private extension AboutScreenView {
+private extension LegacyAboutScreenView {
     func addSubviews() {
         addSubview(baseScrollView)
         baseScrollView.addSubview(contentView)
@@ -132,6 +132,6 @@ private extension AboutScreenView {
     }
 
     @objc func backButtonPressed() {
-        delegate?.aboutScreenViewDidPressBackButton(self)
+        delegate?.legacyAboutScreenViewDidPressBackButton(self)
     }
 }
