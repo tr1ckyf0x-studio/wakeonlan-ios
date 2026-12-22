@@ -1,6 +1,41 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "AboutScreen.Footer.Copyright" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 tr1ckyf0x studio · MIT License"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "© 2026 tr1ckyf0x studio · MIT License"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "AboutScreen.Footer.Privacy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Awake collects no data and works only inside your local network. The magic packet goes straight to the broadcast address."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Awake не собирает данные и работает только внутри вашей локальной сети. Магический пакет уходит напрямую на широковещательный адрес."
+          }
+        }
+      }
+    },
     "AboutScreen.Item.Donate" : {
       "extractionState" : "manual",
       "localizations" : {
