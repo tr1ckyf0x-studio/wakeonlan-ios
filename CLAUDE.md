@@ -453,6 +453,21 @@ Swift identifier reads as used. `aboutHeader` matched `DesignSystem.Gradient.abo
 script answers "is this key's name mentioned anywhere", not "does anything localize this key", and
 it cannot be trusted against a key named after something the code already contains.
 
+**And when it writes, it rewrites everything.** The sync is not a per-build reformat — measured on
+2026-12-22, a build with nothing to sync leaves the catalogues untouched. But a build that *does*
+have something to sync writes the whole file in Xcode's own form: two-space indent, `" : "` between
+key and value, every object's keys in case-insensitive alphabetical order, non-ASCII literal, and
+no trailing newline. One added key therefore arrives as a 981-line diff, with the real change buried
+in it.
+
+The catalogues are therefore kept in Xcode's form at all times, by
+`Scripts/normalise_string_catalogues.py`, so that the next sync shows only what actually changed.
+`make normalise_strings` rewrites them; `make check_strings` and `ios-checks.yml` fail if any has
+drifted. **Never write a catalogue with `json.dump` and leave it** — that is what put the repository
+out of step to begin with. The script's rules were derived from the build that rewrote
+`Localizable.xcstrings`, and reproduce both that output and the Xcode-written `InfoPlist.xcstrings`
+byte for byte.
+
 Both catalogs hold every language in one file — edit them in Xcode's String Catalog editor, which
 tracks per-language translation state. `InfoPlist.xcstrings` carries the permission prompts
 (`NSLocalNetworkUsageDescription`); the system reads it straight from the bundle, so nothing in code
