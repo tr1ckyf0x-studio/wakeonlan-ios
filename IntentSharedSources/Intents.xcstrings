@@ -1,244 +1,244 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "AwEh3n": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Send magic packet to ${hostname}"
+  "sourceLanguage" : "en",
+  "strings" : {
+    "AwEh3n" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send magic packet to ${hostname}"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Включить ${hostname}"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включить ${hostname}"
           }
         }
       }
     },
-    "CJrGJj": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Something went wrong."
+    "CJrGJj" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Something went wrong."
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Что-то пошло не так."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Что-то пошло не так."
           }
         }
       }
     },
-    "HF9N1w": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Which one do you mean?"
+    "HF9N1w" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which one do you mean?"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Какой вы имели в виду?"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Какой вы имели в виду?"
           }
         }
       }
     },
-    "JJhvKx": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Just to confirm, you wanted ‘${hostname}’?"
+    "JJhvKx" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Just to confirm, you wanted ‘${hostname}’?"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Вы имели в виду ‘${hostname}’?"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы имели в виду ‘${hostname}’?"
           }
         }
       }
     },
-    "LtnTDU": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Which host do you want to wake?"
+    "lE5hIT" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Host name"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Какой хост вы хотите включить?"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Название хоста"
           }
         }
       }
     },
-    "VrWhZe": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "There are ${count} options matching ‘${hostname}’."
+    "lgpdSx" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wake ${hostname}"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Найдено ${count} вариантов, совпадаюших с ‘${hostname}’."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включить ${hostname}"
           }
         }
       }
     },
-    "X2cy4e": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wake host"
+    "LtnTDU" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which host do you want to wake?"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Включить хост"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Какой хост вы хотите включить?"
           }
         }
       }
     },
-    "Z02msP": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wake ${hostname}"
+    "pDzkWR" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Host name"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Включить ${hostname}"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Название хоста"
           }
         }
       }
     },
-    "ZHF5iZ": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Magic packet was sent to ${hostname}."
+    "rD7LLc" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send magic packet to the host"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Пакет был отправлен для ${hostname}."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включить хост"
           }
         }
       }
     },
-    "lE5hIT": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Host name"
+    "s6kTBq" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Host name"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Название хоста"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Название хоста"
           }
         }
       }
     },
-    "lgpdSx": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wake ${hostname}"
+    "VrWhZe" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There are ${count} options matching ‘${hostname}’."
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Включить ${hostname}"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Найдено ${count} вариантов, совпадаюших с ‘${hostname}’."
           }
         }
       }
     },
-    "pDzkWR": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Host name"
+    "X2cy4e" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wake host"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Название хоста"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включить хост"
           }
         }
       }
     },
-    "rD7LLc": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Send magic packet to the host"
+    "Z02msP" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wake ${hostname}"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Включить хост"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включить ${hostname}"
           }
         }
       }
     },
-    "s6kTBq": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Host name"
+    "ZHF5iZ" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magic packet was sent to ${hostname}."
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Название хоста"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пакет был отправлен для ${hostname}."
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

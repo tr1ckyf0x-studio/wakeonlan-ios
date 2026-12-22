@@ -24,7 +24,9 @@ jobs:
       # catalogue is reached through generated symbols, and the file that generates them spells out
       # every key, so the compiler's own stale marking would call all of them used.
       - name: Unused string keys
-        run: python3 Scripts/find_unused_strings.py
+        run: |
+          python3 Scripts/find_unused_strings.py
+          python3 Scripts/normalise_string_catalogues.py --check
 
       - name: Bootstrap
         run: |
