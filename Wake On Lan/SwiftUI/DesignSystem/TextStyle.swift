@@ -21,8 +21,7 @@ extension DesignSystem {
         case titleS
         /// 17 · 600 — navigation bar title
         case navTitle
-        /// 16 · 600 — an action's label: a navigation bar action, drawn in the accent by its caller,
-        /// and a menu tile's title.
+        /// 16 · 600 — a menu tile's title.
         case actionLabel
         /// 17 · 400 — a value inside a form field
         case fieldValue

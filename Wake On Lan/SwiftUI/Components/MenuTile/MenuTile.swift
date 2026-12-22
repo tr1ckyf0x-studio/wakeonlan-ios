@@ -11,10 +11,9 @@ import SwiftUI
 
 /// One card of a menu: a glyph above a title, with an optional subtitle, in one of three fills.
 ///
-/// The tile has no height of its own. Its glyph sits at the top and its label at the bottom, and
-/// the gap between them is what makes it tall, so a tile is as high as its title is long; the grid
-/// that places it equalises its siblings. It draws only — the tap and what it does belong to that
-/// grid as well.
+/// The tile is square: the grid gives it its width and the ratio gives it its height. Its glyph
+/// sits at the top and its label at the bottom, with a greedy gap filling what is left. It draws
+/// only — the tap and what it does belong to the grid's caller.
 struct MenuTile: View {
     private let configuration: Configuration
 
@@ -37,6 +36,7 @@ struct MenuTile: View {
             shape.strokeBorder(style.strokeColor, lineWidth: DesignSystem.Stroke.thin)
         }
         .shadow(style.shadow)
+        .aspectRatio(1, contentMode: .fit)
         // One stop, not two: title and subtitle are separate `Text`s, and VoiceOver would otherwise
         // make the caller swipe between "Source code" and "github.com".
         .accessibilityElement(children: .combine)

@@ -13,8 +13,8 @@ public final class AboutScreenViewController: UIViewController {
 
     var presenter: AboutScreenViewOutput?
 
-    private lazy var aboutScreenView: AboutScreenView = {
-        let view = AboutScreenView()
+    private lazy var legacyAboutScreenView: LegacyAboutScreenView = {
+        let view = LegacyAboutScreenView()
         view.delegate = self
         return view
     }()
@@ -22,7 +22,7 @@ public final class AboutScreenViewController: UIViewController {
     // MARK: - Lifecycle
 
     override public func loadView() {
-        view = aboutScreenView
+        view = legacyAboutScreenView
     }
 
     override public func viewDidLoad() {
@@ -32,10 +32,10 @@ public final class AboutScreenViewController: UIViewController {
     }
 }
 
-// MARK: - AboutScreenViewDelegate
+// MARK: - LegacyAboutScreenViewDelegate
 
-extension AboutScreenViewController: AboutScreenViewDelegate {
-    func aboutScreenViewDidPressBackButton(_ view: AboutScreenView) {
+extension AboutScreenViewController: LegacyAboutScreenViewDelegate {
+    func legacyAboutScreenViewDidPressBackButton(_ view: LegacyAboutScreenView) {
         presenter?.viewDidPressBackButton(self)
     }
 }
@@ -44,7 +44,7 @@ extension AboutScreenViewController: AboutScreenViewDelegate {
 
 extension AboutScreenViewController: AboutScreenViewInput {
     func configure(with viewModel: AboutScreenViewViewModel) {
-        aboutScreenView.configure(with: viewModel)
+        legacyAboutScreenView.configure(with: viewModel)
     }
 
     func displayShareApp(with appURL: String) {
@@ -64,6 +64,6 @@ extension AboutScreenViewController: AboutScreenViewInput {
 private extension AboutScreenViewController {
     func setupNavigationBar() {
         navigationItem.largeTitleDisplayMode = .never
-        navigationItem.leftBarButtonItem = aboutScreenView.backBarButton
+        navigationItem.leftBarButtonItem = legacyAboutScreenView.backBarButton
     }
 }
