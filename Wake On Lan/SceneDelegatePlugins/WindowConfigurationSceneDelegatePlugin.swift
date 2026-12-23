@@ -22,10 +22,10 @@ final class WindowConfigurationSceneDelegatePlugin: NSObject, UIWindowSceneDeleg
         rootViewControllerFactory: RootViewControllerFactory? = nil,
         configureWindow: @escaping ConfigureWindow
     ) {
-        // Not a default argument: `Self.flowFlags` is `@MainActor`, and a default argument cannot
-        // reach it. The nil case is "use the flags this build ships with".
+        // Not a default argument: `AppFlowFlags.current` is `@MainActor`, and a default argument
+        // cannot reach it. The nil case is "use the flags this build ships with".
         self.rootViewControllerFactory = rootViewControllerFactory
-            ?? RootViewControllerFactory(flowFlags: MainActor.assumeIsolated { Self.flowFlags })
+            ?? RootViewControllerFactory(flowFlags: MainActor.assumeIsolated { AppFlowFlags.current })
         self.configureWindow = configureWindow
         super.init()
     }
@@ -40,15 +40,6 @@ final class WindowConfigurationSceneDelegatePlugin: NSObject, UIWindowSceneDeleg
         configureWindow(window)
         window.rootViewController = rootViewControllerFactory.build()
         window.makeKeyAndVisible()
-    }
-
-    @MainActor
-    private static var flowFlags: any ProvidesAppFlowFlags {
-        #if DEBUG
-        DebugAppDelegatePlugin.shared.toggles
-        #else
-        DefaultAppFlowFlags()
-        #endif
     }
 
     /// A Debug build gets a window that watches for a shake and presents the debug menu over
