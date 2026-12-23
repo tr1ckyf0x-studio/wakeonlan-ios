@@ -370,10 +370,10 @@ in a table in `CLAUDE.md`. Nothing compares the two, and they have drifted three
 - Five rows were stale at once at the audit of 2026-08-22, firebase by a whole major version. That
   is recorded above as an argument about Dependabot; this is the other half of it.
 
-The drift is mechanical to catch: `Mintfile` and `project.yml` are both in the repository, and so are
-the tables. A script in the manner of `Scripts/find_unused_strings.py` can parse all four and exit
-non-zero on a mismatch, wired into `make check` and the first step of `ios-checks.yml` next to
-`make check_strings`.
+The drift is mechanical to catch: `mise.toml` (which replaced `Mintfile` on 2026-12-23) and
+`project.yml` are both in the repository, and so are the tables. A script in the manner of
+`Scripts/find_unused_strings.py` can parse all four and exit non-zero on a mismatch, wired into
+`make check` and the first step of `ios-checks.yml` next to `make check_strings`.
 
 This does not overlap with Dependabot, which cannot see the SPM pins at all (above). Dependabot
 answers "is there a newer version"; this answers "does the documentation say what the repository

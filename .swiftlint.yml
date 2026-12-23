@@ -1,12 +1,12 @@
 # SwiftLint configuration — Wake on LAN (Awake)
-# Tuned for SwiftLint 0.65.1 (pinned in Mintfile).
+# Tuned for SwiftLint 0.65.1 (pinned in mise.toml).
 # Rule directory: https://realm.github.io/SwiftLint/rule-directory.html
 #
 # Policy:
 #   * Default (on-by-default) rules stay ENABLED and are NOT listed — only exceptions go to disabled_rules.
 #   * opt_in_rules   — extra rules we deliberately turn on.
 #   * analyzer_rules — run only via `swiftlint analyze` (needs a compiler log).
-# Regenerate the full rule inventory with: `mint run swiftlint rules`.
+# Regenerate the full rule inventory with: `.bin/swiftlint rules`.
 
 # --- Paths -------------------------------------------------------------------
 included:

@@ -1,0 +1,10 @@
+# The command-line tools this project pins. `make bootstrap` installs them.
+#
+# Spell the names in full. The CI image carries the same tools under these names, and mise installs
+# `xcbeautify` and `aqua:cpisciotta/xcbeautify` into different directories.
+#
+# After a change, run `mise lock --platform macos-arm64` and commit mise.lock with it.
+[tools]
+"aqua:yonaskolb/XcodeGen" = "2.49.1"
+"aqua:realm/SwiftLint" = "0.65.1"
+"aqua:cpisciotta/xcbeautify" = "3.2.1"

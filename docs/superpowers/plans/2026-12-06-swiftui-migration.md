@@ -46,7 +46,7 @@ the one thing the file cannot — state.
 | It renders | the view's `#Preview`, through the Xcode MCP's `RenderPreview` |
 | It matches | simulator screenshot with `swiftUIFlow` on, against the `3a` card |
 
-A new file needs `.bin/xcodegen` before Xcode sees it — the project is generated.
+A new file needs `mise exec -- xcodegen` before Xcode sees it — the project is generated.
 
 New Russian text from the mockups goes into `Resources/Strings/Localizable.xcstrings` with an
 English translation beside it; a missing key is a compile error, which is the point.

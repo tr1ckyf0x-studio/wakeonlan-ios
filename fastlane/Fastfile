@@ -90,7 +90,7 @@ platform :ios do
     run_tests(
       scheme: "SharedCodeTests",
       device: "iPhone 17",
-      xcodebuild_formatter: "mint run xcbeautify"
+      xcodebuild_formatter: ".bin/xcbeautify"
     )
 
     # A green run that executed nothing is what this guards against: a stray -only-testing filter or
@@ -149,7 +149,7 @@ platform :ios do
       derived_data_path: derived_data,
       destination: "generic/platform=iOS Simulator",
       xcargs: "CODE_SIGNING_ALLOWED=NO -skipMacroValidation",
-      xcodebuild_formatter: "mint run xcbeautify"
+      xcodebuild_formatter: ".bin/xcbeautify"
     )
 
     app = Dir["#{derived_data}/Build/Products/Release-*/*.app"].first
@@ -191,7 +191,7 @@ platform :ios do
     build_app(
       scheme: "Wake On LAN",
       include_bitcode: false,
-      xcodebuild_formatter: "mint run xcbeautify",
+      xcodebuild_formatter: ".bin/xcbeautify",
       xcargs: "CURRENT_PROJECT_VERSION=#{build_number} -skipMacroValidation",
       export_options: {
         provisioningProfiles: profile_names("AppStore")

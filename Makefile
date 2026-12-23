@@ -1,13 +1,19 @@
-bootstrap: mint_bootstrap install_bundle generate_xcodeproj_file
+bootstrap: mise_bootstrap install_bundle generate_xcodeproj_file
 
-mint_bootstrap:
-	MINT_LINK_PATH=.bin mint bootstrap --link
+# .bin holds links for the callers that cannot count on PATH: the SwiftLint build phase and fastlane.
+# xcodegen has no link on purpose. Through a symlink it cannot find its SettingPresets, and it drops
+# those build settings from the project while still exiting with 0.
+mise_bootstrap:
+	mise install --locked
+	mkdir -p .bin
+	ln -sf "$$(mise which swiftlint)" .bin/swiftlint
+	ln -sf "$$(mise which xcbeautify)" .bin/xcbeautify
 
 install_bundle:
 	bundle install
 
 generate_xcodeproj_file:
-	mint run xcodegen
+	mise exec -- xcodegen
 
 check_strings:
 	python3 Scripts/find_unused_strings.py

@@ -5,7 +5,7 @@ Awake
 [![App Store](https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83&amp;releaseDate=1638748800)](https://apps.apple.com/us/app/awake-wake-on-lan/id1575138731?itsct=apps_box_badge&amp;itscg=30200)
 
 ## Required tools
-1. [Mint](https://github.com/yonaskolb/Mint)
+1. [mise](https://mise.jdx.dev) (`brew install mise`)
 2. [git-secret](https://git-secret.io) *(optionally, only if you have an access to secrets)*
 
 ## Bootstrap

@@ -223,7 +223,7 @@ flow is shown at runtime is a decision made where the root view controller is bu
 ├── Configs/                         # xcconfig files — the source of truth for build settings
 ├── fastlane/                        # Fastfile, Matchfile, Appfile, encrypted api_key.json
 ├── project.yml                      # XcodeGen spec: targets, sources, dependencies
-├── Mintfile                         # pinned CLI tools
+├── mise.toml                        # pinned CLI tools; mise.lock beside it holds their checksums
 └── .swiftlint.yml
 ```
 
@@ -296,18 +296,29 @@ ln -s /opt/homebrew/bin/git-lfs "$(xcode-select -p)/usr/bin/git-lfs"
 ### Prerequisites
 
 ```bash
-make bootstrap    # Mint tools -> .bin, bundle install, XcodeGen project
+make bootstrap    # mise tools + links in .bin, bundle install, XcodeGen project
 ```
 
-`Wake On LAN.xcodeproj` is **generated** and must never be edited by hand — change `project.yml` and re-run `mint run xcodegen` (or `.bin/xcodegen`).
+`Wake On LAN.xcodeproj` is **generated** and must never be edited by hand — change `project.yml` and re-run `mise exec -- xcodegen`.
 
-### Tools (via Mint, pinned in `Mintfile`)
+### Tools (via mise, pinned in `mise.toml`)
 
 | Tool | Version | Purpose |
 |------|---------|---------|
 | XcodeGen | 2.49.1 | Generates `.xcodeproj` from `project.yml` |
 | SwiftLint | 0.65.1 | Linting; runs as a pre-build script phase |
 | xcbeautify | 3.2.1 | `xcodebuild` output formatter used by fastlane |
+
+mise downloads the release binaries and checks them against the SHA-256 in `mise.lock`. To bump a
+tool, edit `mise.toml`, run `mise lock --platform macos-arm64`, commit both files, and run
+`make bootstrap` again: the links in `.bin` name a version. The CI image carries the usual versions,
+and one it lacks is downloaded in the job in about a second.
+
+**Never link `xcodegen` into `.bin`.** The release archive keeps `SettingPresets` beside the binary,
+and through a symlink XcodeGen does not find them. It prints `No "iOS" settings found`, exits with 0
+and writes a project without its default build settings, the `CLANG_WARN_*` block among them.
+`swiftlint` and `xcbeautify` are single files, so their links are safe. They exist so that the build
+phase and fastlane do not depend on `mise` being on `PATH`.
 
 ### Build settings (`Configs/`)
 
