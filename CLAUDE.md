@@ -279,6 +279,18 @@ is declared unconditionally and every call site is wrapped in `#if DEBUG`. The m
 from a Release build; the framework still ships. `AwakeFeatureFlags.swiftUIFlow` is `.development`
 stage, so no remote value can ever switch a user onto the unfinished rewrite.
 
+**Resolving FoxDebug needs `git-lfs` inside Xcode's own toolchain.** From 4.0.2 the package keeps its
+snapshot references in Git LFS and names the LFS server in `.lfsconfig`, because SwiftPM clones a
+package from a local mirror rather than from its origin and git-lfs derives no endpoint from a path on
+disk. Naming the server fixes the endpoint; it does not put git-lfs where Xcode looks for it. Without
+the symlink the resolve fails with "Couldn't check out revision", and the reason only appears in
+`DerivedData/<App>-*/Logs/Package/*.xcactivitylog`. **The symlink has to be redone after every Xcode
+update**, since it points into the app bundle:
+
+```bash
+ln -s /opt/homebrew/bin/git-lfs "$(xcode-select -p)/usr/bin/git-lfs"
+```
+
 ## Build system
 
 ### Prerequisites
@@ -293,7 +305,7 @@ make bootstrap    # Mint tools -> .bin, bundle install, XcodeGen project
 
 | Tool | Version | Purpose |
 |------|---------|---------|
-| XcodeGen | 2.49.0 | Generates `.xcodeproj` from `project.yml` |
+| XcodeGen | 2.49.1 | Generates `.xcodeproj` from `project.yml` |
 | SwiftLint | 0.65.1 | Linting; runs as a pre-build script phase |
 | xcbeautify | 3.2.1 | `xcodebuild` output formatter used by fastlane |
 
@@ -414,6 +426,7 @@ xcodebuild -project "Wake On LAN.xcodeproj" -scheme "Wake On LAN" \
 | RouteComposer | 2.22.3 | Navigation engine behind `WOLRouter` |
 | SFSafeSymbols | 7.0.0 | Compile-time-checked SF Symbols |
 | Factory | 3.7.1 | DI container for the SwiftUI half (`FactoryKit`) |
+| FoxDebug | 4.0.2 | Debug menu and feature flags (`FoxDebugMenu`, `FoxFeatureToggle`, `FoxFeatureToggleUI`) |
 | SnapKit | 6.0.0 | Auto Layout DSL |
 | shared-frameworks | 1.2.0 | `PersistenceCore`, `SharedProtocolsAndModels` |
 

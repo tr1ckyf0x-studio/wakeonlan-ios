@@ -7,6 +7,7 @@
 //
 
 import FactoryKit
+import SharedProtocolsAndModels
 
 /// What the SwiftUI half resolves through the container.
 ///
@@ -24,5 +25,12 @@ extension Container {
             BundleInfoProvider().fetchBundleInfo()
         }
         .singleton
+    }
+
+    /// How a screen opens a URL. See ``SystemURLOpener`` for why it is not `UIApplication` itself.
+    var urlOpener: Factory<any OpensURL> {
+        Factory(self) {
+            SystemURLOpener()
+        }
     }
 }
