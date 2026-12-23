@@ -428,7 +428,7 @@ xcodebuild -project "Wake On LAN.xcodeproj" -scheme "Wake On LAN" \
 | Factory | 3.7.1 | DI container for the SwiftUI half (`FactoryKit`) |
 | FoxDebug | 4.0.2 | Debug menu and feature flags (`FoxDebugMenu`, `FoxFeatureToggle`, `FoxFeatureToggleUI`) |
 | SnapKit | 6.0.0 | Auto Layout DSL |
-| shared-frameworks | 1.2.0 | `PersistenceCore`, `SharedProtocolsAndModels` |
+| shared-frameworks | 3.0.0 | `PersistenceCore`, `SharedProtocolsAndModels`, `SharedMacros` |
 
 ### Dependency injection
 

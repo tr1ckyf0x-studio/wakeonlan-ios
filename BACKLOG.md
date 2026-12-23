@@ -343,36 +343,20 @@ file. It is a second and independent argument for the larger question in the par
 committing the project file would buy automatic SPM updates on top of everything else. Weigh it
 there.
 
-### shared-frameworks 2.0.0 does not compile here · blocked upstream, found 2026-12-06
+### ~~shared-frameworks 2.0.0 does not compile here~~ — DONE
 
-**(verified here)** Moving the pin from 1.2.0 to 2.0.0 fails to build, and inside the package
-itself, not in this app:
+Released as 3.0.0 on 2026-12-23 and the pin moved there. The diagnosis recorded here was half wrong,
+which is worth keeping: the package was fine on its own — `swift build` under the iOS SDK was green —
+and the error only appeared through this project, because `SWIFT_APPROACHABLE_CONCURRENCY = YES` in
+`Configs/Base.xcconfig` reaches the package's targets too and compiles them with
+`-enable-upcoming-feature InferIsolatedConformances`. That flag infers a conformance's isolation from
+the *type*, so `UIApplication` being `@MainActor` made its `OpensURL` conformance isolated whatever
+the protocol said. Annotating the requirement therefore changed nothing; the fix was to drop the
+conformance on `UIApplication` and give the package a `SystemURLOpener` struct, which is not isolated
+and so neither is its conformance.
 
-```
-shared-frameworks/Sources/SharedProtocolsAndModels/OpensURL/OpensURL.swift:18:26: error:
-conformance of 'UIApplication' to protocol 'OpensURL' crosses into main actor-isolated code
-and can cause data races [#ConformanceIsolation]
-```
-
-`OpensURL.swift` is **byte-identical** between the two tags. What changed is the language mode:
-1.2.0 declares `swift-tools-version: 5.9`, 2.0.0 declares `6.3`, so its targets now default to
-Swift 6. `PersistenceCore` was given `swiftSettings: [.swiftLanguageMode(.v5)]` to escape that;
-`SharedProtocolsAndModels` was not, and under Swift 6 the pre-existing
-`extension UIApplication: OpensURL` is an error — `UIApplication.open` is main-actor isolated while
-the protocol requirement is nonisolated.
-
-It is not this project's build settings. The package target is compiled with
-`-suppress-warnings -swift-version 6` and without `InferIsolatedConformances`, so neither
-`SWIFT_TREAT_WARNINGS_AS_ERRORS` nor `SWIFT_APPROACHABLE_CONCURRENCY` from `Configs/Base.xcconfig`
-reaches it; the diagnostic is an error in its own right. Nor is it academic: `AboutScreenPresenter`
-takes `urlOpener: OpensURL = UIApplication.shared`.
-
-The fix belongs in `tr1ckyf0x-studio/shared-frameworks`, and the compiler names it: isolate the
-conformance with `@MainActor extension UIApplication: OpensURL`, or mark the protocol requirement
-`@MainActor`, which is the honest signature for opening a URL. Either suits this app, whose
-presenters are `@MainActor` already. Handing `SharedProtocolsAndModels` the same `.v5` escape hatch
-as `PersistenceCore` would also build, but gives up what the release was for. The pin stays at
-1.2.0 until that lands. `firebase-ios-sdk` 13.2.0, bumped in the same pass, was fine.
+3.0.0 also moved `PersistenceCore` off its Swift 5 escape hatch, fixed `saveRecursively()` hanging
+whenever a parent context's save threw, and added `#URL`.
 
 ### The version tables in `CLAUDE.md` are checked by nobody · ~1 hour, found 2026-12-23
 
