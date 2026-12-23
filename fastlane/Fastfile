@@ -135,6 +135,11 @@ platform :ios do
     ENV["SKIP_CRASHLYTICS_UPLOAD"] = "1"
 
     derived_data = "#{root}/build/verify"
+    # `-skipMacroValidation` because a macro plugin has to be trusted once per machine, and the
+    # runner is a single-use VM that has never trusted anything. Xcode records the trust in
+    # ~/Library/org.swift.swiftpm/security/macros.json on a developer's Mac, where the IDE shows a
+    # button for it; there is no button on CI. Without the flag the Release build stops at
+    # "Macro FoxDebugMacros from package FoxDebug must be enabled before it can be used".
     build_app(
       scheme: "Wake On LAN",
       configuration: "Release",
@@ -143,7 +148,7 @@ platform :ios do
       skip_archive: true,
       derived_data_path: derived_data,
       destination: "generic/platform=iOS Simulator",
-      xcargs: "CODE_SIGNING_ALLOWED=NO",
+      xcargs: "CODE_SIGNING_ALLOWED=NO -skipMacroValidation",
       xcodebuild_formatter: "mint run xcbeautify"
     )
 
@@ -187,7 +192,7 @@ platform :ios do
       scheme: "Wake On LAN",
       include_bitcode: false,
       xcodebuild_formatter: "mint run xcbeautify",
-      xcargs: "CURRENT_PROJECT_VERSION=#{build_number}",
+      xcargs: "CURRENT_PROJECT_VERSION=#{build_number} -skipMacroValidation",
       export_options: {
         provisioningProfiles: profile_names("AppStore")
       }

@@ -580,6 +580,16 @@ The `generate_*` lanes need the App Store Connect API key, which is stored encry
 
 **Only a tag ships to TestFlight.** Pushing to `development` just verifies that the project builds.
 
+**Both build lanes pass `-skipMacroValidation`, and they have to.** A macro plugin is trusted once
+per machine: Xcode shows a button and records the answer in
+`~/Library/org.swift.swiftpm/security/macros.json`. The runner is a single-use VM with no such file
+and no one to press anything, so without the flag the Release build stops at *"Macro FoxDebugMacros
+from package FoxDebug must be enabled before it can be used"* — which is what broke the first CI run
+after `SharedMacros` arrived. Two packages here ship macros: FoxDebug and shared-frameworks.
+
+The failure appears only in the lanes that build the app. `fastlane ios test` keeps working without
+the flag, because `SharedCodeTests` depends on none of the packages that carry a macro.
+
 Both run on a self-hosted runner labelled `macos-vm` and `xcode-27.2`: a **single-use virtual machine**,
 created for each job and destroyed after it (see `github-runner-macos`). The second label names the
 Xcode in the image, so when the image moves the jobs queue until the label is changed in both workflows.
