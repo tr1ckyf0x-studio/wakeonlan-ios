@@ -32,7 +32,7 @@ packages:
     exactVersion: 3.7.1
   FoxDebug:
     url: https://github.com/tr1ckyf0x-studio/FoxDebug.git
-    exactVersion: 2.0.1
+    exactVersion: 4.0.2
   shared-frameworks:
     url: https://github.com/tr1ckyf0x-studio/shared-frameworks.git
     exactVersion: 1.2.0
