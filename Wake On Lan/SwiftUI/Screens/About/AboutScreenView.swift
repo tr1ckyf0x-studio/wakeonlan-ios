@@ -14,7 +14,7 @@ struct AboutScreenView: View {
 
     /// What the donate tile means. The screen does not know the app's navigation — the factory that
     /// builds it does — so it reports the intent and the factory supplies `openDonate()`.
-    var onDonate: () -> Void = {}
+    var onDonate: @MainActor () -> Void = {}
 
     @Injected(\.bundleInfo)
     private var bundleInfo
