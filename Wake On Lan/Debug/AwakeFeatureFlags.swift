@@ -25,5 +25,12 @@ enum AwakeFeatureFlags {
         stage: .development
     )
     static var swiftUIFlow: FeatureFlag
+
+    @FeatureToggle(
+        displayName: "SwiftUI \"About\" screen",
+        group: .flow,
+        stage: .development
+    )
+    static var swiftUIAboutScreen: FeatureFlag
 }
 #endif

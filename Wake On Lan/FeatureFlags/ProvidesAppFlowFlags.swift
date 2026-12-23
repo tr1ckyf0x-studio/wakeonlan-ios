@@ -14,6 +14,9 @@ import Foundation
 protocol ProvidesAppFlowFlags: Sendable {
     /// Whether the SwiftUI rewrite is shown instead of the UIKit screens.
     var isSwiftUIFlowEnabled: Bool { get }
+
+    /// Whether the About screen is the SwiftUI one.
+    var isSwiftUIAboutScreenEnabled: Bool { get }
 }
 
 /// The answer when nothing can change it: the UIKit flow, which is what ships.
@@ -23,4 +26,5 @@ protocol ProvidesAppFlowFlags: Sendable {
 @MainActor
 struct DefaultAppFlowFlags: ProvidesAppFlowFlags {
     var isSwiftUIFlowEnabled: Bool { false }
+    var isSwiftUIAboutScreenEnabled: Bool { false }
 }

@@ -38,5 +38,9 @@ final class DebugFeatureToggles: ProvidesAppFlowFlags {
     var isSwiftUIFlowEnabled: Bool {
         provider.isEnabled(AwakeFeatureFlags.swiftUIFlow)
     }
+
+    var isSwiftUIAboutScreenEnabled: Bool {
+        provider.isEnabled(AwakeFeatureFlags.swiftUIAboutScreen)
+    }
 }
 #endif
