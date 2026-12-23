@@ -7,12 +7,20 @@
 //
 
 import FactoryKit
+import SharedProtocolsAndModels
 import SwiftUI
 
 struct AboutScreenView: View {
 
+    /// What the donate tile means. The screen does not know the app's navigation — the factory that
+    /// builds it does — so it reports the intent and the factory supplies `openDonate()`.
+    var onDonate: () -> Void = {}
+
     @Injected(\.bundleInfo)
     private var bundleInfo
+
+    @Injected(\.urlOpener)
+    private var urlOpener
 
     var body: some View {
         ScrollView {
@@ -53,13 +61,37 @@ struct AboutScreenView: View {
             columnCount: 2,
             spacing: DesignSystem.Spacing.s
         ) { item in
-            Button {
-                // AW-16 hangs the actions here.
-            } label: {
-                MenuTile(configuration: item.tile)
-            }
-            .buttonStyle(.tile)
+            tile(for: item)
         }
+        // Once, rather than per case: the style descends to every button in the grid, and
+        // `ShareLink` takes it too.
+        .buttonStyle(.tile)
+    }
+
+    /// One tile, in whatever its action needs. Sharing is a `ShareLink` and not a `Button` because
+    /// in SwiftUI it is a view that presents the share sheet itself, with no action to hand over.
+    @ViewBuilder
+    private func tile(for item: AboutMenuItem) -> some View {
+        switch item {
+        case .rate:
+            Button { urlOpener.open(url: AboutLinks.writeReview) } label: { menuTile(for: item) }
+
+        case .sourceCode:
+            Button { urlOpener.open(url: AboutLinks.sourceCode) } label: { menuTile(for: item) }
+
+        case .share:
+            ShareLink(item: AboutLinks.appStore) { menuTile(for: item) }
+
+        case .donate:
+            Button { onDonate() } label: { menuTile(for: item) }
+        }
+    }
+
+    /// A function rather than a `let` in ``tile(for:)``: a view stored in a local variable makes the
+    /// preview's design-time instrumentation ambiguous, and the preview then fails to build while
+    /// the app compiles.
+    private func menuTile(for item: AboutMenuItem) -> MenuTile {
+        MenuTile(configuration: item.tile)
     }
 
     private var footer: some View {
