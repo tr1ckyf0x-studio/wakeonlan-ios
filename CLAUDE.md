@@ -305,7 +305,7 @@ make bootstrap    # Mint tools -> .bin, bundle install, XcodeGen project
 
 | Tool | Version | Purpose |
 |------|---------|---------|
-| XcodeGen | 2.49.0 | Generates `.xcodeproj` from `project.yml` |
+| XcodeGen | 2.49.1 | Generates `.xcodeproj` from `project.yml` |
 | SwiftLint | 0.65.1 | Linting; runs as a pre-build script phase |
 | xcbeautify | 3.2.1 | `xcodebuild` output formatter used by fastlane |
 
