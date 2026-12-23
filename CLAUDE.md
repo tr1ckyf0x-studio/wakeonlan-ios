@@ -422,7 +422,7 @@ xcodebuild -project "Wake On LAN.xcodeproj" -scheme "Wake On LAN" \
 | Package | Version | Purpose |
 |---------|---------|---------|
 | CocoaLumberjack | 3.10.0 | Logging (`DDLogInfo` / `DDLogError` / `DDLogWarn`) |
-| firebase-ios-sdk | 13.2.0 | `FirebaseCore` + `FirebaseCrashlytics` |
+| firebase-ios-sdk | 13.3.0 | `FirebaseCore` + `FirebaseCrashlytics` |
 | RouteComposer | 2.22.3 | Navigation engine behind `WOLRouter` |
 | SFSafeSymbols | 7.0.0 | Compile-time-checked SF Symbols |
 | Factory | 3.7.1 | DI container for the SwiftUI half (`FactoryKit`) |
