@@ -95,7 +95,7 @@ where that second `DesignSystem` is the asset catalogue's own folder:
 | `DesignSystem.Grid` | the 4 pt step every geometric value is a multiple of, written as `Grid.x(4)` |
 | `DesignSystem.Radius` | corner radii, `s`…`xxl` — 8, 12, 16, 24, 32 |
 | `DesignSystem.Spacing` | gaps and padding, `xxs`…`xxxl` — 4, 8, 12, 16, 20, 24, 32, 48 |
-| `DesignSystem.IconSize` | glyph sizes, `s`…`l` — 12, 16, 20. Measured against the text beside them, so a scale of their own |
+| `DesignSystem.IconSize` | glyph sizes, `s`…`xl` — 12, 16, 20, 24. Measured against the text beside them, so a scale of their own |
 | `DesignSystem.Size` | squares and control heights, `xs`…`xl` — 8, 40, 48, 56, 76. Sparse: these are the ones the design draws |
 | `DesignSystem.Stroke` | line weights — `thin` 1, `thick` 2. **Off the grid on purpose**; a weight is not a distance |
 | `DesignSystem.TextStyle` | the type scale, applied as `.textStyle(.rowTitle)` — never a bare `.font`, which drops the tracking. **Not on the grid**: type has its own steps |

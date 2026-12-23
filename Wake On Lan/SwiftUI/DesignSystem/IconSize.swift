@@ -18,5 +18,7 @@ extension DesignSystem {
         static let m = Grid.x(4)
         /// 20 — a device icon in a list row, a menu tile's glyph.
         static let l = Grid.x(5)
+        /// 24 — a glyph alone in its cell, as in the icon picker.
+        static let xl = Grid.x(6)
     }
 }
