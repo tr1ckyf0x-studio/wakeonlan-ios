@@ -21,8 +21,12 @@ extension DesignSystem {
         case titleS
         /// 17 · 600 — navigation bar title
         case navTitle
+        /// 15 · 600 · +0.2 · caps — a sheet's title
+        case sheetTitle
         /// 16 · 600 — a menu tile's title.
         case actionLabel
+        /// 16 · 400 — the quieter action beside an ``actionLabel``, such as "Cancel"
+        case actionLabelRegular
         /// 17 · 400 — a value inside a form field
         case fieldValue
         /// 17 · 400 · +0.5 · monospaced — an address inside a form field
@@ -129,8 +133,14 @@ extension DesignSystem.TextStyle.Metrics {
         case .navTitle:
             self.init(size: 17, weight: .semibold)
 
+        case .sheetTitle:
+            self.init(size: 15, weight: .semibold, tracking: 0.2, isUppercased: true)
+
         case .actionLabel:
             self.init(size: 16, weight: .semibold)
+
+        case .actionLabelRegular:
+            self.init(size: 16)
 
         case .fieldValue:
             self.init(size: 17)
