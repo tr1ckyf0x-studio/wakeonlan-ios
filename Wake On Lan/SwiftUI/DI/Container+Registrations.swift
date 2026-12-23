@@ -27,7 +27,7 @@ extension Container {
         .singleton
     }
 
-    /// How a screen opens a URL. See ``SystemURLOpener`` for why it is not `UIApplication` itself.
+    /// How a screen opens a URL.
     var urlOpener: Factory<any OpensURL> {
         Factory(self) {
             SystemURLOpener()

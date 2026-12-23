@@ -35,7 +35,7 @@ final class AboutScreenPresenter: Navigates {
 
     init(
         reviewRequester: RequestsReview.Type = SKStoreReviewController.self,
-        urlOpener: OpensURL = UIApplication.shared
+        urlOpener: OpensURL = SystemURLOpener()
     ) {
         self.reviewRequester = reviewRequester
         self.urlOpener = urlOpener
