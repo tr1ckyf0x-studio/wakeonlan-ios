@@ -45,6 +45,11 @@ struct AboutScreenView: View {
         .background(Color(.DesignSystem.background))
         .navigationTitle(String(localized: .aboutScreenNavigationBarTitle))
         .navigationBarTitleDisplayMode(.inline)
+        // `NavigationBarAppearanceAppDelegatePlugin` paints every `UINavigationBar` in
+        // `legacyPrimary`, and this screen is pushed into that stack — so it has to say which fill
+        // it wants, or it gets the neumorphic grey of the half it is replacing.
+        .toolbarBackground(Color(.DesignSystem.background), for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
     }
 
     private var header: some View {
@@ -124,8 +129,6 @@ private func registerPreviewBundle() {
 private func previewFlow(@ViewBuilder content: () -> some View) -> some View {
     NavigationStack {
         content()
-            .toolbarBackground(Color(.DesignSystem.background), for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
     }
     .tint(Color(.DesignSystem.accentText))
 }
