@@ -7,6 +7,7 @@
 //
 
 import CoreDataService
+import RouteComposer
 
 @MainActor
 extension WOLRouter {
@@ -22,15 +23,32 @@ extension WOLRouter {
         }
     }
 
-    /// Navigates to `About` screen.
+    /// Navigates to `About` screen — the SwiftUI one behind `swiftUIAboutScreen`, the UIKit one
+    /// otherwise.
     public func openAbout() -> Route {
         Route { completion in
-            try? defaultRouter.navigate(
-                to: defaultStepRoutePushAction(factory: AboutScreenFactory(router: self)),
-                with: nil,
-                animated: true,
-                completion: completion
-            )
+            if AppFlowFlags.current.isSwiftUIAboutScreenEnabled {
+                pushAbout(SwiftUIAboutScreenFactory(router: self), completion: completion)
+            } else {
+                pushAbout(AboutScreenFactory(router: self), completion: completion)
+            }
         }
+    }
+
+    /// Pushes whichever about screen was chosen.
+    ///
+    /// A function rather than one expression with a conditional factory: `defaultStepRoutePushAction`
+    /// is generic over the factory, so the two branches produce different step types that no single
+    /// expression can hold.
+    private func pushAbout<F: Factory>(
+        _ factory: F,
+        completion: @escaping (RoutingResult) -> Void
+    ) where F.Context == Void? {
+        try? defaultRouter.navigate(
+            to: defaultStepRoutePushAction(factory: factory),
+            with: nil,
+            animated: true,
+            completion: completion
+        )
     }
 }
