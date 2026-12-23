@@ -366,6 +366,27 @@ presenters are `@MainActor` already. Handing `SharedProtocolsAndModels` the same
 as `PersistenceCore` would also build, but gives up what the release was for. The pin stays at
 1.2.0 until that lands. `firebase-ios-sdk` 13.2.0, bumped in the same pass, was fine.
 
+### The version tables in `CLAUDE.md` are checked by nobody · ~1 hour, found 2026-12-23
+
+**(verified here)** Every version this project pins lives twice: once in the file that sets it, once
+in a table in `CLAUDE.md`. Nothing compares the two, and they have drifted three times now.
+
+- `Mintfile` pinned XcodeGen 2.49.1 while the tool table said 2.49.0 (corrected on 2026-12-23).
+- FoxDebug was absent from the dependency table altogether, from the commit that introduced the
+  debug menu until its pin was raised to 4.0.2 on 2026-12-23 — so the one package whose version
+  mattered for the feature-flag work was the one the documentation never mentioned.
+- Five rows were stale at once at the audit of 2026-08-22, firebase by a whole major version. That
+  is recorded above as an argument about Dependabot; this is the other half of it.
+
+The drift is mechanical to catch: `Mintfile` and `project.yml` are both in the repository, and so are
+the tables. A script in the manner of `Scripts/find_unused_strings.py` can parse all four and exit
+non-zero on a mismatch, wired into `make check` and the first step of `ios-checks.yml` next to
+`make check_strings`.
+
+This does not overlap with Dependabot, which cannot see the SPM pins at all (above). Dependabot
+answers "is there a newer version"; this answers "does the documentation say what the repository
+actually pins". The second question is the one that has been wrong every time.
+
 ### ~~CI builds Debug only, and asserts nothing about the bundle~~ — DONE
 
 `build_only` was replaced by `verify_release`: a **Release** build without signing, followed by
