@@ -213,6 +213,14 @@ MAC of its own.
   the 5 s UDP timeout and then claims the user is not connected to a network. Nothing links to
   `openSettingsURLString`.
 
+### The SwiftUI design system against large text and wide screens · in YouTrack
+
+Two findings from 2026-12-23 live as tickets rather than here, because they are work to schedule
+rather than audit record: [AW-30](https://youtrack.tr1ckyf0x.dev/issue/AW-30) — every font is a
+fixed size, so the system text setting changes nothing — and
+[AW-29](https://youtrack.tr1ckyf0x.dev/issue/AW-29) — two flexible columns split whatever width they
+are given, so a tile is 569 pt square on an unfolded iPhone Duo. Both were deferred by the owner.
+
 ## Build, tooling and CI
 
 ### How the release build number actually gets set · note, not a defect
