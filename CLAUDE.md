@@ -10,6 +10,163 @@ UIKit, Swift, targeting iOS 17.0+. Ships on the App Store as **Awake**.
 - App Group (shared Core Data store): `group.com.tr1ckyf0x.wake-on-lan.shared`
 - `TARGETED_DEVICE_FAMILY = 1` — iPhone only, portrait only
 
+## Design source (v2)
+
+**The design is edited in Penpot, and implementation reads it there.** Self-hosted at
+<https://penpot.tr1ckyf0x.dev> (studio VPN only), file `Awake`,
+`2ba55fd1-904e-8103-8009-22af18c175c0`, on three pages:
+
+| Page | Holds |
+|------|-------|
+| `Экраны v2` | the five accepted screens of tour `3a` |
+| `Вне v2` | `3a · Новая группа`, the `3b` host-state study, and the rejected variants `4a`, `3c` (three screens), `5a` and `5b` |
+| `Дизайн-система` | eleven sections, the contrast audit among them |
+
+Behind them is a library of 39 components and 74 tokens, in `global` plus `theme/light` and
+`theme/dark`. A board id in the URL opens a single screen, so the per-screen links recorded in
+epics AW-2 — AW-6 go straight to one.
+
+**Where Penpot and the vendored markup disagree, Penpot wins.** The port deliberately followed the
+code rather than the markup — natural line height instead of the CSS `1`, `Shadow.accent`, a square
+menu tile, the corrected `text-tertiary` — which is also why it is not a copy. It predicts the app;
+the markup records what was first drawn.
+
+### The vendored markup, kept as the record
+
+`docs/design/` still holds the HTML the design was drawn in, and
+[`docs/design/README.md`](docs/design/README.md) lists what each file holds. It is **not** what a
+screen is built from any more. It stays because eleven of the twelve screens are still unwritten and
+a port cannot be checked against itself; it goes once the SwiftUI half catches up, as a task of its
+own, coordinated with whoever is working on `feature/v2`.
+
+| What | Where |
+|------|-------|
+| The accepted assembly — tour `3a` is the chosen variant | `docs/design/Awake Green Combo.dc.html` |
+| The design system, eight sections | `docs/design/Awake Design System.dc.html` |
+| The components, lifted out of the assembly | `docs/design/Awake Components.dc.html` |
+| Device and UI icons, plus the owl | `docs/design/icons/*.svg` |
+| Frozen tours 1 and 2, and the seven conflicts | `docs/design/Awake iOS 26 Redesign.dc.html`, `docs/design/Awake Conflicts.dc.html` |
+
+Screens are named by the tour-and-card label the markup carries, so grep for it:
+`grep -o 'data-screen-label="[^"]*"'` lists all twelve, `3a · О приложении` among them. Cards
+`4a` (the list mid-load) and `4b` (the status alphabet) assume a host poll the app does not
+perform, so where they disagree with `3a`, `3a` wins.
+
+Reading one of these files takes two tricks. Each opens with an inline
+`<svg width="0" height="0">` sprite of `<symbol id="ic-…">` definitions, all on one line and a
+quarter of the file — strip it with `grep -v 'svg width="0"'` or the markup is buried under path
+data. And a section's number is a `<span>` on the line *above* its `<h2>`, so find a section by
+its `<!-- ═══ ТИТУЛ ═══ -->` banner instead; section `08` «Контраст», the audit, is the one with
+no banner.
+
+**Read the write-ups before the source.** Every decision taken from the design is in
+`docs/superpowers/specs/2026-12-06-swiftui-migration-design.md`, the order of work is in the plan
+beside it, and the colours are already in
+`Wake On Lan/Resources/Assets/Colors.xcassets/DesignSystem/`. All three together are a fraction
+of 900 KB of mockup markup, and the design document is the only place that records what `3a` is
+built *minus* — host groups, and host polling with its response times — and that the seven
+questions `Awake Conflicts.dc.html` still asks out loud are settled.
+
+**`MANIFEST.sha256` has nothing left to compare against.** It guarded the vendored copy against
+drifting from Claude artifact `cd93b353-c66c-4ad4-97b1-80bcdf9a4e78`, where the design used to be
+edited — and that artifact is frozen now, as is the retired standalone Claude Design project
+`c668bd3e-…` that the `DesignSync` tool read before it. Neither is edited any more, neither tool
+exists; nothing should reach for them. The manifest records the state the Penpot port was made
+from, and that is all it is now good for.
+
+### Where the v2 design system applies
+
+**Only to new SwiftUI components, under `Wake On Lan/SwiftUI/`.** The existing UIKit screens keep the
+neumorphic palette (`LegacyPrimary`, `LegacySecondary`, `LegacySecondaryVariant`, `Shadow/*`) and are
+not restyled: they are being replaced, not updated. Never repaint a UIKit view with a
+`DesignSystem/*` colour, and never give a new SwiftUI component a `Legacy*` one — the two palettes
+mark which half of the migration a view belongs to, and mixing them destroys that signal.
+
+### One library, on a 4 pt grid
+
+A new SwiftUI component writes no raw numbers and no colour literals. Everything comes from one
+library in `Wake On Lan/SwiftUI/DesignSystem/`, and **a component never has a values file of its
+own**. Every scale is nested in the `DesignSystem` namespace and written out in full at the call
+site — `DesignSystem.Spacing.m` — which is how colour already reads, `Color(.DesignSystem.accent)`,
+where that second `DesignSystem` is the asset catalogue's own folder:
+
+| Type | Holds |
+|------|-------|
+| `DesignSystem.Grid` | the 4 pt step every geometric value is a multiple of, written as `Grid.x(4)` |
+| `DesignSystem.Radius` | corner radii, `s`…`xxl` — 8, 12, 16, 24, 32 |
+| `DesignSystem.Spacing` | gaps and padding, `xxs`…`xxxl` — 4, 8, 12, 16, 20, 24, 32, 48 |
+| `DesignSystem.IconSize` | glyph sizes, `s`…`l` — 12, 16, 20. Measured against the text beside them, so a scale of their own |
+| `DesignSystem.Size` | squares and control heights, `xs`…`xl` — 8, 40, 48, 56, 76. Sparse: these are the ones the design draws |
+| `DesignSystem.Stroke` | line weights — `thin` 1, `thick` 2. **Off the grid on purpose**; a weight is not a distance |
+| `DesignSystem.TextStyle` | the type scale, applied as `.textStyle(.rowTitle)` — never a bare `.font`, which drops the tracking. **Not on the grid**: type has its own steps |
+| `DesignSystem.Shadow` | the shadow colours of section 01 with their geometry, applied as `.shadow(.accent)` |
+| `DesignSystem.Gradient` | the gradient fills, colour and geometry together, as `DesignSystem.Gradient.aboutHeader`. The unit points carry the proportions of the box the design drew on: a CSS angle is angle-true, `UnitPoint` is box-relative |
+| `DesignSystem.Motion` | the pulse of section 04 |
+| `Colors.xcassets/DesignSystem/` | every colour, as `Color(.DesignSystem.accent)`, translucent fills included |
+| `Assets.xcassets/DesignSystem/` | the v2 artwork, as `Image(.DesignSystem.owl)`. The pre-v2 `Logo/Owl.imageset` is still what the UIKit screens use |
+| `DesignSystemCatalogue` | preview-only: the whole library drawn, in both themes |
+
+There is no short alias for the namespace. `DesignSystem.Spacing.m` is wide but says what it is,
+and one `typealias` would be a second name every reader has to learn to save eleven characters.
+Adding one later is a single line if the width ever grates.
+
+Four rules follow from there, and the first two each replace a doctrine that used to say the
+opposite:
+
+1. **Scales are named by step, never by what uses them.** `Radius.m`, not `Radius.tile`;
+   `IconSize.l`, not `Size.menuTileGlyph`. A library that names a component is that component's
+   metrics file wearing a different hat — which is what the first attempt at this produced. The
+   cost is real: a step does not say where it belongs. A semantic alias over a step earns its place
+   only once a role has repeated across two or three screens; none has yet.
+2. **A token's name is a label, not a licence.** If the design draws 24 for something, use
+   `Radius.xl`, whatever that element is called. Matching by value is reuse. The rule that a radius
+   assigned to one role may not be used for another is what forced a metrics file per component,
+   and it is gone.
+3. **A value the design draws, but the library lacks, is added to the library** as a step, once. It
+   is never written in the view, and never in a file belonging to one component.
+4. **A value the design does not draw is not a token.** A pressed state the design never specifies
+   is an implementation choice: a `private let` beside the view that invented it, where it reads as
+   ours rather than theirs.
+
+A dimension that fits no step and belongs to one component is a sign that the **layout should
+produce it rather than state it**. A menu tile is 124 pt of content in the mockups because CSS
+needs a number there; in SwiftUI it is a glyph, a minimum gap and a title, with the grid row
+equalising its siblings — and 124 appears nowhere.
+
+### Seven colours are derived from `Accent`, and nothing checks them
+
+Changing the accent means recomputing all seven by hand. They fall into two groups, and the second
+is the expensive one:
+
+| Asset | Relation to `Accent` |
+|-------|----------------------|
+| `ShadowAccent` | the same hue at 38 %. The design writes 75 %, which assumes the spread it shrinks the shadow by; without spread that renders twice as bright — see ``Shadow/accent`` |
+| `ChipAccent` | the same hue at 18 % |
+| `GradientAccent` | the same hue at 26 % — the first stop of the about header's wash |
+| `StatusGlow` | the same hue, opaque on dark and transparent on light, because the design turns the glow off there |
+| `AccentText` | darkened to `#49601C` for the light theme |
+| `AccentEdge` | darkened to `#5E7A29` for the light theme |
+| `StatusOn` | the same `#5E7A29` on light |
+
+The first four are plain alpha derivations and can be recomputed mechanically. The last three
+were computed for contrast by the audit in section `08` of the design, where the accent itself
+measures 1.41 : 1 against the light background and fails — so a new accent needs that audit run
+again, not a hue swap.
+
+Nothing catches a stale derivative: the asset catalogue has no notion of one colour depending on
+another, the build stays green, and the mistake is visible only on screen, in one theme.
+
+The design was drawn in CSS by eye and does not obey the grid on its own — 219 of its 297 radii
+missed it. `Scripts/snap_design_to_grid.py` is the pass that fixed that, and it is re-runnable if
+the design is exported again.
+
+Only two things stay as literals: a structural `spacing: 0`, and the chrome of a preview catalogue,
+which is not product UI.
+
+The SwiftUI screens are built separately from the UIKit ones rather than in place, so both flows
+exist side by side until the SwiftUI half is complete; the UIKit screens are deleted only then. Which
+flow is shown at runtime is a decision made where the root view controller is built.
+
 ## Architecture
 
 **VIPER** modules + **RouteComposer** for navigation, with a plugin-based app lifecycle.
@@ -20,7 +177,8 @@ UIKit, Swift, targeting iOS 17.0+. Ships on the App Store as **Awake**.
 
 ### Key architectural decisions
 
-- **Composition roots are Factories.** Every module has a `Factory` conforming to `RouteComposer.Factory` that constructs and wires the whole stack. Dependencies are resolved *inside* `build(with:)`, mostly from `.shared` singletons — there is no DI container.
+- **Composition roots are Factories.** Every module has a `Factory` conforming to `RouteComposer.Factory` that constructs and wires the whole stack. Dependencies are resolved *inside* `build(with:)`, mostly from `.shared` singletons. The UIKit
+  half has no container and is not being rewired — see "Dependency injection" below.
 - **Navigation is data.** A `Route` (`Frameworks/SharedRouter/Core/Route.swift`) wraps a closure. Presenters conform to `Navigates` and call `navigate(to: router?.someRoute())`. Concrete routes live in `Wake On Lan/Routes/` as `WOLRouter` extensions, one file per destination module.
 - **Modules declare what they need, not where they go.** Each module owns a `<Module>Routes` protocol; `WOLRouter` conforms to all of them (`Routes/Routes.swift`).
 - **Delegate-based module output.** A module that must report back takes its caller as `Context` (see `ChooseIconFactory.Context = ChooseIconModuleOutput`).
@@ -88,6 +246,51 @@ transaction observer would only be registered while the Donate screen is on scre
 
 Adding a forwarded callback requires editing the host: it forwards only the methods it explicitly implements.
 
+## Debug menu and the SwiftUI flow
+
+The app is mid-rewrite: the UIKit screens and the SwiftUI ones both exist, and which set runs is a
+feature flag. `RootViewControllerFactory.build()` asks `ProvidesAppFlowFlags` and returns either the
+UIKit `WOLNavigationController` stack or a `UIHostingController` around `SwiftUIFlowRootView`. The
+hosting controller is the seam; it goes away with the last UIKit screen.
+
+| Piece | Where |
+|-------|-------|
+| The question the app asks | `Wake On Lan/FeatureFlags/ProvidesAppFlowFlags.swift` — no FoxDebug dependency, so Release answers it with `DefaultAppFlowFlags` (always UIKit) |
+| The flags themselves | `Wake On Lan/Debug/AwakeFeatureFlags.swift` — `@FeatureFlagContainer` / `@FeatureToggle` from FoxFeatureToggle |
+| The toggle stack | `Wake On Lan/Debug/DebugFeatureToggles.swift`, owned for the process by `DebugAppDelegatePlugin` |
+| The gesture | `Wake On Lan/Debug/ShakeDetectingWindow.swift`, installed by `WindowConfigurationSceneDelegatePlugin` |
+
+**Shake the device to open the menu** — ⌃⌘Z in the simulator. The gesture is caught at the window,
+not in a view controller, precisely because the root is swapped between two flows: anything attached
+to a screen would need attaching twice.
+
+Overrides are stored in `UserDefaults` under `FoxFeatureToggle.override.<flagKey>`, so a flag
+survives a relaunch. To flip one without the menu:
+
+```bash
+xcrun simctl spawn booted defaults write com.tr1ckyf0x.wake-on-lan FoxFeatureToggle.override.swiftUIFlow -string forceEnabled
+```
+
+Editing the container's plist by hand does **not** work — `cfprefsd` caches it and writes its own
+copy back over yours.
+
+**FoxDebug links into Release too.** XcodeGen has no per-configuration dependencies, so the package
+is declared unconditionally and every call site is wrapped in `#if DEBUG`. The menu is unreachable
+from a Release build; the framework still ships. `AwakeFeatureFlags.swiftUIFlow` is `.development`
+stage, so no remote value can ever switch a user onto the unfinished rewrite.
+
+**Resolving FoxDebug needs `git-lfs` inside Xcode's own toolchain.** From 4.0.2 the package keeps its
+snapshot references in Git LFS and names the LFS server in `.lfsconfig`, because SwiftPM clones a
+package from a local mirror rather than from its origin and git-lfs derives no endpoint from a path on
+disk. Naming the server fixes the endpoint; it does not put git-lfs where Xcode looks for it. Without
+the symlink the resolve fails with "Couldn't check out revision", and the reason only appears in
+`DerivedData/<App>-*/Logs/Package/*.xcactivitylog`. **The symlink has to be redone after every Xcode
+update**, since it points into the app bundle:
+
+```bash
+ln -s /opt/homebrew/bin/git-lfs "$(xcode-select -p)/usr/bin/git-lfs"
+```
+
 ## Build system
 
 ### Prerequisites
@@ -102,7 +305,7 @@ make bootstrap    # Mint tools -> .bin, bundle install, XcodeGen project
 
 | Tool | Version | Purpose |
 |------|---------|---------|
-| XcodeGen | 2.49.0 | Generates `.xcodeproj` from `project.yml` |
+| XcodeGen | 2.49.1 | Generates `.xcodeproj` from `project.yml` |
 | SwiftLint | 0.65.1 | Linting; runs as a pre-build script phase |
 | xcbeautify | 3.2.1 | `xcodebuild` output formatter used by fastlane |
 
@@ -159,6 +362,35 @@ outrank the target's xcconfig. The lines in `App.xcconfig` and `Intent.xcconfig`
 > the expensive kind — it tells you to avoid something that works. Settle a precedence question by
 > regenerating and grepping `project.pbxproj`, never by reading prose, this paragraph included.
 
+### Xcode's project-setting recommendations
+
+Xcode's "Validate Project Settings" dialog edits `Wake On LAN.xcodeproj`, which is generated — its
+changes vanish at the next `xcodegen` run. The recommendations are therefore accepted in `Configs/`
+instead, and the dialog itself should always be dismissed with Cancel.
+
+| Setting | Where | Note |
+|---------|-------|------|
+| `ENABLE_USER_SCRIPT_SANDBOXING` | `Base.xcconfig` = YES, `App.xcconfig` = NO | The app target is the only one with script phases, and both need what the sandbox denies |
+| `ENABLE_MODULE_VERIFIER` (+ `MODULE_VERIFIER_SUPPORTED_LANGUAGES`, `..._LANGUAGE_STANDARDS`) | `Framework.xcconfig` | The three `SharedCode/` frameworks each emit a `-Swift.h` and a modulemap, so there is a real module to verify. The task shows up as `VerifyModule` in the build log |
+| `ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS` | `Base.xcconfig` = YES | Adds `Color`/`UIColor`/`Image` accessors on top of the default `ColorResource` symbols |
+| `STRING_CATALOG_GENERATE_SYMBOLS` | `Base.xcconfig` = YES | Was on the app target alone; the validation asks for it project-wide, and `Intent` has its own catalog |
+
+Two of these have teeth:
+
+**Script sandboxing cannot be switched on for the app target.** `Swiftlint` lints the whole tree
+against `.swiftlint.yml` at the repository root; sandboxed, it reports the config as
+"you don't have permission to view it" and then fails with "No lintable files found". `Crashlytics`
+walks `DerivedData` for dSYMs and uploads them, so it needs filesystem breadth *and* the network.
+Declaring the tree as `inputFiles` would mean enumerating every Swift file and would still leave the
+upload blocked.
+
+**An asset may not be named after a member of `SwiftUI.Color`, `UIColor` or `Image`.** With the
+symbol extensions on, the generator refuses to shadow the system member and writes `#warning` in its
+place — which `SWIFT_TREAT_WARNINGS_AS_ERRORS` turns into a build failure. This is why the
+neumorphic colours are `LegacyPrimary` / `LegacySecondary` / `LegacySecondaryVariant`: `Primary` and
+`Secondary` collided with `Color.primary` and `Color.secondary`. The `Legacy` prefix also makes the
+whole pre-v2 palette one grep when it is finally deleted.
+
 ### Targets
 
 | Target | Type | Notes |
@@ -193,8 +425,38 @@ xcodebuild -project "Wake On LAN.xcodeproj" -scheme "Wake On LAN" \
 | firebase-ios-sdk | 13.2.0 | `FirebaseCore` + `FirebaseCrashlytics` |
 | RouteComposer | 2.22.3 | Navigation engine behind `WOLRouter` |
 | SFSafeSymbols | 7.0.0 | Compile-time-checked SF Symbols |
+| Factory | 3.7.1 | DI container for the SwiftUI half (`FactoryKit`) |
+| FoxDebug | 4.0.2 | Debug menu and feature flags (`FoxDebugMenu`, `FoxFeatureToggle`, `FoxFeatureToggleUI`) |
 | SnapKit | 6.0.0 | Auto Layout DSL |
-| shared-frameworks | 1.2.0 | `PersistenceCore`, `SharedProtocolsAndModels` |
+| shared-frameworks | 3.0.0 | `PersistenceCore`, `SharedProtocolsAndModels`, `SharedMacros` |
+
+### Dependency injection
+
+Two mechanisms, split the same way the design system is: **Factory for the SwiftUI half, nothing new
+for the UIKit half.** The UIKit screens build their dependencies inside each VIPER `Factory` and are
+being deleted rather than rewired.
+
+Everything the SwiftUI half resolves is registered in one file,
+`Wake On Lan/SwiftUI/DI/Container+Registrations.swift`, as computed `Factory<T>` properties on
+`Container`, and consumed with `@Injected(\.key)`. A preview or a test overrides one with
+`Container.shared.key.register { … }`. The shape follows `numia-ios`, which is where this pattern
+is already in use.
+
+**`Factory` means two different types in this target.** `RouteComposer.Factory` is what every VIPER
+module's entry point conforms to; `FactoryKit.Factory` is the container's registration type. They
+only collide in a file that imports both, which today is no file at all — the registrations file
+imports `FactoryKit` alone, and the VIPER factories import `RouteComposer` alone. Keep it that way,
+or spell the module out.
+
+**Register the value, not the provider, when the provider is expensive.** `bundleInfo` is a
+`Factory<BundleInfo>` rather than a `Factory<ProvidesBundleInfo>` because
+`BundleInfoProvider.fetchBundleInfo()` reads and decodes `Info.plist` on every call and traps when
+it cannot; a view that held the provider would pay that on every render.
+
+**The weak singletons do not fit the container yet.** `CoreDataService`, `WakeOnLanService` and
+`IAPManager` are held in a `static weak var` and die when their last owner does (see "Gotchas").
+Factory's `.singleton` holds strongly, so registering them would quietly change their lifetime.
+That has to be settled when a SwiftUI screen first needs Core Data, not before.
 
 ## Code generation
 
@@ -206,20 +468,69 @@ SwiftGen, no checked-in generated file, and no `make` step to remember.
 
 | Source | Emitted by | Use it as |
 |--------|-----------|-----------|
-| `Resources/Assets/{Assets,Colors}.xcassets` | `actool` (`GeneratedAssetSymbols.swift`) | `UIColor(resource: .primary)`, `UIImage(resource: .owl)` |
+| `Resources/Assets/{Assets,Colors}.xcassets` | `actool` (`GeneratedAssetSymbols.swift`) | `UIColor(resource: .legacyPrimary)`, `Color(.DesignSystem.accent)`, `UIImage(resource: .owl)` |
 | `Resources/Strings/Localizable.xcstrings` | `xcstringstool` (`GeneratedStringSymbols_Localizable.swift`) | `String(localized: .hostListScreenTitle)` |
 | `InfoPlist.xcstrings` | the system reads it from the bundle | not referenced from code |
 | `IntentSharedSources/Intents.xcstrings` | `xcstringstool` | translations for `Base.lproj/Intents.intentdefinition` |
 
-Asset symbols are on by Xcode's default — nothing configures them. String symbols are **not**: they
-need `STRING_CATALOG_GENERATE_SYMBOLS = YES`, which is set in `Configs/App.xcconfig`. Both generators
-are gated `@available(iOS 11.0, *)` and `@available(iOS 16, *)` respectively, so the iOS 17.0
-deployment target needs no guards, and both emit `Sendable`/`nonisolated` types.
+Asset symbols are on by Xcode's default; the `Color`/`UIColor`/`Image` extensions on top of them are
+not, and come from `ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS`. String symbols
+need `STRING_CATALOG_GENERATE_SYMBOLS`. Both settings live in `Configs/Base.xcconfig`, at project
+level, which is where Xcode's "Validate Project Settings" asks for them — the string one because the
+`Intent` target has a catalog of its own. Both generators are gated `@available(iOS 11.0, *)` and
+`@available(iOS 16, *)` respectively, so the iOS 17.0 deployment target needs no guards, and both
+emit `Sendable`/`nonisolated` types.
+
+Symbols are flat for `Localizable.xcstrings` (`.hostListScreenTitle`) and namespaced by table for
+the others: `.InfoPlist.nslocalNetworkUsageDescription`, `.Intents.awEh3N`. The `Intents` ones carry
+the intent editor's opaque IDs, which is why they read like noise — nothing calls them, they exist
+because the catalog is compiled into both targets.
 
 Symbol names are flattened from the key: `AddHost.Form.Field.MacAddress.Failure.InvalidMACAddress`
 becomes `.addHostFormFieldMacAddressFailureInvalidMACAddress`. Long, but a missing or renamed key is a
 **compile error**, and the symbols are regenerated on every build rather than whenever someone
 remembers to run a tool.
+
+**The price of that is Xcode's stale marking, and it cannot be bought back.** The generated
+`GeneratedStringSymbols_Localizable.swift` spells out every key as a literal and compiles into the
+target, so with `SWIFT_EMIT_LOC_STRINGS` on, extraction finds every key *in the generator* and none
+in the code that uses them — measured on 2026-12-08 with a probe build: 44 keys from the generated
+file, 0 each from `AboutMenuItem.swift`, `AboutScreenPresenter.swift` and `TileGrid.swift`. Every
+key is therefore `manual`, and changing that would do nothing. `Scripts/find_unused_strings.py`
+replaces the lost half: it matches each key to its generated symbol, greps the tracked sources, and
+treats `Intents.xcstrings` separately because those ids live in the intent definition rather than in
+Swift. `make check_strings` runs it, and it is the first step of `ios-checks.yml`. The alternative —
+literals in the code, extraction on, symbols off — returns stale marking and costs the compile error
+for a mistyped key, which is the more expensive of the two to lose.
+
+**Extraction also writes.** `SWIFT_EMIT_LOC_STRINGS` does not only mark keys stale: when Xcode
+builds, a bare `Text("something")` anywhere in the target is synced into `Localizable.xcstrings` as
+a new key with no value in any language. Text that is not user-facing — a label in the design-system
+catalogue, a preview caption — therefore says `Text(verbatim:)`, which extraction ignores. On
+2026-12-22 a `Text("aboutHeader")` in `DesignSystemCatalogue.swift` put an empty `aboutHeader` key
+into the shipping catalogue, three days after the commit that introduced it, the first time the
+project was built from the IDE rather than `xcodebuild`.
+
+That key passed `make check_strings`, and the reason is worth knowing: the script derives each key's
+generated symbol and greps the tracked sources for that text, so a key whose symbol matches *any*
+Swift identifier reads as used. `aboutHeader` matched `DesignSystem.Gradient.aboutHeader`. The
+script answers "is this key's name mentioned anywhere", not "does anything localize this key", and
+it cannot be trusted against a key named after something the code already contains.
+
+**And when it writes, it rewrites everything.** The sync is not a per-build reformat — measured on
+2026-12-22, a build with nothing to sync leaves the catalogues untouched. But a build that *does*
+have something to sync writes the whole file in Xcode's own form: two-space indent, `" : "` between
+key and value, every object's keys in case-insensitive alphabetical order, non-ASCII literal, and
+no trailing newline. One added key therefore arrives as a 981-line diff, with the real change buried
+in it.
+
+The catalogues are therefore kept in Xcode's form at all times, by
+`Scripts/normalise_string_catalogues.py`, so that the next sync shows only what actually changed.
+`make normalise_strings` rewrites them; `make check_strings` and `ios-checks.yml` fail if any has
+drifted. **Never write a catalogue with `json.dump` and leave it** — that is what put the repository
+out of step to begin with. The script's rules were derived from the build that rewrote
+`Localizable.xcstrings`, and reproduce both that output and the Xcode-written `InfoPlist.xcstrings`
+byte for byte.
 
 Both catalogs hold every language in one file — edit them in Xcode's String Catalog editor, which
 tracks per-language translation state. `InfoPlist.xcstrings` carries the permission prompts
@@ -351,6 +662,13 @@ than the protocol. No mocks are generated — hand-written fakes are enough at t
 ### General
 
 - **Comments and documentation in English.** Use `///` for public/internal API.
+- **A doc comment is one line** — what the thing is. A second paragraph is earned only by a trap: a
+  silent default (`LazyVGrid` leaves columns 8 pt apart whatever its own `spacing:` says), an order
+  the compiler does not enforce, an API that traps at runtime. Reasoning, rejected alternatives and
+  measurements go to `docs/superpowers/specs/`, which is read as prose; in a source file they bury
+  the code the reader came for. Most properties need no comment at all — the name and the type are
+  the comment — and a diagnostic the compiler already emits is never one. The rule comes from the
+  SwiftUI tree reaching 28 % comment lines, several files above 50 %.
 - Programmatic UI, SnapKit for layout, no Interface Builder.
 - File header comments are the Xcode default block (`//  <name>.swift` / `//  Wake on LAN` / author / copyright).
 - `// MARK: -` sections in a consistent order: `Properties`, `Init`, `Lifecycle`, `Private`, then protocol conformances in extensions.

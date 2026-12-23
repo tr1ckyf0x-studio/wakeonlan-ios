@@ -1,0 +1,4 @@
+# The vendored design icons are 1-5 KB of text that gets read, grepped and diffed.
+# LFS buys nothing here, and an LFS pointer would make the design depend on the LFS
+# server - the opposite of what vendoring it is for.
+*.svg !filter !diff !merge text

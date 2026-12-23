@@ -207,11 +207,19 @@ MAC of its own.
   the presenter still calls `didSaveForm` and dismisses: the user returns to a list without the host
   they just filled in. The AddHost contract has no error state at all.
 - `AddHostPresenter.swift:41-42` — `guard addHostForm.isValid else { return }` with an explicit
-  `// TODO: Обработка ошибок формы`. Save is never disabled, so on a fresh install the first tap on
-  Save does nothing at all, with no feedback.
+  `// TODO: Surface form validation errors`. Save is never disabled, so on a fresh install the
+  first tap on Save does nothing at all, with no feedback.
 - A denied Local Network permission is indistinguishable from any other failure: every tap waits out
   the 5 s UDP timeout and then claims the user is not connected to a network. Nothing links to
   `openSettingsURLString`.
+
+### The SwiftUI design system against large text and wide screens · in YouTrack
+
+Two findings from 2026-12-23 live as tickets rather than here, because they are work to schedule
+rather than audit record: [AW-30](https://youtrack.tr1ckyf0x.dev/issue/AW-30) — every font is a
+fixed size, so the system text setting changes nothing — and
+[AW-29](https://youtrack.tr1ckyf0x.dev/issue/AW-29) — two flexible columns split whatever width they
+are given, so a tile is 569 pt square on an unfolded iPhone Duo. Both were deferred by the owner.
 
 ## Build, tooling and CI
 
@@ -335,36 +343,41 @@ file. It is a second and independent argument for the larger question in the par
 committing the project file would buy automatic SPM updates on top of everything else. Weigh it
 there.
 
-### shared-frameworks 2.0.0 does not compile here · blocked upstream, found 2026-12-06
+### ~~shared-frameworks 2.0.0 does not compile here~~ — DONE
 
-**(verified here)** Moving the pin from 1.2.0 to 2.0.0 fails to build, and inside the package
-itself, not in this app:
+Released as 3.0.0 on 2026-12-23 and the pin moved there. The diagnosis recorded here was half wrong,
+which is worth keeping: the package was fine on its own — `swift build` under the iOS SDK was green —
+and the error only appeared through this project, because `SWIFT_APPROACHABLE_CONCURRENCY = YES` in
+`Configs/Base.xcconfig` reaches the package's targets too and compiles them with
+`-enable-upcoming-feature InferIsolatedConformances`. That flag infers a conformance's isolation from
+the *type*, so `UIApplication` being `@MainActor` made its `OpensURL` conformance isolated whatever
+the protocol said. Annotating the requirement therefore changed nothing; the fix was to drop the
+conformance on `UIApplication` and give the package a `SystemURLOpener` struct, which is not isolated
+and so neither is its conformance.
 
-```
-shared-frameworks/Sources/SharedProtocolsAndModels/OpensURL/OpensURL.swift:18:26: error:
-conformance of 'UIApplication' to protocol 'OpensURL' crosses into main actor-isolated code
-and can cause data races [#ConformanceIsolation]
-```
+3.0.0 also moved `PersistenceCore` off its Swift 5 escape hatch, fixed `saveRecursively()` hanging
+whenever a parent context's save threw, and added `#URL`.
 
-`OpensURL.swift` is **byte-identical** between the two tags. What changed is the language mode:
-1.2.0 declares `swift-tools-version: 5.9`, 2.0.0 declares `6.3`, so its targets now default to
-Swift 6. `PersistenceCore` was given `swiftSettings: [.swiftLanguageMode(.v5)]` to escape that;
-`SharedProtocolsAndModels` was not, and under Swift 6 the pre-existing
-`extension UIApplication: OpensURL` is an error — `UIApplication.open` is main-actor isolated while
-the protocol requirement is nonisolated.
+### The version tables in `CLAUDE.md` are checked by nobody · ~1 hour, found 2026-12-23
 
-It is not this project's build settings. The package target is compiled with
-`-suppress-warnings -swift-version 6` and without `InferIsolatedConformances`, so neither
-`SWIFT_TREAT_WARNINGS_AS_ERRORS` nor `SWIFT_APPROACHABLE_CONCURRENCY` from `Configs/Base.xcconfig`
-reaches it; the diagnostic is an error in its own right. Nor is it academic: `AboutScreenPresenter`
-takes `urlOpener: OpensURL = UIApplication.shared`.
+**(verified here)** Every version this project pins lives twice: once in the file that sets it, once
+in a table in `CLAUDE.md`. Nothing compares the two, and they have drifted three times now.
 
-The fix belongs in `tr1ckyf0x-studio/shared-frameworks`, and the compiler names it: isolate the
-conformance with `@MainActor extension UIApplication: OpensURL`, or mark the protocol requirement
-`@MainActor`, which is the honest signature for opening a URL. Either suits this app, whose
-presenters are `@MainActor` already. Handing `SharedProtocolsAndModels` the same `.v5` escape hatch
-as `PersistenceCore` would also build, but gives up what the release was for. The pin stays at
-1.2.0 until that lands. `firebase-ios-sdk` 13.2.0, bumped in the same pass, was fine.
+- `Mintfile` pinned XcodeGen 2.49.1 while the tool table said 2.49.0 (corrected on 2026-12-23).
+- FoxDebug was absent from the dependency table altogether, from the commit that introduced the
+  debug menu until its pin was raised to 4.0.2 on 2026-12-23 — so the one package whose version
+  mattered for the feature-flag work was the one the documentation never mentioned.
+- Five rows were stale at once at the audit of 2026-08-22, firebase by a whole major version. That
+  is recorded above as an argument about Dependabot; this is the other half of it.
+
+The drift is mechanical to catch: `Mintfile` and `project.yml` are both in the repository, and so are
+the tables. A script in the manner of `Scripts/find_unused_strings.py` can parse all four and exit
+non-zero on a mismatch, wired into `make check` and the first step of `ios-checks.yml` next to
+`make check_strings`.
+
+This does not overlap with Dependabot, which cannot see the SPM pins at all (above). Dependabot
+answers "is there a newer version"; this answers "does the documentation say what the repository
+actually pins". The second question is the one that has been wrong every time.
 
 ### ~~CI builds Debug only, and asserts nothing about the bundle~~ — DONE
 
@@ -443,6 +456,27 @@ All five removed, each confirmed inert first rather than taken on the audit's wo
 carry more capabilities than the app requests, only the reverse fails. Proved by building signed for
 a device against the existing profiles — `codesign` succeeded and the signed binary carries only
 app-groups, Siri and multicast.
+
+### Require a trailing comma on multi-line lists · wanted, and only half of it is available
+
+Swift 6 accepts a trailing comma after the last element of a multi-line list, and requiring one
+keeps diffs honest: adding an argument then touches one line instead of two, so the commit shows the
+addition rather than the punctuation that came with it.
+
+**Collections — cheap, do it.** `trailing_comma` with `mandatory_comma: true` inverts the rule's
+default. It is currently in `disabled_rules`, so neither form is enforced today. Measured on
+2026-12-22 with the rule enabled: **18 violations across 16 files**, and the rule is correctable, so
+`.bin/swiftlint --fix` closes it. Not the repository-wide churn it sounds like.
+
+**Argument lists — not expressible.** SwiftLint 0.65.1 has no rule for it: `trailing_comma` covers
+array and dictionary literals only, and the `multiline_arguments*` / `multiline_parameters*` family
+governs where arguments break, never their punctuation. A `custom_rules` regex would have to match
+`\n\s*\)` preceded by a line with no comma, across lines, and would fire on empty calls, trailing
+closures and generic argument lists alike. Either wait for an upstream rule or accept that the
+convention is unenforced in calls.
+
+> Measuring this needs the temporary config **in the repository root**: `included:` resolves against
+> the config's own directory, so a copy in a scratch folder lints zero files and reports a clean run.
 
 ## Tests
 
