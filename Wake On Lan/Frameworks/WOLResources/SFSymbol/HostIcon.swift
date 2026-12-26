@@ -11,41 +11,42 @@ import SFSafeSymbols
 ///
 /// This is a domain list, not a wrapper around `SFSymbol`: it drives the icon picker
 /// (`ChooseIcon` renders `allCases`) and guards persistence — `init(systemName:)` rejects any
-/// name that is not part of the set.
+/// name that is not part of the set. The case order is the order the picker shows, grouped by
+/// kind of device.
 ///
 /// - Important: `systemName` is persisted in `Host.iconName`. Removing a case or repointing it at
 ///   a different symbol orphans the icon of every host already saved with it.
 public enum HostIcon: CaseIterable {
     case desktopcomputer
-    case externalDriveConnected
-    case externalDriveWifi
     case laptopcomputer
+    case pc
+    case macmini
     case macproGen1
     case macproGen3
-    case macmini
-    case pc
+    case serverRack
+    case xserve
+    case externalDriveConnected
+    case externalDriveWifi
     case printer
     case scanner
-    case serverRack
     case tv
-    case xserve
 
     /// Type-safe SF Symbol backing this icon.
     public var symbol: SFSymbol {
         switch self {
         case .desktopcomputer: .desktopcomputer
-        case .externalDriveConnected: .externaldriveConnectedToLineBelow
-        case .externalDriveWifi: .externaldriveBadgeWifi
         case .laptopcomputer: .laptopcomputer
+        case .pc: .pc
+        case .macmini: .macmini
         case .macproGen1: .macproGen1
         case .macproGen3: .macproGen3
-        case .macmini: .macmini
-        case .pc: .pc
+        case .serverRack: .serverRack
+        case .xserve: .xserve
+        case .externalDriveConnected: .externaldriveConnectedToLineBelow
+        case .externalDriveWifi: .externaldriveBadgeWifi
         case .printer: .printer
         case .scanner: .scanner
-        case .serverRack: .serverRack
         case .tv: .tv
-        case .xserve: .xserve
         }
     }
 
@@ -59,4 +60,10 @@ public enum HostIcon: CaseIterable {
         else { return nil }
         self = match
     }
+}
+
+// MARK: - Identifiable
+
+extension HostIcon: Identifiable {
+    public var id: Self { self }
 }

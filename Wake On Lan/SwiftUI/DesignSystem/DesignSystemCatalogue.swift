@@ -123,6 +123,7 @@ private struct DesignSystemCatalogue: View {
             glyph("s", DesignSystem.IconSize.s)
             glyph("m", DesignSystem.IconSize.m)
             glyph("l", DesignSystem.IconSize.l)
+            glyph("xl", DesignSystem.IconSize.xl)
         }
     }
 
@@ -131,7 +132,7 @@ private struct DesignSystemCatalogue: View {
             Image(systemSymbol: .starFill)
                 .font(.system(size: size, weight: .semibold))
                 .foregroundStyle(Color(.DesignSystem.accent))
-                .frame(height: DesignSystem.IconSize.l)
+                .frame(height: DesignSystem.IconSize.xl)
             Text(verbatim: "\(name) · \(Int(size))")
                 .textStyle(.monoS)
                 .foregroundStyle(Color(.DesignSystem.textTertiary))
@@ -287,7 +288,9 @@ extension DesignSystemCatalogue {
         case .titleM: "Awake"
         case .titleS: "499 ₽"
         case .navTitle: "New host"
+        case .sheetTitle: "Icon"
         case .actionLabel: "Done"
+        case .actionLabelRegular: "Cancel"
         case .fieldValue: "Gaming PC"
         case .fieldValueMono: "FF:AA:11:FD:FF:FF"
         case .fieldLabel: "MAC address"
