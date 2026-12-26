@@ -37,7 +37,7 @@ the markup records what was first drawn.
 [`docs/design/README.md`](docs/design/README.md) lists what each file holds. It is **not** what a
 screen is built from any more. It stays because eleven of the twelve screens are still unwritten and
 a port cannot be checked against itself; it goes once the SwiftUI half catches up, as a task of its
-own, coordinated with whoever is working on `feature/v2`.
+own.
 
 | What | Where |
 |------|-------|
@@ -854,7 +854,13 @@ throughout, and rewriting it would require adding `public` to every member by ha
 
 ## Git workflow
 
-- Main branch: `development`. Release branches: `release/<version>`. Hotfixes: `hotfix/<version>`.
+- **Trunk-based, since 2026-12-26.** `development` is the trunk. A task gets a short branch
+  `feature/AW-<n>` off it, merges straight back (`git merge --no-ff`, `Merged feature/AW-<n> into
+  development`) and the branch is deleted. No long-lived branch like the former `feature/v2`.
+- **Every merge leaves the trunk shippable.** An unfinished SwiftUI screen stays behind a
+  `.development` flag, so Release keeps showing the UIKit one. Code both halves share has no flag:
+  a change to `HostIcon`, for one, reaches users with the next release.
+- Release branches: `release/<version>`. Hotfixes: `hotfix/<version>`.
 - Commit subjects: one line, English, past tense, sentences separated by periods
   (`Fixed magic packet send`, `Updated dependencies. Migrated to SPM`).
 - Commits and tags are GPG-signed.

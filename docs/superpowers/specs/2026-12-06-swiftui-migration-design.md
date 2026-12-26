@@ -1,7 +1,7 @@
 # Awake v2: redesign and the UIKit → SwiftUI migration — design
 
 - **Date:** 2026-12-06
-- **Branch:** `feature/v2`
+- **Branch:** `development`, trunk-based since 2026-12-26; `feature/v2` before that
 - **Status:** proposed, awaiting approval
 
 ## Intent
@@ -32,7 +32,7 @@ trade, not an oversight.
    criteria that can be checked mechanically, so progress is a fact rather than a feeling.
 4. The UIKit screens and their neumorphic `SoftUI` layer are deleted when, and only when,
    the last SwiftUI screen replaces them.
-5. `feature/v2` stays mergeable into `development` throughout.
+5. Every task merges straight into `development`, behind a flag until its screen is finished.
 
 ## Non-goals
 
@@ -385,9 +385,9 @@ The author of a task is the user; verification is Claude's and runs per task:
 
 ### Merging back
 
-`feature/v2` is 8 commits behind `development` and is brought up to date before any new work.
-It is kept merged with `development` as that branch moves, so the branch never becomes a
-rewrite that cannot land.
+Settled on 2026-12-26: there is no long-lived branch to merge back. Each task branches off
+`development` and returns to it when done, so the rewrite never becomes something that cannot
+land. `feature/v2` was merged for the last time that day.
 
 ### Resolved on 2026-12-06, after the builder check
 
