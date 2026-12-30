@@ -26,53 +26,20 @@ Behind them is a library of 39 components and 74 tokens, in `global` plus `theme
 `theme/dark`. A board id in the URL opens a single screen, so the per-screen links recorded in
 epics AW-2 — AW-6 go straight to one.
 
-**Where Penpot and the vendored markup disagree, Penpot wins.** The port deliberately followed the
-code rather than the markup — natural line height instead of the CSS `1`, `Shadow.accent`, a square
-menu tile, the corrected `text-tertiary` — which is also why it is not a copy. It predicts the app;
-the markup records what was first drawn.
+### The HTML mockups are not read any more
 
-### The vendored markup, kept as the record
+**Take no value from `docs/design/` and check nothing against it**, since 2026-12-30: Penpot is the
+only source of the design. The folder still holds the HTML the design was first drawn in, and it
+goes as a task of its own.
 
-`docs/design/` still holds the HTML the design was drawn in, and
-[`docs/design/README.md`](docs/design/README.md) lists what each file holds. It is **not** what a
-screen is built from any more. It stays because eleven of the twelve screens are still unwritten and
-a port cannot be checked against itself; it goes once the SwiftUI half catches up, as a task of its
-own.
+If the Penpot tools answer "No Penpot sessions are connected", do not fall back to the markup. Open
+the file in the browser and press **MCP** in its toolbar.
 
-| What | Where |
-|------|-------|
-| The accepted assembly — tour `3a` is the chosen variant | `docs/design/Awake Green Combo.dc.html` |
-| The design system, eight sections | `docs/design/Awake Design System.dc.html` |
-| The components, lifted out of the assembly | `docs/design/Awake Components.dc.html` |
-| Device and UI icons, plus the owl | `docs/design/icons/*.svg` |
-| Frozen tours 1 and 2, and the seven conflicts | `docs/design/Awake iOS 26 Redesign.dc.html`, `docs/design/Awake Conflicts.dc.html` |
-
-Screens are named by the tour-and-card label the markup carries, so grep for it:
-`grep -o 'data-screen-label="[^"]*"'` lists all twelve, `3a · О приложении` among them. Cards
-`4a` (the list mid-load) and `4b` (the status alphabet) assume a host poll the app does not
-perform, so where they disagree with `3a`, `3a` wins.
-
-Reading one of these files takes two tricks. Each opens with an inline
-`<svg width="0" height="0">` sprite of `<symbol id="ic-…">` definitions, all on one line and a
-quarter of the file — strip it with `grep -v 'svg width="0"'` or the markup is buried under path
-data. And a section's number is a `<span>` on the line *above* its `<h2>`, so find a section by
-its `<!-- ═══ ТИТУЛ ═══ -->` banner instead; section `08` «Контраст», the audit, is the one with
-no banner.
-
-**Read the write-ups before the source.** Every decision taken from the design is in
+**Read the write-ups before the boards.** Every decision taken from the design is in
 `docs/superpowers/specs/2026-12-06-swiftui-migration-design.md`, the order of work is in the plan
 beside it, and the colours are already in
-`Wake On Lan/Resources/Assets/Colors.xcassets/DesignSystem/`. All three together are a fraction
-of 900 KB of mockup markup, and the design document is the only place that records what `3a` is
-built *minus* — host groups, and host polling with its response times — and that the seven
-questions `Awake Conflicts.dc.html` still asks out loud are settled.
-
-**`MANIFEST.sha256` has nothing left to compare against.** It guarded the vendored copy against
-drifting from Claude artifact `cd93b353-c66c-4ad4-97b1-80bcdf9a4e78`, where the design used to be
-edited — and that artifact is frozen now, as is the retired standalone Claude Design project
-`c668bd3e-…` that the `DesignSync` tool read before it. Neither is edited any more, neither tool
-exists; nothing should reach for them. The manifest records the state the Penpot port was made
-from, and that is all it is now good for.
+`Wake On Lan/Resources/Assets/Colors.xcassets/DesignSystem/`. The design document is the only place
+that records what `3a` is built *minus*: host groups, and host polling with its response times.
 
 ### Where the v2 design system applies
 
