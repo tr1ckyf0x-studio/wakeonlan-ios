@@ -86,6 +86,9 @@ extension AddHostPresenter: AddHostTableManagerDelegate {
 // MARK: - ChooseIconModuleOutput
 
 extension AddHostPresenter: ChooseIconModuleOutput {
+
+    var selectedIcon: IconModel { addHostForm.iconModel }
+
     func chooseIconModuleDidSelectIcon(_ iconModel: IconModel) {
         addHostForm.iconModel = iconModel
         addHostForm.sections.forEach { section in

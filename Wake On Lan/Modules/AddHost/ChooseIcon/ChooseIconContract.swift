@@ -28,5 +28,8 @@ protocol ChooseIconViewOutput {
 
 @MainActor
 public protocol ChooseIconModuleOutput: AnyObject {
+    /// The icon the form holds now.
+    var selectedIcon: IconModel { get }
+
     func chooseIconModuleDidSelectIcon(_ iconModel: IconModel)
 }
