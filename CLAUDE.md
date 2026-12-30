@@ -95,8 +95,8 @@ where that second `DesignSystem` is the asset catalogue's own folder:
 | `DesignSystem.Grid` | the 4 pt step every geometric value is a multiple of, written as `Grid.x(4)` |
 | `DesignSystem.Radius` | corner radii, `s`…`xxl` — 8, 12, 16, 24, 32 |
 | `DesignSystem.Spacing` | gaps and padding, `xxs`…`xxxl` — 4, 8, 12, 16, 20, 24, 32, 48 |
-| `DesignSystem.IconSize` | glyph sizes, `s`…`xl` — 12, 16, 20, 24. Measured against the text beside them, so a scale of their own |
-| `DesignSystem.Size` | squares and control heights, `xs`…`xl` — 8, 40, 48, 56, 76. Sparse: these are the ones the design draws |
+| `DesignSystem.IconSize` | glyph sizes, `s`…`xxl` — 12, 16, 20, 24, 52. Measured against the text beside them, so a scale of their own |
+| `DesignSystem.Size` | squares and control heights, `xxs`…`xxl` — 8, 32, 40, 48, 56, 76, 104. Sparse: these are the ones the design draws |
 | `DesignSystem.Stroke` | line weights — `thin` 1, `thick` 2. **Off the grid on purpose**; a weight is not a distance |
 | `DesignSystem.TextStyle` | the type scale, applied as `.textStyle(.rowTitle)` — never a bare `.font`, which drops the tracking. **Not on the grid**: type has its own steps |
 | `DesignSystem.Shadow` | the shadow colours of section 01 with their geometry, applied as `.shadow(.accent)` |
@@ -133,9 +133,9 @@ produce it rather than state it**. A menu tile is 124 pt of content in the mocku
 needs a number there; in SwiftUI it is a glyph, a minimum gap and a title, with the grid row
 equalising its siblings — and 124 appears nowhere.
 
-### Seven colours are derived from `Accent`, and nothing checks them
+### Ten colours are derived from `Accent`, and nothing checks them
 
-Changing the accent means recomputing all seven by hand. They fall into two groups, and the second
+Changing the accent means recomputing all ten by hand. They fall into two groups, and the second
 is the expensive one:
 
 | Asset | Relation to `Accent` |
@@ -143,12 +143,15 @@ is the expensive one:
 | `ShadowAccent` | the same hue at 38 %. The design writes 75 %, which assumes the spread it shrinks the shadow by; without spread that renders twice as bright — see ``Shadow/accent`` |
 | `ChipAccent` | the same hue at 18 % |
 | `GradientAccent` | the same hue at 26 % — the first stop of the about header's wash |
+| `FocusAccent` | the same hue at 14 % — the halo around a focused field |
+| `NoteAccent` | the same hue at 10 % — the fill of a note |
+| `NoteStrokeAccent` | the same hue at 28 % — the outline of a note |
 | `StatusGlow` | the same hue, opaque on dark and transparent on light, because the design turns the glow off there |
 | `AccentText` | darkened to `#49601C` for the light theme |
 | `AccentEdge` | darkened to `#5E7A29` for the light theme |
 | `StatusOn` | the same `#5E7A29` on light |
 
-The first four are plain alpha derivations and can be recomputed mechanically. The last three
+The first seven are plain alpha derivations and can be recomputed mechanically. The last three
 were computed for contrast by the audit in section `08` of the design, where the accent itself
 measures 1.41 : 1 against the light background and fails — so a new accent needs that audit run
 again, not a hue swap.

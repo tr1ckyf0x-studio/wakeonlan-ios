@@ -20,10 +20,10 @@ import SwiftUI
 ///
 /// ```swift
 /// HostStatusIndicator(status: host.status)
-///     .frame(width: DesignSystem.Size.xs, height: DesignSystem.Size.xs)
+///     .frame(width: DesignSystem.Size.xxs, height: DesignSystem.Size.xxs)
 /// ```
 ///
-/// ``Size/xs`` is the diameter the design uses in every list row. Ring widths (2 and
+/// ``Size/xxs`` is the diameter the design uses in every list row. Ring widths (2 and
 /// 1) and the glow radius do **not** scale with the frame — the design keeps them absolute, and card 4b makes that
 /// deliberate by drawing an 11 pt dot with the same 2 pt ring. Sizes far from 9 will look
 /// off-proportion until the design supplies numbers for them.

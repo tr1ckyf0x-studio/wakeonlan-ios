@@ -21,7 +21,7 @@ struct SwiftUIFlowRootView: View {
                             ForEach(HostStatus.allCases, id: \.self) { status in
                                 HStack(spacing: DesignSystem.Spacing.s) {
                                     HostStatusIndicator(status: status)
-                                        .frame(width: DesignSystem.Size.xs, height: DesignSystem.Size.xs)
+                                        .frame(width: DesignSystem.Size.xxs, height: DesignSystem.Size.xxs)
                                     Text(status.name)
                                         .textStyle(.rowTitle)
                                         .foregroundStyle(Color(.DesignSystem.textPrimary))
