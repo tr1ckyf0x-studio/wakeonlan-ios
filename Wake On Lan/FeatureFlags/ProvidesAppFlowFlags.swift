@@ -17,6 +17,9 @@ protocol ProvidesAppFlowFlags: Sendable {
 
     /// Whether the About screen is the SwiftUI one.
     var isSwiftUIAboutScreenEnabled: Bool { get }
+
+    /// Whether the icon picker is the SwiftUI one.
+    var isSwiftUIChooseIconEnabled: Bool { get }
 }
 
 /// The answer when nothing can change it: the UIKit flow, which is what ships.
@@ -27,4 +30,5 @@ protocol ProvidesAppFlowFlags: Sendable {
 struct DefaultAppFlowFlags: ProvidesAppFlowFlags {
     var isSwiftUIFlowEnabled: Bool { false }
     var isSwiftUIAboutScreenEnabled: Bool { false }
+    var isSwiftUIChooseIconEnabled: Bool { false }
 }

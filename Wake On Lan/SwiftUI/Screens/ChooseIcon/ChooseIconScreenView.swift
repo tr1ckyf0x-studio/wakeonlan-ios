@@ -14,22 +14,24 @@ struct ChooseIconScreenView: View {
 
     let onCancel: @MainActor () -> Void
     let onDone: @MainActor (HostIcon) -> Void
+    let onHeightChange: @MainActor (CGFloat) -> Void
 
     init(
         selectedIcon: HostIcon,
         onCancel: @escaping @MainActor () -> Void,
-        onDone: @escaping @MainActor (HostIcon) -> Void
+        onDone: @escaping @MainActor (HostIcon) -> Void,
+        onHeightChange: @escaping @MainActor (CGFloat) -> Void
     ) {
         self.selectedIcon = selectedIcon
         self.onCancel = onCancel
         self.onDone = onDone
+        self.onHeightChange = onHeightChange
     }
 
     var body: some View {
-        ScrollView {
+        SheetScreenView(onHeightChange: onHeightChange) {
             grid
         }
-        .scrollBounceBehavior(.basedOnSize)
         .overlay(alignment: .top) {
             Color(.DesignSystem.hairline)
                 .frame(height: DesignSystem.Stroke.thin)
@@ -92,7 +94,12 @@ struct ChooseIconScreenView: View {
 private struct ChooseIconScreenPreview: View {
     var body: some View {
         NavigationStack {
-            ChooseIconScreenView(selectedIcon: .pc, onCancel: {}, onDone: { _ in })
+            ChooseIconScreenView(
+                selectedIcon: .pc,
+                onCancel: { },
+                onDone: { _ in },
+                onHeightChange: { _ in }
+            )
         }
     }
 }
