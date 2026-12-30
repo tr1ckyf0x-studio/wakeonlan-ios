@@ -20,5 +20,7 @@ extension DesignSystem {
         static let l = Grid.x(5)
         /// 24 — a glyph alone in its cell, as in the icon picker.
         static let xl = Grid.x(6)
+        /// 52 — the host icon on the form.
+        static let xxl = Grid.x(13)
     }
 }

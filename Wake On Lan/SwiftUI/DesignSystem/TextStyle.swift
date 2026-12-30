@@ -31,6 +31,8 @@ extension DesignSystem {
         case fieldValue
         /// 17 · 400 · +0.5 · monospaced — an address inside a form field
         case fieldValueMono
+        /// 15 · 400 · monospaced — an address or a port in a field that shares its row
+        case fieldValueMonoCompact
         /// 11 · 600 · +0.8 · caps — the label inside a form field
         case fieldLabel
         /// 16 · 500 — a host name in a list row
@@ -147,6 +149,9 @@ extension DesignSystem.TextStyle.Metrics {
 
         case .fieldValueMono:
             self.init(size: 17, isMonospaced: true, tracking: 0.5)
+
+        case .fieldValueMonoCompact:
+            self.init(size: 15, isMonospaced: true)
 
         case .fieldLabel:
             self.init(size: 11, weight: .semibold, tracking: 0.8, isUppercased: true)

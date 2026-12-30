@@ -124,6 +124,7 @@ private struct DesignSystemCatalogue: View {
             glyph("m", DesignSystem.IconSize.m)
             glyph("l", DesignSystem.IconSize.l)
             glyph("xl", DesignSystem.IconSize.xl)
+            glyph("xxl", DesignSystem.IconSize.xxl)
         }
     }
 
@@ -132,19 +133,27 @@ private struct DesignSystemCatalogue: View {
             Image(systemSymbol: .starFill)
                 .font(.system(size: size, weight: .semibold))
                 .foregroundStyle(Color(.DesignSystem.accent))
-                .frame(height: DesignSystem.IconSize.xl)
+                .frame(height: DesignSystem.IconSize.xxl, alignment: .bottom)
             Text(verbatim: "\(name) · \(Int(size))")
                 .textStyle(.monoS)
+                .fixedSize()
                 .foregroundStyle(Color(.DesignSystem.textTertiary))
         }
     }
 
     private var boxes: some View {
-        HStack(alignment: .bottom, spacing: DesignSystem.Spacing.s) {
-            box("xs", DesignSystem.Size.xs)
-            box("s", DesignSystem.Size.s)
-            box("m", DesignSystem.Size.m)
-            box("l", DesignSystem.Size.l)
+        VStack(alignment: .leading, spacing: DesignSystem.Spacing.s) {
+            HStack(alignment: .bottom, spacing: DesignSystem.Spacing.s) {
+                box("xxs", DesignSystem.Size.xxs)
+                box("xs", DesignSystem.Size.xs)
+                box("s", DesignSystem.Size.s)
+                box("m", DesignSystem.Size.m)
+                box("l", DesignSystem.Size.l)
+            }
+            HStack(alignment: .bottom, spacing: DesignSystem.Spacing.s) {
+                box("xl", DesignSystem.Size.xl)
+                box("xxl", DesignSystem.Size.xxl)
+            }
         }
     }
 
@@ -265,6 +274,9 @@ extension DesignSystemCatalogue {
         Swatch(name: "chipAccent", colour: Color(.DesignSystem.chipAccent)),
         Swatch(name: "chipOnAccent", colour: Color(.DesignSystem.chipOnAccent)),
         Swatch(name: "gradientAccent", colour: Color(.DesignSystem.gradientAccent)),
+        Swatch(name: "focusAccent", colour: Color(.DesignSystem.focusAccent)),
+        Swatch(name: "noteAccent", colour: Color(.DesignSystem.noteAccent)),
+        Swatch(name: "noteStrokeAccent", colour: Color(.DesignSystem.noteStrokeAccent)),
         Swatch(name: "hairline", colour: Color(.DesignSystem.hairline)),
         Swatch(name: "stroke", colour: Color(.DesignSystem.stroke)),
         Swatch(name: "textPrimary", colour: Color(.DesignSystem.textPrimary)),
@@ -293,6 +305,7 @@ extension DesignSystemCatalogue {
         case .actionLabelRegular: "Cancel"
         case .fieldValue: "Gaming PC"
         case .fieldValueMono: "FF:AA:11:FD:FF:FF"
+        case .fieldValueMonoCompact: "255.255.255.255"
         case .fieldLabel: "MAC address"
         case .rowTitle: "Home server"
         case .chipLabel: "Office"

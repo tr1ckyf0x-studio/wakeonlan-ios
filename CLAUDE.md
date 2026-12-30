@@ -26,53 +26,20 @@ Behind them is a library of 39 components and 74 tokens, in `global` plus `theme
 `theme/dark`. A board id in the URL opens a single screen, so the per-screen links recorded in
 epics AW-2 — AW-6 go straight to one.
 
-**Where Penpot and the vendored markup disagree, Penpot wins.** The port deliberately followed the
-code rather than the markup — natural line height instead of the CSS `1`, `Shadow.accent`, a square
-menu tile, the corrected `text-tertiary` — which is also why it is not a copy. It predicts the app;
-the markup records what was first drawn.
+### The HTML mockups are not read any more
 
-### The vendored markup, kept as the record
+**Take no value from `docs/design/` and check nothing against it**, since 2026-12-30: Penpot is the
+only source of the design. The folder still holds the HTML the design was first drawn in, and it
+goes as a task of its own.
 
-`docs/design/` still holds the HTML the design was drawn in, and
-[`docs/design/README.md`](docs/design/README.md) lists what each file holds. It is **not** what a
-screen is built from any more. It stays because eleven of the twelve screens are still unwritten and
-a port cannot be checked against itself; it goes once the SwiftUI half catches up, as a task of its
-own.
+If the Penpot tools answer "No Penpot sessions are connected", do not fall back to the markup. Open
+the file in the browser and press **MCP** in its toolbar.
 
-| What | Where |
-|------|-------|
-| The accepted assembly — tour `3a` is the chosen variant | `docs/design/Awake Green Combo.dc.html` |
-| The design system, eight sections | `docs/design/Awake Design System.dc.html` |
-| The components, lifted out of the assembly | `docs/design/Awake Components.dc.html` |
-| Device and UI icons, plus the owl | `docs/design/icons/*.svg` |
-| Frozen tours 1 and 2, and the seven conflicts | `docs/design/Awake iOS 26 Redesign.dc.html`, `docs/design/Awake Conflicts.dc.html` |
-
-Screens are named by the tour-and-card label the markup carries, so grep for it:
-`grep -o 'data-screen-label="[^"]*"'` lists all twelve, `3a · О приложении` among them. Cards
-`4a` (the list mid-load) and `4b` (the status alphabet) assume a host poll the app does not
-perform, so where they disagree with `3a`, `3a` wins.
-
-Reading one of these files takes two tricks. Each opens with an inline
-`<svg width="0" height="0">` sprite of `<symbol id="ic-…">` definitions, all on one line and a
-quarter of the file — strip it with `grep -v 'svg width="0"'` or the markup is buried under path
-data. And a section's number is a `<span>` on the line *above* its `<h2>`, so find a section by
-its `<!-- ═══ ТИТУЛ ═══ -->` banner instead; section `08` «Контраст», the audit, is the one with
-no banner.
-
-**Read the write-ups before the source.** Every decision taken from the design is in
+**Read the write-ups before the boards.** Every decision taken from the design is in
 `docs/superpowers/specs/2026-12-06-swiftui-migration-design.md`, the order of work is in the plan
 beside it, and the colours are already in
-`Wake On Lan/Resources/Assets/Colors.xcassets/DesignSystem/`. All three together are a fraction
-of 900 KB of mockup markup, and the design document is the only place that records what `3a` is
-built *minus* — host groups, and host polling with its response times — and that the seven
-questions `Awake Conflicts.dc.html` still asks out loud are settled.
-
-**`MANIFEST.sha256` has nothing left to compare against.** It guarded the vendored copy against
-drifting from Claude artifact `cd93b353-c66c-4ad4-97b1-80bcdf9a4e78`, where the design used to be
-edited — and that artifact is frozen now, as is the retired standalone Claude Design project
-`c668bd3e-…` that the `DesignSync` tool read before it. Neither is edited any more, neither tool
-exists; nothing should reach for them. The manifest records the state the Penpot port was made
-from, and that is all it is now good for.
+`Wake On Lan/Resources/Assets/Colors.xcassets/DesignSystem/`. The design document is the only place
+that records what `3a` is built *minus*: host groups, and host polling with its response times.
 
 ### Where the v2 design system applies
 
@@ -95,8 +62,8 @@ where that second `DesignSystem` is the asset catalogue's own folder:
 | `DesignSystem.Grid` | the 4 pt step every geometric value is a multiple of, written as `Grid.x(4)` |
 | `DesignSystem.Radius` | corner radii, `s`…`xxl` — 8, 12, 16, 24, 32 |
 | `DesignSystem.Spacing` | gaps and padding, `xxs`…`xxxl` — 4, 8, 12, 16, 20, 24, 32, 48 |
-| `DesignSystem.IconSize` | glyph sizes, `s`…`xl` — 12, 16, 20, 24. Measured against the text beside them, so a scale of their own |
-| `DesignSystem.Size` | squares and control heights, `xs`…`xl` — 8, 40, 48, 56, 76. Sparse: these are the ones the design draws |
+| `DesignSystem.IconSize` | glyph sizes, `s`…`xxl` — 12, 16, 20, 24, 52. Measured against the text beside them, so a scale of their own |
+| `DesignSystem.Size` | squares and control heights, `xxs`…`xxl` — 8, 32, 40, 48, 56, 76, 104. Sparse: these are the ones the design draws |
 | `DesignSystem.Stroke` | line weights — `thin` 1, `thick` 2. **Off the grid on purpose**; a weight is not a distance |
 | `DesignSystem.TextStyle` | the type scale, applied as `.textStyle(.rowTitle)` — never a bare `.font`, which drops the tracking. **Not on the grid**: type has its own steps |
 | `DesignSystem.Shadow` | the shadow colours of section 01 with their geometry, applied as `.shadow(.accent)` |
@@ -133,9 +100,9 @@ produce it rather than state it**. A menu tile is 124 pt of content in the mocku
 needs a number there; in SwiftUI it is a glyph, a minimum gap and a title, with the grid row
 equalising its siblings — and 124 appears nowhere.
 
-### Seven colours are derived from `Accent`, and nothing checks them
+### Ten colours are derived from `Accent`, and nothing checks them
 
-Changing the accent means recomputing all seven by hand. They fall into two groups, and the second
+Changing the accent means recomputing all ten by hand. They fall into two groups, and the second
 is the expensive one:
 
 | Asset | Relation to `Accent` |
@@ -143,12 +110,15 @@ is the expensive one:
 | `ShadowAccent` | the same hue at 38 %. The design writes 75 %, which assumes the spread it shrinks the shadow by; without spread that renders twice as bright — see ``Shadow/accent`` |
 | `ChipAccent` | the same hue at 18 % |
 | `GradientAccent` | the same hue at 26 % — the first stop of the about header's wash |
+| `FocusAccent` | the same hue at 14 % — the halo around a focused field |
+| `NoteAccent` | the same hue at 10 % — the fill of a note |
+| `NoteStrokeAccent` | the same hue at 28 % — the outline of a note |
 | `StatusGlow` | the same hue, opaque on dark and transparent on light, because the design turns the glow off there |
 | `AccentText` | darkened to `#49601C` for the light theme |
 | `AccentEdge` | darkened to `#5E7A29` for the light theme |
 | `StatusOn` | the same `#5E7A29` on light |
 
-The first four are plain alpha derivations and can be recomputed mechanically. The last three
+The first seven are plain alpha derivations and can be recomputed mechanically. The last three
 were computed for contrast by the audit in section `08` of the design, where the accent itself
 measures 1.41 : 1 against the light background and fails — so a new accent needs that audit run
 again, not a hue swap.
