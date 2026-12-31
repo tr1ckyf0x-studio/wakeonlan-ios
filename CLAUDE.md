@@ -571,7 +571,7 @@ after `SharedMacros` arrived. Two packages here ship macros: FoxDebug and shared
 The failure appears only in the lanes that build the app. `fastlane ios test` keeps working without
 the flag, because `SharedCodeTests` depends on none of the packages that carry a macro.
 
-Both run on a self-hosted runner labelled `macos-vm` and `xcode-27.2`: a **single-use virtual machine**,
+Both run on a self-hosted runner labelled `macos-vm` and `xcode-27.3`: a **single-use virtual machine**,
 created for each job and destroyed after it (see `github-runner-macos`). The second label names the
 Xcode in the image, so when the image moves the jobs queue until the label is changed in both workflows.
 
